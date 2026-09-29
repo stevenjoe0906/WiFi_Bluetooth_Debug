@@ -1,0 +1,13 @@
+[  208.972945] PM: suspend entry (deep)
+[  208.981552] Filesystems sync: 0.008 seconds
+[  209.079789] Freezing user space processes
+[  209.080867] Freezing user space processes completed (elapsed 0.001 seconds)
+[  209.080891] OOM killer disabled.
+[  209.080902] Freezing remaining freezable tasks
+[  209.081855] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  214.719516] ata2: SATA link down (SStatus 4 SControl 300)
+[  214.719532] ata3: SATA link down (SStatus 4 SControl 300)
+[  214.719546] ata5: SATA link down (SStatus 4 SControl 300)
+[  214.719562] ata4: SATA link down (SStatus 4 SControl 300)
+[  214.791451] PM: suspend exit
+[  216.294815] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx

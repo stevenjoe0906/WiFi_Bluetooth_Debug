@@ -1,0 +1,18 @@
+# steven @ archlinux in ~ [16:45:06] 
+$ lsmod | grep -E '^nvidia'
+nvidia_drm            151552  0
+nvidia_uvm           3891200  0
+nvidia_modeset       1937408  1 nvidia_drm
+nvidia              111693824  3 nvidia_uvm,nvidia_drm,nvidia_modeset
+
+# steven @ archlinux in ~ [16:45:10] 
+$ lspci -nnk | grep -A3 -E 'VGA|3D|Display'
+00:02.0 VGA compatible controller [0300]: Intel Corporation CoffeeLake-S GT2 [UHD Graphics 630] [8086:3e92]
+	DeviceName:  Onboard IGD
+	Subsystem: ASUSTeK Computer Inc. Device [1043:8694]
+	Kernel driver in use: i915
+--
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP106 [GeForce GTX 1060 6GB] [10de:1c03] (rev a1)
+	Subsystem: ASUSTeK Computer Inc. Device [1043:85ac]
+	Kernel driver in use: nvidia
+	Kernel modules: nouveau, nvidia_drm, nvidia

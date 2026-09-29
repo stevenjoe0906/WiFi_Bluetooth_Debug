@@ -1,0 +1,11 @@
+** 1 printk messages dropped **
+[  153.874856] NETCONSOLE_EMERG_TEST
+[  157.530590] NETCONSOLE_INFO_TEST
+[  238.911443] PM: suspend entry (deep)
+[  238.922362] Filesystems sync: 0.010 seconds
+[  238.923964] Freezing user space processes
+[  238.925101] Freezing user space processes completed (elapsed 0.001 seconds)
+[  238.925126] OOM killer disabled.
+[  238.925139] Freezing remaining freezable tasks
+[  238.926229] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  238.926293] printk: Suspending console(s) (use no_console_suspend to debug)

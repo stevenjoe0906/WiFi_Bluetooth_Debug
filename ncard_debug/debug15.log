@@ -1,0 +1,97 @@
+$ grep -RniE \
+'register_pm_notifier|unregister_pm_notifier|pm_notifier|PM_SUSPEND_PREPARE|PM_POST_SUSPEND' \
+. --exclude='*.o' --exclude='*.ko' --exclude='*.cmd'
+
+grep -RniE \
+'kthread_run|kthread_create|kthread_stop|set_freezable|try_to_freeze|wait_event_freezable|freezing' \
+. --exclude='*.o' --exclude='*.ko' --exclude='*.cmd'
+
+grep -RniE \
+'create_workqueue|alloc_workqueue|INIT_WORK|INIT_DELAYED_WORK|queue_work|schedule_work|cancel_work|flush_work|destroy_workqueue' \
+. --exclude='*.o' --exclude='*.ko' --exclude='*.cmd'
+
+./aicwf_txrxif.c:97:	bus_if->bustx_thread = kthread_run(sdio_bustx_thread, (void *)bus_if, "aicwf_bustx_thread");
+./aicwf_txrxif.c:98:	bus_if->busrx_thread = kthread_run(sdio_busrx_thread, (void *)bus_if->bus_priv.sdio->rx_priv, "aicwf_busrx_thread");
+./aicwf_txrxif.c:101:	bus_if->bustx_thread = kthread_run(usb_bustx_thread, (void *)bus_if, "aicwf_bustx_thread");
+./aicwf_txrxif.c:102:	bus_if->busrx_thread = kthread_run(usb_busrx_thread, (void *)bus_if->bus_priv.usb->rx_priv, "aicwf_busrx_thread");
+./aicwf_txrxif.c:105:	bus_if->busrx_thread = kthread_run(pcie_rxbuf_rep_thread, (void *)bus_if->bus_priv.pci->rx_priv, "pcie_rxbuf_rep_thread");
+./aicwf_txrxif.c:106:	//bus_if->busrx_thread = kthread_run(pcie_rxbuf_rep_thread, (void *)bus_if, "pcie_rxbuf_rep_thread");
+./aicwf_txrxif.c:175:		kthread_stop(bus_if->bustx_thread);
+./aicwf_txrxif.c:631:		kthread_stop(rx_priv->sdiodev->bus_if->busrx_thread);
+./aicwf_txrxif.c:638:		kthread_stop(rx_priv->usbdev->bus_if->busrx_thread);
+./aicwf_sdio.c:1822:		kthread_stop(sdiodev->pwrctl_tsk);
+./aicwf_sdio.c:2038:	sdiodev->pwrctl_tsk = kthread_run(aicwf_sdio_pwrctl_thread, sdiodev, "aicwf_pwrctl");
+./aicwf_pcie.c:911:		kthread_stop(pci->bus_if->busrx_thread);
+./rwnx_mu_group.c:483:	INIT_DELAYED_WORK(&mu->group_work, rwnx_mu_group_work);
+./rwnx_main.c:986:		schedule_work(&rwnx_vif->steer_work);
+./rwnx_main.c:1859:			schedule_work(&sta->per_pwr_work);
+./rwnx_main.c:1873:			schedule_work(&sta->per_pwr_work);
+./rwnx_main.c:1883:			schedule_work(&sta->per_pwr_work);
+./rwnx_main.c:1889:			schedule_work(&sta->per_pwr_work);
+./rwnx_main.c:1986:		schedule_work(&rwnx_hw->pwrloss_work);
+./rwnx_main.c:2929:		INIT_WORK(&sta->per_pwr_work, aicwf_txpwer_per_sta_worker);
+./rwnx_main.c:3130:			cancel_work_sync(&cur->per_pwr_work);
+./rwnx_main.c:3505:    INIT_WORK(&rwnx_vif->sta_probe.apmprobestaWork, apm_probe_sta_work_process);
+./rwnx_main.c:3599:		INIT_WORK(&rwnx_vif->steer_work, aicwf_steering_work);
+./rwnx_main.c:3603:			INIT_WORK(&rwnx_vif->pb_pool[i].rsp_work, rwnx_probersp_work);
+./rwnx_main.c:3605:		rwnx_vif->rsp_wq = create_workqueue("aic_pcie_rsp_wq");
+./rwnx_main.c:3695:	cancel_work_sync(&rwnx_vif->steer_work);
+./rwnx_main.c:3697:	flush_workqueue(rwnx_vif->rsp_wq);
+./rwnx_main.c:3698:	destroy_workqueue(rwnx_vif->rsp_wq);
+./rwnx_main.c:3716:	flush_workqueue(rwnx_vif->sta_probe.apmprobesta_wq);
+./rwnx_main.c:3717:	destroy_workqueue(rwnx_vif->sta_probe.apmprobesta_wq);
+./rwnx_main.c:3826:       queue_work(vif->sta_probe.apmprobesta_wq, &vif->sta_probe.apmprobestaWork);
+./rwnx_main.c:4514:        INIT_WORK(&csa->work, rwnx_csa_finish);
+./rwnx_main.c:5915:	INIT_WORK(&rwnx_hw->apmStalossWork, apm_staloss_work_process);
+./rwnx_main.c:6202:	INIT_WORK(&rwnx_hw->pwrloss_work, aicwf_pwrloss_worker);
+./rwnx_main.c:6295:	cancel_work_sync(&rwnx_hw->pwrloss_work);
+./rwnx_main.c:6301:	flush_workqueue(rwnx_hw->apmStaloss_wq);
+./rwnx_main.c:6302:	destroy_workqueue(rwnx_hw->apmStaloss_wq);
+./rwnx_debugfs.c:2343:	schedule_work(&rwnx_debugfs->rc_stat_work);
+./rwnx_debugfs.c:2384:	INIT_WORK(&rwnx_debugfs->rc_stat_work, rwnx_rc_stat_work);
+./rwnx_debugfs.c:2481:	flush_work(&rwnx_debugfs->rc_stat_work);
+./rwnx_cmds.c:590:	INIT_WORK(&cmd_mgr->cmdWork, cmd_mgr_task_process);
+./rwnx_cmds.c:603:	flush_workqueue(cmd_mgr->cmd_wq);
+./rwnx_cmds.c:604:	destroy_workqueue(cmd_mgr->cmd_wq);
+./rwnx_rx.c:796:					queue_work(rwnx_vif->rsp_wq, &rwnx_vif->pb_pool[i].rsp_work);
+./rwnx_rx.c:1849:		INIT_WORK(&preorder_ctrl->reord_timer_work, reord_timeout_worker);
+./rwnx_rx.c:1911:	cancel_work_sync(&preorder_ctrl->reord_timer_work);
+./rwnx_rx.c:1943:		cancel_work_sync(&preorder_ctrl->reord_timer_work);
+./rwnx_rx.c:2140:		schedule_work(&preorder_ctrl->reord_timer_work);
+./rwnx_cmds.h:116:		queue_work((cmd_mgr)->cmd_wq, &cmd_mgr->cmdWork); \
+./aicwf_usb.c:137:		schedule_work(&usb_dev->rx_urb_work);
+./aicwf_usb.c:144:		schedule_work(&usb_dev->rx_urb_work);
+./aicwf_usb.c:164:		schedule_work(&usb_dev->rx_urb_work);
+./aicwf_usb.c:639:	cancel_work_sync(&usbdev->rx_urb_work);
+./aicwf_usb.c:691:	INIT_WORK(&usb_dev->rx_urb_work, aicwf_usb_rx_urb_work);
+./rwnx_radar.c:1566:    INIT_WORK(&radar->detection_work, rwnx_radar_process_pulse);
+./rwnx_radar.c:1568:    INIT_DELAYED_WORK(&radar->cac_work, rwnx_radar_cac_work);
+./rwnx_fw_dump.c:520:    schedule_work(&rwnx_debugfs->helper_work);
+./rwnx_fw_dump.c:528:    flush_work(&rwnx_hw->debugfs.helper_work);
+./rwnx_fw_dump.c:542:    INIT_WORK(&rwnx_debugfs->helper_work, rwnx_um_helper_work);
+./rwnx_msg_rx.c:395:			schedule_work(&rwnx_hw->radar.detection_work);
+./rwnx_msg_rx.c:413:    queue_work(rwnx_hw->apmStaloss_wq, &rwnx_hw->apmStalossWork);
+./rwnx_msg_rx.c:474:				schedule_work(&vif->ap.csa->work);
+./rwnx_utils.c:907:            schedule_work(&rwnx_hw->radar.detection_work);
+./aicwf_pcie.c:196:		schedule_work(&pcidev->netif_work);
+./aicwf_pcie.c:252:		schedule_work(&pcidev->tp_ctrl_work);
+./aicwf_pcie.c:946:		cancel_work_sync(&rwnx_hw->pcidev->tp_ctrl_work);
+./aicwf_pcie.c:951:		cancel_work_sync(&rwnx_hw->pcidev->netif_work);
+./aicwf_pcie.c:1068:		cancel_work_sync(&g_rwnx_plat->pcidev->tp_ctrl_work);
+./aicwf_pcie.c:1074:		cancel_work_sync(&g_rwnx_plat->pcidev->netif_work);
+./aicwf_pcie.c:1217:	INIT_WORK(&pciedev->tp_ctrl_work, aicwf_temp_ctrl_worker);
+./aicwf_pcie.c:1218:	INIT_WORK(&pciedev->netif_work, aicwf_netif_worker);
+
+---
+
+$ grep -RniE \
+'\.suspend[[:space:]]*=|\.resume[[:space:]]*=|aicwf_pcie_suspend|aicwf_pcie_resume|struct pci_driver' \
+. --exclude='*.o' --exclude='*.ko' --exclude='*.cmd'
+./aicwf_usb.c:947:	.suspend = aicwf_usb_suspend,
+./aicwf_usb.c:948:	.resume = aicwf_usb_resume,
+./rwnx_pci.c:78:static struct pci_driver rwnx_pci_drv = {
+./aicwf_pcie.c:922:static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
+./aicwf_pcie.c:988:static int aicwf_pcie_resume(struct pci_dev *pdev)
+./aicwf_pcie.c:1043:static struct pci_driver aicwf_pci_driver = {
+./aicwf_pcie.c:1048:	.suspend   = aicwf_pcie_suspend,
+./aicwf_pcie.c:1049:	.resume    = aicwf_pcie_resume,

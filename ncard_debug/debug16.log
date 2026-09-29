@@ -1,0 +1,666 @@
+$ grep -n -A120 -B20 'pcie_rxbuf_rep_thread' aicwf_txrxif.c
+85-	if (!bus_if->cmd_buf) {
+86-		ret = -ENOMEM;
+87-		txrx_err("proto_attach failed\n");
+88-		goto fail;
+89-	}
+90-	memset(bus_if->cmd_buf, '\0', CMD_BUF_MAX);
+91-
+92-	init_completion(&bus_if->bustx_trgg);
+93-	init_completion(&bus_if->busrx_trgg);
+94-#ifdef AICWF_SDIO_SUPPORT
+95-	spin_lock_init(&bus_if->bus_priv.sdio->wslock);//AIDEN test
+96-	atomic_set(&bus_if->bus_priv.sdio->irq_sdio_atomic, 0);//AIDEN test
+97-	bus_if->bustx_thread = kthread_run(sdio_bustx_thread, (void *)bus_if, "aicwf_bustx_thread");
+98-	bus_if->busrx_thread = kthread_run(sdio_busrx_thread, (void *)bus_if->bus_priv.sdio->rx_priv, "aicwf_busrx_thread");
+99-#endif
+100-#ifdef AICWF_USB_SUPPORT
+101-	bus_if->bustx_thread = kthread_run(usb_bustx_thread, (void *)bus_if, "aicwf_bustx_thread");
+102-	bus_if->busrx_thread = kthread_run(usb_busrx_thread, (void *)bus_if->bus_priv.usb->rx_priv, "aicwf_busrx_thread");
+103-#endif
+104-#ifdef AICWF_PCIE_SUPPORT
+105:	bus_if->busrx_thread = kthread_run(pcie_rxbuf_rep_thread, (void *)bus_if->bus_priv.pci->rx_priv, "pcie_rxbuf_rep_thread");
+106:	//bus_if->busrx_thread = kthread_run(pcie_rxbuf_rep_thread, (void *)bus_if, "pcie_rxbuf_rep_thread");
+107-#endif
+108-
+109-#if defined(AICWF_SDIO_SUPPORT) || defined(AICWF_USB_SUPPORT)
+110-	if (IS_ERR(bus_if->bustx_thread)) {
+111-		bus_if->bustx_thread  = NULL;
+112-		txrx_err("aicwf_bustx_thread run fail\n");
+113-		goto fail;
+114-	}
+115-
+116-	if (IS_ERR(bus_if->busrx_thread)) {
+117-		bus_if->busrx_thread  = NULL;
+118-		txrx_err("aicwf_bustx_thread run fail\n");
+119-		goto fail;
+120-	}
+121-#endif
+122-
+123-#ifdef AICWF_PCIE_SUPPORT
+124-	if (IS_ERR(bus_if->busrx_thread)) {
+125-		bus_if->busrx_thread  = NULL;
+126:		txrx_err("pcie_rxbuf_rep_thread run fail\n");
+127-		goto fail;
+128-	}
+129-#endif
+130-
+131-	return ret;
+132-fail:
+133-	aicwf_bus_deinit(dev);
+134-
+135-	return ret;
+136-}
+137-
+138-void aicwf_bus_deinit(struct device *dev)
+139-{
+140-	struct aicwf_bus *bus_if;
+141-#ifdef AICWF_USB_SUPPORT
+142-	struct aic_usb_dev *usb;
+143-#endif
+144-#ifdef AICWF_SDIO_SUPPORT
+145-	struct aic_sdio_dev *sdiodev;
+146-#endif
+147-
+148-	if (!dev) {
+149-		txrx_err("device not found\n");
+150-		return;
+151-	}
+152-	AICWFDBG(LOGINFO, "%s Enter\r\n", __func__);
+153-	bus_if = dev_get_drvdata(dev);
+154-	aicwf_bus_stop(bus_if);
+155-
+156-#ifdef AICWF_USB_SUPPORT
+157-	usb = bus_if->bus_priv.usb;
+158-	if (g_rwnx_plat->enabled)
+159-		rwnx_platform_deinit(usb->rwnx_hw);
+160-#endif
+161-#ifdef AICWF_SDIO_SUPPORT
+162-	sdiodev = bus_if->bus_priv.sdio;
+163-	if (g_rwnx_plat && g_rwnx_plat->enabled) {
+164-		rwnx_platform_deinit(sdiodev->rwnx_hw);
+165-	}
+166-#endif
+167-
+168-	if (bus_if->cmd_buf) {
+169-		kfree(bus_if->cmd_buf);
+170-		bus_if->cmd_buf = NULL;
+171-	}
+172-
+173-	if (bus_if->bustx_thread) {
+174-		complete_all(&bus_if->bustx_trgg);
+175-		kthread_stop(bus_if->bustx_thread);
+176-		bus_if->bustx_thread = NULL;
+177-	}
+178-	AICWFDBG(LOGINFO, "%s Exit\r\n", __func__);
+179-}
+180-
+181-void aicwf_frame_tx(void *dev, struct sk_buff *skb)
+182-{
+183-#ifdef AICWF_SDIO_SUPPORT
+184-	struct aic_sdio_dev *sdiodev = (struct aic_sdio_dev *)dev;
+185-	aicwf_bus_txdata(sdiodev->bus_if, skb);
+186-#endif
+187-
+188-#ifdef AICWF_USB_SUPPORT
+189-	struct aic_usb_dev *usbdev = (struct aic_usb_dev *)dev;
+190-
+191-	if (!usbdev->state) {
+192-		txrx_err("down\n");
+193-		aicwf_usb_tx_flowctrl(usbdev->rwnx_hw, true);
+194-		dev_kfree_skb(skb);
+195-		return;
+196-	}
+197-	aicwf_bus_txdata(usbdev->bus_if, skb);
+198-#endif
+199-
+200-#ifdef AICWF_PCIE_SUPPORT
+201-	struct aic_pci_dev *pcidev = (struct aic_pci_dev *)dev;
+202-	aicwf_bus_txdata(pcidev->bus_if, skb);
+203-#endif
+204-}
+205-
+206-struct aicwf_tx_priv *aicwf_tx_init(void *arg)
+207-{
+208-	struct aicwf_tx_priv *tx_priv;
+209-
+210-	tx_priv = kzalloc(sizeof(struct aicwf_tx_priv), GFP_KERNEL);
+211-	if (!tx_priv)
+212-		return NULL;
+213-
+214-#ifdef AICWF_SDIO_SUPPORT
+215-	tx_priv->sdiodev = (struct aic_sdio_dev *)arg;
+216-#endif
+217-#ifdef AICWF_USB_SUPPORT
+218-	tx_priv->usbdev = (struct aic_usb_dev *)arg;
+219-#endif
+220-
+221-	atomic_set(&tx_priv->aggr_count, 0);
+222-	tx_priv->aggr_buf = dev_alloc_skb(MAX_AGGR_TXPKT_LEN);
+223-	if (!tx_priv->aggr_buf) {
+224-		txrx_err("Alloc bus->txdata_buf failed!\n");
+225-		kfree(tx_priv);
+226-		return NULL;
+227-	}
+228-	tx_priv->head = tx_priv->aggr_buf->data;
+229-	tx_priv->tail = tx_priv->aggr_buf->data;
+230-
+231-	return tx_priv;
+232-}
+233-
+234-void aicwf_tx_deinit(struct aicwf_tx_priv *tx_priv)
+235-{
+236-	if (tx_priv && tx_priv->aggr_buf) {
+237-		dev_kfree_skb(tx_priv->aggr_buf);
+238-		kfree(tx_priv);
+239-	}
+240-}
+241-
+242-#ifdef AICWF_SDIO_SUPPORT
+243-#ifdef CONFIG_PREALLOC_RX_SKB
+244-static bool aicwf_another_ptk_1(struct rx_buff *buffer)
+245-{
+246-    u8 *read = buffer->read;
+
+---
+
+$ sed -n '150,280p' aicwf_pcie.c
+sed -n '880,1090p' aicwf_pcie.c
+sed -n '1190,1240p' aicwf_pcie.c
+				pcidev->cur_stat = 2;
+				aicwf_netif_ctrl(pcidev, pcidev->interval_t2/*TMR_INTERVAL_2*/);
+				//mdelay(2);
+				//break;
+			}
+			return;
+		}
+
+		if (pcidev->cur_stat) {
+			AICWFDBG(LOGINFO, "reset cur_stat");
+			pcidev->cur_stat = 0;
+			pcidev->get_level = 0;
+		}
+
+		return;
+	}
+}
+
+void aicwf_netif_worker(struct work_struct *work)
+{
+	struct aic_pci_dev *pcidev = container_of(work, struct aic_pci_dev, netif_work);
+	unsigned long flags;
+	struct rwnx_vif *rwnx_vif;
+	spin_lock_irqsave(&pcidev->tx_flow_lock, flags);
+	list_for_each_entry(rwnx_vif, &pcidev->rwnx_hw->vifs, list) {
+		if (!rwnx_vif || !rwnx_vif->ndev || !rwnx_vif->up)
+			continue;
+		netif_tx_wake_all_queues(rwnx_vif->ndev);//netif_wake_queue(rwnx_vif->ndev);
+	}
+	spin_unlock_irqrestore(&pcidev->tx_flow_lock, flags);
+	pcidev->net_stop = false;
+}
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 14, 0)
+static void aicwf_netif_timer(ulong data)
+#else
+static void aicwf_netif_timer(struct timer_list *t)
+#endif
+{
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 14, 0)
+		struct aic_pci_dev *pcidev = (struct aic_pci_dev *) data;
+#else
+		struct aic_pci_dev *pcidev = from_timer(pcidev, t, netif_timer);
+#endif
+
+	if (!work_pending(&pcidev->netif_work))
+		schedule_work(&pcidev->netif_work);
+
+	return;
+}
+
+void aicwf_temp_ctrl_worker(struct work_struct *work)
+{
+	struct rwnx_hw *rwnx_hw;
+	struct mm_set_vendor_swconfig_cfm cfm;
+	struct aic_pci_dev *pcidev = container_of(work, struct aic_pci_dev, tp_ctrl_work);
+	rwnx_hw = pcidev->rwnx_hw;
+	//AICWFDBG(LOGINFO, "%s\n", __func__);
+
+	if (pcidev->bus_if->state == BUS_DOWN_ST) {
+		AICWFDBG(LOGERROR, "%s bus down\n", __func__);
+		return;
+	}
+
+	spin_lock_bh(&pcidev->tm_lock);
+	if (!pcidev->tm_start) {
+		spin_unlock_bh(&pcidev->tm_lock);
+		AICWFDBG(LOGERROR, "tp_timer should stop_1\n");
+		return;
+	}
+	spin_unlock_bh(&pcidev->tm_lock);
+
+
+	rwnx_hw->started_jiffies = jiffies;
+
+	rwnx_send_get_temp_req(rwnx_hw, &cfm);
+	pcidev->cur_temp = cfm.temp_comp_get_cfm.degree;
+
+	spin_lock_bh(&pcidev->tm_lock);
+	if (pcidev->tm_start) {
+		mod_timer(&pcidev->tp_ctrl_timer, jiffies + msecs_to_jiffies(TEMP_GET_INTERVAL));
+	} else
+		AICWFDBG(LOGERROR, "tp_timer should stop_2\n");
+	spin_unlock_bh(&pcidev->tm_lock);
+
+
+	return;
+}
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 14, 0)
+static void aicwf_temp_ctrl_timer(ulong data)
+#else
+static void aicwf_temp_ctrl_timer(struct timer_list *t)
+#endif
+{
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 14, 0)
+	struct aic_pci_dev *pcidev = (struct aic_pci_dev *) data;
+#else
+	struct aic_pci_dev *pcidev = from_timer(pcidev, t, tp_ctrl_timer);
+#endif
+
+	if (!work_pending(&pcidev->tp_ctrl_work))
+		schedule_work(&pcidev->tp_ctrl_work);
+
+	return;
+}
+#endif
+
+irqreturn_t aicwf_pcie_irq_hdlr(int irq, void *dev_id)
+{
+    struct aic_pci_dev *pciedev = (struct aic_pci_dev *) dev_id;
+
+    //printk("%s:%lx\n", __func__);
+    if(pciedev->rwnx_hw) {
+        disable_irq_nosync(irq);
+        pciedev->rwnx_hw->is_irq_disable = 1;
+        tasklet_schedule(&pciedev->rwnx_hw->task);
+    }
+
+    return IRQ_HANDLED;
+}
+
+extern u8 data_cnt;
+extern int rwnx_plat_bin_fw_upload_2(struct rwnx_hw *rwnx_hw, u32 fw_addr, char *filename);
+
+static int aicwf_sw_resume(void)
+{
+	struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
+	//struct rwnx_vif *rwnx_vif;
+	struct rwnx_ipc_buf *buf;
+	struct rwnx_ipc_buf *ipc_buf;
+    struct ipc_shared_env_tag *shared = (struct ipc_shared_env_tag *)(pci->pci_bar0_vaddr + 0x1DC000);
+    *(volatile uint32_t *)&shared->fw_init_done = 0;
+    //writel(4, pci->emb_tpci + 0x0ec); //generate an empty int
+    volatile unsigned int *dst_mail = (volatile unsigned int *)(pci->pci_bar2_vaddr + 0x800ec);
+    dst_mail[0] = 0x4;  //generate an empty int
+#endif
+
+
+#ifdef CONFIG_WS
+	unregister_ws();
+#endif
+	free_irq(pci_dev->irq, pci);
+	pci_disable_device(pci_dev);
+	if (pci->pci_bar0_vaddr) {
+		iounmap(pci->pci_bar0_vaddr);
+	}
+	if(pci->chip_id == PRODUCT_ID_AIC8800D80) {
+		if (pci->pci_bar1_vaddr) {
+			iounmap(pci->pci_bar1_vaddr);
+		}
+		if (pci->pci_bar2_vaddr) {
+			iounmap(pci->pci_bar2_vaddr);
+		}
+	}
+	pci_release_regions(pci_dev);
+	pci_clear_master(pci_dev);
+	pci_disable_msi(pci_dev);
+
+#ifdef AICWF_PCIE_SUPPORT
+	if (pci->bus_if->busrx_thread) {
+		complete_all(&pci->bus_if->busrx_trgg);
+		kthread_stop(pci->bus_if->busrx_thread);
+		pci->bus_if->busrx_thread = NULL;
+	}
+#endif
+
+	kfree(bus_if);
+	if(g_rwnx_plat)
+		kfree(g_rwnx_plat);
+	kfree(pci);
+}
+
+static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
+{
+	int ret = 0, i = 0;
+	//g_rwnx_plat->pcidev->rwnx_hw->pci_suspending = 1;
+	struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
+	struct rwnx_vif *rwnx_vif;
+
+	printk("%s\n", __func__);
+	list_for_each_entry(rwnx_vif, &rwnx_hw->vifs, list) {
+		if (rwnx_vif->up) {
+			while ((int)atomic_read(&rwnx_vif->drv_conn_state) == (int)RWNX_DRV_STATUS_DISCONNECTING) {
+				printk("suspend waiting disc\n");
+				msleep(100);
+				i += 1;
+				if (i >= 20) {
+					aicwf_disconnect_inform(rwnx_hw, rwnx_vif);
+					break;
+				}
+			}
+		}
+	}
+
+#ifdef CONFIG_TEMP_CONTROL
+		del_timer_sync(&rwnx_hw->pcidev->tp_ctrl_timer);
+		cancel_work_sync(&rwnx_hw->pcidev->tp_ctrl_work);
+	
+		mod_timer(&rwnx_hw->pcidev->tp_ctrl_timer, jiffies + msecs_to_jiffies(TEMP_GET_INTERVAL));
+	
+		del_timer_sync(&rwnx_hw->pcidev->netif_timer);
+		cancel_work_sync(&rwnx_hw->pcidev->netif_work);
+#endif
+
+	g_rwnx_plat->pcidev->rwnx_hw->pci_suspending = 1;
+
+	spin_lock_bh(&rwnx_hw->cb_lock);
+	if (rwnx_hw->scan_request) {// && rwnx_hw->scan_request->wdev == &rwnx_vif->wdev) {
+//		printk("suspend scan_done\n");
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 8, 0)
+		struct cfg80211_scan_info info =
+		{
+			.aborted = true,
+		};
+		cfg80211_scan_done (rwnx_hw->scan_request, &info);
+#else
+		cfg80211_scan_done (rwnx_hw->scan_request, true);
+#endif
+		printk("suspend scan_done\n");
+		rwnx_hw->scan_request = NULL;
+		scanning = 0;
+	}
+	spin_unlock_bh(&rwnx_hw->cb_lock);
+
+	ret = pci_save_state(pdev);
+	if (ret) {
+		printk("failed on pci_save_state %d\n", ret);
+		return ret;
+	}
+
+	pci_disable_device(pdev);
+	ret = pci_set_power_state(pdev, pci_choose_state(pdev, state));
+	if (ret)
+		printk("failed on pci_set_power_state %d\n", ret);
+
+	return ret;
+}
+
+static int aicwf_pcie_resume(struct pci_dev *pdev)
+{
+	struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
+	bool fw_started;
+	int ret = 0;
+
+	printk("%s enter: %d\n", __func__, atomic_read(&rwnx_hw->txdata_cnt));
+
+	ret = pci_set_power_state(pdev, PCI_D0);
+	if (ret) {
+		printk("failed on pci_set_power_state %d\n", ret);
+		return ret;
+	}
+
+	ret = pci_enable_device(pdev);
+	if (ret) {
+		printk("failed on pci_enable_device %d\n", ret);
+		return ret;
+	}
+
+#if (LINUX_VERSION_CODE > KERNEL_VERSION(2, 6, 37))
+	pci_restore_state(pdev);
+#else
+	ret = pci_restore_state(pdev);
+	if (ret) {
+		printk("failed on pci_restore_state %d\n", ret);
+		return ret;
+	}
+#endif
+  pci_set_master(pdev);
+
+	fw_started = *(volatile u32 *) (g_rwnx_plat->pcidev->pci_bar0_vaddr + 0x120000) == 0x1a2000;
+
+	if(!fw_started) {
+		ret = aicwf_resume_access();
+		if (ret) {
+			printk("resume access fail %d\n", ret);
+			return ret;
+		}
+	} else {
+		printk("resume skip reload\n");
+
+		g_rwnx_plat->pcidev->rwnx_hw->pci_suspending = 0;
+
+#ifdef CONFIG_TEMP_CONTROL
+		mod_timer(&g_rwnx_plat->pcidev->tp_ctrl_timer, jiffies + msecs_to_jiffies(TEMP_GET_INTERVAL));
+#endif
+
+		return ret;
+	}
+	printk("%s end\n", __func__);
+
+	return ret;
+}
+
+static struct pci_driver aicwf_pci_driver = {
+	.name 	   = KBUILD_MODNAME,
+	.id_table  = aic8820_pci_ids,
+	.probe 	   = aicwf_pcie_probe,
+	.remove    = aicwf_pcie_remove,
+	.suspend   = aicwf_pcie_suspend,
+	.resume    = aicwf_pcie_resume,
+};
+
+int aicwf_pcie_register_drv(void)
+{
+	return pci_register_driver(&aicwf_pci_driver);
+}
+
+void aicwf_pcie_unregister_drv(void)
+{
+	if (g_rwnx_plat && g_rwnx_plat->enabled){
+#ifdef CONFIG_TEMP_CONTROL
+		spin_lock_bh(&g_rwnx_plat->pcidev->tm_lock);
+		g_rwnx_plat->pcidev->tm_start = 0;
+		if (timer_pending(&g_rwnx_plat->pcidev->tp_ctrl_timer)) {
+			AICWFDBG(LOGINFO, "%s del tp_ctrl_timer\n", __func__);
+			del_timer_sync(&g_rwnx_plat->pcidev->tp_ctrl_timer);
+		}
+		spin_unlock_bh(&g_rwnx_plat->pcidev->tm_lock);
+		cancel_work_sync(&g_rwnx_plat->pcidev->tp_ctrl_work);
+
+		if (timer_pending(&g_rwnx_plat->pcidev->netif_timer)) {
+			AICWFDBG(LOGINFO, "%s del netif_timer\n", __func__);
+			del_timer_sync(&g_rwnx_plat->pcidev->netif_timer);
+		}
+		cancel_work_sync(&g_rwnx_plat->pcidev->netif_work);
+#endif
+		rwnx_platform_deinit(g_rwnx_plat->pcidev->rwnx_hw);
+	}
+
+	pci_unregister_driver(&aicwf_pci_driver);
+}
+
+void rwnx_data_dump(char* tag, void* data, unsigned long len){
+        unsigned long i = 0;
+        uint8_t* data_ = (uint8_t* )data;
+
+        printk("%s %s len:(%lu)\r\n", __func__, tag, len);
+
+        for (i = 0; i < len; i += 16){
+        printk("%02X %02X %02X %02X %02X %02X %02X %02X  %02X %02X %02X %02X %02X %02X %02X %02X\r\n",
+                data_[0 + i],
+	int ret;
+	struct aicwf_rx_priv* rx_priv = NULL;
+    bus_if->dev = &pciedev->pci_dev->dev;
+    bus_if->ops = &aicwf_pcie_bus_ops;
+    bus_if->state = BUS_UP_ST;
+
+    //struct aicwf_rx_priv* rx_priv;
+    rx_priv = aicwf_rx_init(pciedev);
+    if(!rx_priv) {
+        txrx_err("rx init failed\n");
+        //ret = -1;
+        //goto out_free_bus;
+    }
+    pciedev->rx_priv = rx_priv;
+
+#ifdef CONFIG_TEMP_CONTROL
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 14, 0)
+	init_timer(&pciedev->tp_ctrl_timer);
+	pciedev->tp_ctrl_timer.data = (ulong) pciedev;
+	pciedev->tp_ctrl_timer.function = aicwf_temp_ctrl_timer;
+	init_timer(&pciedev->netif_timer);
+	pciedev->netif_timer.data = (ulong) pciedev;
+	pciedev->netif_timer.function = aicwf_netif_timer;
+#else
+	timer_setup(&pciedev->tp_ctrl_timer, aicwf_temp_ctrl_timer, 0);
+	timer_setup(&pciedev->netif_timer, aicwf_netif_timer, 0);
+#endif
+	INIT_WORK(&pciedev->tp_ctrl_work, aicwf_temp_ctrl_worker);
+	INIT_WORK(&pciedev->netif_work, aicwf_netif_worker);
+	mod_timer(&pciedev->tp_ctrl_timer, jiffies + msecs_to_jiffies(TEMP_GET_INTERVAL));
+	spin_lock_init(&pciedev->tm_lock);
+	pciedev->net_stop = false;;
+	pciedev->on_off = true;
+	pciedev->cur_temp = 0;
+	pciedev->get_level = 0;
+	pciedev->set_level = 0;
+	pciedev->interval_t1 = TMR_INTERVAL_1;
+	pciedev->interval_t2 = TMR_INTERVAL_2;
+	pciedev->cur_stat = 0;
+	pciedev->tp_thd_1 = TEMP_THD_1;
+	pciedev->tp_thd_2 = TEMP_THD_2;
+	pciedev->tm_start = 1;
+#endif
+
+	ret = aicwf_bus_init(0, &pciedev->pci_dev->dev);
+	if(ret)
+		printk("%s fail\n", __func__);
+}
+
+#endif
+
+---
+
+$ sed -n '540,630p' rwnx_cmds.c
+grep -Rni 'cmd_wq' . \
+  --exclude='*.o' --exclude='*.ko' --exclude='*.cmd'
+
+
+	return 0;
+}
+
+/**
+ *
+ */
+static void cmd_mgr_print(struct rwnx_cmd_mgr *cmd_mgr)
+{
+	struct rwnx_cmd *cur;
+
+	spin_lock_bh(&cmd_mgr->lock);
+	RWNX_DBG("q_sz/max: %2d / %2d - next tkn: %d\n",
+			 cmd_mgr->queue_sz, cmd_mgr->max_queue_sz,
+			 cmd_mgr->next_tkn);
+	list_for_each_entry(cur, &cmd_mgr->cmds, list) {
+		cmd_dump(cur);
+	}
+	spin_unlock_bh(&cmd_mgr->lock);
+}
+
+static void cmd_mgr_drain(struct rwnx_cmd_mgr *cmd_mgr)
+{
+	struct rwnx_cmd *cur, *nxt;
+
+	RWNX_DBG(RWNX_FN_ENTRY_STR);
+
+	spin_lock_bh(&cmd_mgr->lock);
+	list_for_each_entry_safe(cur, nxt, &cmd_mgr->cmds, list) {
+		list_del(&cur->list);
+		cmd_mgr->queue_sz--;
+		if (!(cur->flags & RWNX_CMD_FLAG_NONBLOCK))
+			complete(&cur->complete);
+	}
+	spin_unlock_bh(&cmd_mgr->lock);
+}
+
+void rwnx_cmd_mgr_init(struct rwnx_cmd_mgr *cmd_mgr)
+{
+	RWNX_DBG(RWNX_FN_ENTRY_STR);
+
+	INIT_LIST_HEAD(&cmd_mgr->cmds);
+	cmd_mgr->state = RWNX_CMD_MGR_STATE_INITED;
+	spin_lock_init(&cmd_mgr->lock);
+	cmd_mgr->max_queue_sz = RWNX_CMD_MAX_QUEUED;
+	cmd_mgr->queue  = &cmd_mgr_queue;
+	cmd_mgr->print  = &cmd_mgr_print;
+	cmd_mgr->drain  = &cmd_mgr_drain;
+	cmd_mgr->llind  = &cmd_mgr_llind;
+	cmd_mgr->msgind = &cmd_mgr_msgind;
+
+	INIT_WORK(&cmd_mgr->cmdWork, cmd_mgr_task_process);
+	cmd_mgr->cmd_wq = create_singlethread_workqueue("cmd_wq");
+	if (!cmd_mgr->cmd_wq) {
+		txrx_err("insufficient memory to create cmd workqueue.\n");
+		return;
+	}
+}
+
+void rwnx_cmd_mgr_deinit(struct rwnx_cmd_mgr *cmd_mgr)
+{
+	cmd_mgr->print(cmd_mgr);
+	cmd_mgr->drain(cmd_mgr);
+	cmd_mgr->print(cmd_mgr);
+	flush_workqueue(cmd_mgr->cmd_wq);
+	destroy_workqueue(cmd_mgr->cmd_wq);
+	memset(cmd_mgr, 0, sizeof(*cmd_mgr));
+}
+
+void aicwf_set_cmd_tx(void *dev, struct lmac_msg *msg, uint len)
+{
+	u8 *buffer = NULL;
+	u16 index = 0;
+	struct aicwf_bus *bus = NULL;
+#ifdef AICWF_SDIO_SUPPORT
+	struct aic_sdio_dev *sdiodev = (struct aic_sdio_dev *)dev;
+	bus = sdiodev->bus_if;
+#endif
+#ifdef AICWF_USB_SUPPORT
+	struct aic_usb_dev *usbdev = (struct aic_usb_dev *)dev;
+	if (!usbdev->state) {
+		printk("down msg \n");
+		return;
+	}
+	bus = usbdev->bus_if;
+#endif
+#ifdef AICWF_PCIE_SUPPORT
+	struct aic_pci_dev *pciedev = (struct aic_pci_dev *)dev;
+	bus = pciedev->bus_if;
+#endif
+
+	spin_lock_bh(&pciedev->txmsg_lock);
+./rwnx_cmds.c:591:	cmd_mgr->cmd_wq = create_singlethread_workqueue("cmd_wq");
+./rwnx_cmds.c:592:	if (!cmd_mgr->cmd_wq) {
+./rwnx_cmds.c:603:	flush_workqueue(cmd_mgr->cmd_wq);
+./rwnx_cmds.c:604:	destroy_workqueue(cmd_mgr->cmd_wq);
+./rwnx_cmds.h:111:	struct workqueue_struct *cmd_wq;
+./rwnx_cmds.h:116:		queue_work((cmd_mgr)->cmd_wq, &cmd_mgr->cmdWork); \

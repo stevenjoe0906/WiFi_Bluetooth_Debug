@@ -1,0 +1,12 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [19:58:16] 
+$ ls -l /sys/power/pm_trace
+-rw-r--r-- 1 root root 4096 Sep 29 20:03 /sys/power/pm_trace
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [20:03:55] 
+$ cat /sys/power/pm_trace
+0
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [20:04:00] 
+$ cat /sys/power/pm_trace_dev_match 2>/dev/null || true
+platform
+acpi

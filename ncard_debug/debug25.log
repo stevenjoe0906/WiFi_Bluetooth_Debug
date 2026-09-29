@@ -1,0 +1,55 @@
+** 1 printk messages dropped **
+[  222.925773] NETCONSOLE_EMERG_TEST
+[  227.501396] NETCONSOLE_INFO_TEST
+[  293.681098] PM: suspend entry (deep)
+[  293.691187] Filesystems sync: 0.010 seconds
+[  293.692851] Freezing user space processes
+[  293.693906] Freezing user space processes completed (elapsed 0.001 seconds)
+[  293.693960] OOM killer disabled.
+[  293.693971] Freezing remaining freezable tasks
+[  293.694902] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  293.694988] printk: Suspending console(s) (use no_console_suspend to debug)
+[  298.974464] ### Upload fw_patch_table_8800d80_u02.bin fw_patch_table, size=1384
+[  298.974549] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack head_t->len:6 base_len:4 
+[  298.974554] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack memcpy_len:5 
+[  298.974557] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack adid_addrinf:1e7e9c addr_adid:201940 
+[  298.974562] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack id:0 addr:20b43c 
+[  298.974566] addr_adid 0x201940, addr_patch 0x1e0000
+[  298.974571] AICWFDBG(LOGINFO)	### Upload fw_adid_8800d80_u02.bin firmware, @ = 201940
+[  298.974575] AICWFDBG(LOGINFO)	### Load file fw_adid_8800d80_u02.bin
+[  298.974580] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_adid_8800d80_u02.bin  
+[  298.974611] AICWFDBG(LOGINFO)	file md5:f546881a81b960d89a672578eb45a809
+[  298.974619] AICWFDBG(LOGINFO)	size=1708, dst[0]=ee5fd, 0
+[  298.974628] aicpcie:     aic dma set: 840f8000 -> 00201940, size = 6ac
+[  298.974657] aicpcie:     aic dma cnt = ffffffff
+[  298.974661] aicpcie:     aic dma done, dma irq failed!, lli_cnt 65535 -> -1(0)
+[  298.974667] bin upload fail: 201940, err:-1
+[  298.974672] aicwf_resume_access load patch fail 1
+[  298.974675] resume access fail -1
+[  298.974681] aic8800D80_fdrv 0000:05:00.0: PM: dpm_run_callback(): pci_pm_resume returns -1
+[  298.974698] aic8800D80_fdrv 0000:05:00.0: PM: failed to resume async: error -1
+[  298.974702] pcieport 0000:00:1c.7: AER: Multiple Uncorrectable (Non-Fatal) error message received from 0000:05:00.0
+[  298.974729] aic8800D80_fdrv 0000:05:00.0: PCIe Bus Error: severity=Uncorrectable (Non-Fatal), type=Transaction Layer, (Receiver ID)
+[  298.974738] aic8800D80_fdrv 0000:05:00.0:   device [a69c:8d80] error status/mask=00100000/00400000
+[  298.974746] aic8800D80_fdrv 0000:05:00.0:    [20] UnsupReq               (First)
+[  298.974756] aic8800D80_fdrv 0000:05:00.0: AER:   TLP Header: 0x40000001 0x0000000f 0xdf107c00 0x00000000
+[  298.974780] aic8800D80_fdrv 0000:05:00.0: AER: can't recover (no error_detected callback)
+[  298.974837] pcieport 0000:00:1c.7: AER: device recovery failed
+[  298.975269] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io,decodes=io:owns=io+mem
+[  298.977065] serial 00:00: activated
+[  299.006493] nvme nvme0: 8/0/0 default/read/poll queues
+[  299.217517] mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops i915_hdcp_ops [i915])
+[  299.218933] OOM killer enabled.
+[  299.218946] Restarting tasks: Starting
+[  299.219098] Restarting tasks: Done
+[  299.219122] efivarfs: resyncing variable state
+[  299.315746] efivarfs: finished resyncing variable state
+[  299.315775] random: crng reseeded on system resumption
+[  299.318014] PM: suspend exit
+[  299.346079] ata3: SATA link down (SStatus 4 SControl 300)
+[  299.346114] ata4: SATA link down (SStatus 4 SControl 300)
+[  299.346143] ata2: SATA link down (SStatus 4 SControl 300)
+[  299.346173] ata6: SATA link down (SStatus 4 SControl 300)
+[  299.347314] ata5: SATA link down (SStatus 4 SControl 300)
+[  299.347347] ata1: SATA link down (SStatus 4 SControl 300)
+[  300.916957] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx

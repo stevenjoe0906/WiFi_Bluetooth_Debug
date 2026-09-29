@@ -1,0 +1,117 @@
+=== DATE ===
+Tue Sep 29 06:52:57 PM CEST 2026
+=== PM TEST ===
+[none] core processors platform devices freezer
+=== PM ASYNC ===
+1
+=== AIC ===
+05:00.0 Network controller [0280]: AIC Semiconductor (Shanghai) CO., Ltd. Device [a69c:8d80]
+	Subsystem: Device [0002:0001]
+=== AIC MODULES ===
+=== NVIDIA ===
+nvidia_drm            151552  0
+nvidia_uvm           3891200  0
+nvidia_modeset       1937408  1 nvidia_drm
+nvidia              111693824  3 nvidia_uvm,nvidia_drm,nvidia_modeset
+=== BT ===
+NO AIC BTUSB
+=== IRQ 05:00.0 ===
+=== PROCESSES ===
+      4 I<   -                                kworker/R-rcu_gp
+      5 I<   -                                kworker/R-sync_wq
+      6 I<   -                                kworker/R-kvfree_rcu_reclaim
+      7 I<   -                                kworker/R-slub_flushwq
+      8 I<   -                                kworker/R-netns
+     10 I    -                                kworker/0:1-mm_percpu_wq
+     11 I<   -                                kworker/0:0H-kblockd
+     12 I    -                                kworker/u48:0-events_unbound
+     13 I<   -                                kworker/R-mm_percpu_wq
+     15 I    -                                kworker/u48:1-pm
+     29 I<   -                                kworker/1:0H-kblockd
+     35 I<   -                                kworker/2:0H-kblockd
+     41 I<   -                                kworker/3:0H-kblockd
+     47 I<   -                                kworker/4:0H-kblockd
+     53 I<   -                                kworker/5:0H-kblockd
+     58 I    -                                kworker/6:0-mm_percpu_wq
+     59 I<   -                                kworker/6:0H-kblockd
+     65 I<   -                                kworker/7:0H-kblockd
+     71 I<   -                                kworker/8:0H-kblockd
+     77 I<   -                                kworker/9:0H-kblockd
+     82 I    -                                kworker/10:0-cgroup_free
+     83 I<   -                                kworker/10:0H-kblockd
+     89 I<   -                                kworker/11:0H-kblockd
+     91 I<   -                                kworker/R-inet_frag_wq
+     97 I    -                                kworker/u48:2-events_unbound
+     99 I<   -                                kworker/R-writeback
+    103 I<   -                                kworker/R-kblockd
+    104 I<   -                                kworker/R-blkcg_punt_bio
+    105 I<   -                                kworker/R-kintegrityd
+    107 I<   -                                kworker/R-tpm_dev_wq
+    108 I<   -                                kworker/R-ata_sff
+    109 I<   -                                kworker/R-edac-poller
+    110 I<   -                                kworker/R-devfreq_wq
+    112 I<   -                                kworker/R-quota_events_unbound
+    113 I    -                                kworker/2:1-mm_percpu_wq
+    114 I    -                                kworker/1:1-events
+    116 I<   -                                kworker/R-kthrotld
+    120 I<   -                                kworker/R-acpi_thermal_pm
+    121 I    -                                kworker/7:1-events
+    123 I<   -                                kworker/R-scsi_tmf_0
+    125 I<   -                                kworker/R-scsi_tmf_1
+    127 I<   -                                kworker/R-scsi_tmf_2
+    129 I<   -                                kworker/R-scsi_tmf_3
+    131 I<   -                                kworker/R-scsi_tmf_4
+    133 I<   -                                kworker/R-scsi_tmf_5
+    134 I    -                                kworker/u48:3-events_unbound
+    135 I    -                                kworker/u48:4-events_unbound
+    136 I    -                                kworker/u48:5-events_unbound
+    137 I    -                                kworker/u48:6-events_unbound
+    138 I    -                                kworker/u48:7-pm
+    139 I    -                                kworker/u48:8-events_unbound
+    141 I    -                                kworker/u48:10-pm
+    142 I<   -                                kworker/R-mld
+    143 I<   -                                kworker/R-ipv6_addrconf
+    144 I<   -                                kworker/R-kstrp
+    145 I    -                                kworker/3:1-events
+    146 I    -                                kworker/5:1-events
+    147 I    -                                kworker/8:1-cgroup_release
+    148 I    -                                kworker/4:1-events
+    149 I    -                                kworker/9:1-events
+    150 I    -                                kworker/11:1-mm_percpu_wq
+    154 I<   -                                kworker/R-zswap-shrink
+    155 I<   -                                kworker/u49:0
+    159 I    -                                kworker/11:2-events
+    180 I    -                                kworker/7:2-events
+    223 I    -                                kworker/5:2-events
+    225 I<   -                                kworker/R-nvme-wq
+    226 I<   -                                kworker/R-nvme-reset-wq
+    227 I<   -                                kworker/R-nvme-delete-wq
+    228 I<   -                                kworker/R-nvme-auth-wq
+    236 I<   -                                kworker/11:1H-kblockd
+    237 I<   -                                kworker/5:1H-kblockd
+    250 I<   -                                kworker/8:1H-kblockd
+    252 I    -                                kworker/6:3-events
+    255 I<   -                                kworker/R-ext4-rsv-conversion
+    270 I    -                                kworker/8:2-events
+    273 I<   -                                kworker/2:1H-kblockd
+    316 I<   -                                kworker/3:1H-kblockd
+    329 I    -                                kworker/10:2-mm_percpu_wq
+    330 I    -                                kworker/0:2-events
+    332 I<   -                                kworker/10:1H-kblockd
+    333 I<   -                                kworker/0:1H-kblockd
+    334 I<   -                                kworker/4:1H-kblockd
+    341 I<   -                                kworker/1:1H-kblockd
+    397 I<   -                                kworker/7:1H-kblockd
+    404 I<   -                                kworker/R-led_workqueue
+    441 I    -                                kworker/4:2-mm_percpu_wq
+    446 I<   -                                kworker/R-ttm
+    453 I<   -                                kworker/R-ext4-rsv-conversion
+    455 I<   -                                kworker/R-ext4-rsv-conversion
+    477 I    -                                kworker/2:2-events
+    479 I    -                                kworker/3:2-events
+    767 I    -                                kworker/9:2-events
+    877 I    -                                kworker/1:2-events
+   1244 I<   -                                kworker/9:1H-kblockd
+   1254 I<   -                                kworker/6:1H-kblockd
+   1286 I    -                                kworker/2:0-events
+   1287 I    -                                kworker/1:0-events

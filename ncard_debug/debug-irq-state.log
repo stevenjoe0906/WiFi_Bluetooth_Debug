@@ -1,0 +1,10 @@
+grep -E 'aicwf|aic|05:00' /proc/interrupts
+sleep 10
+grep -E 'aicwf|aic|05:00' /proc/interrupts
+ 149:          0          0          0          0          0          0          0         10          0          0          0          0  PCI-MSI-0000:05:00.0     0-edge      aicwf_pci
+ 149:          0          0          0          0          0          0          0         10          0          0          0          0  PCI-MSI-0000:05:00.0     0-edge      aicwf_pci
+
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [19:56:48]
+$ sudo journalctl -k --since '-30 sec' --no-pager | \
+    grep -E 'AICIRQ|AICTASK|aic8800'

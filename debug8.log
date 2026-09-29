@@ -1,0 +1,5 @@
+$ sudo cat /proc/$(pgrep -o -f 'nvidia-modeset')/stack
+[<0>] _main_loop+0x30/0x160 [nvidia_modeset]
+[<0>] kthread+0xe4/0x120
+[<0>] ret_from_fork+0x2a7/0x330
+[<0>] ret_from_fork_asm+0x1a/0x30

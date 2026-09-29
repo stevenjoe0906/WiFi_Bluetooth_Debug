@@ -1,0 +1,21 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [18:55:52] 
+$ sudo modprobe cfg80211
+sudo insmod ./aic8800D80_fdrv.ko
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [18:55:57] 
+$ echo devices | sudo tee /sys/power/pm_test
+devices
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [18:56:02] 
+$ cat /sys/power/pm_test
+none core processors platform [devices] freezer
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [18:56:07] 
+$ lspci -nnk -s 05:00.0
+05:00.0 Network controller [0280]: <Company Name>. Device [a69c:8d80]
+	Subsystem: Device [0002:0001]
+	Kernel driver in use: aic8800D80_fdrv
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [18:56:16] 
+$ lsmod | grep -E '^(aic8800D80_fdrv|aic_btusb|nvidia)'
+aic8800D80_fdrv       856064  0

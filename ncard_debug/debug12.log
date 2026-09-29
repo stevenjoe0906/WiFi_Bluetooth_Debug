@@ -1,0 +1,19 @@
+# steven @ archlinux in ~ [17:07:41] C:130
+$ sudo modprobe -r aic_btusb
+
+# steven @ archlinux in ~ [17:07:48] 
+$ lsmod | grep -E 'aic_btusb|aic8800'
+
+# steven @ archlinux in ~ [17:08:02] C:1
+$ cd temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [17:08:09] 
+$ sudo modprobe cfg80211
+sudo insmod ./aic8800D80_fdrv.ko
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [17:08:19] 
+$ lsmod | grep -E 'aic_btusb|aic8800'
+aic_btusb              81920  0
+bluetooth            1216512  28 btrtl,aic_btusb,btmtk,btintel,btbcm,bnep,btusb
+aic8800D80_fdrv       864256  0
+cfg80211             1581056  1 aic8800D80_fdrv

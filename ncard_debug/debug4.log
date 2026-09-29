@@ -1,0 +1,4 @@
+$ cat ncard_debug4.log 
+○ nvidia-resume.service - NVIDIA system resume actions
+     Loaded: loaded (/usr/lib/systemd/system/nvidia-resume.service; enabled; preset: disabled)
+     Active: inactive (dead)

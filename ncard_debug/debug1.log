@@ -1,0 +1,55 @@
+[Tue Sep 29 15:29:12 2026] ACPI: bus type drm_connector registered
+[Tue Sep 29 15:29:12 2026] pcieport 0000:00:1c.4: AER: Multiple Correctable error message received from 0000:00:1c.4
+[Tue Sep 29 15:29:12 2026] pcieport 0000:00:1c.4: PCIe Bus Error: severity=Correctable, type=Physical Layer, (Receiver ID)
+[Tue Sep 29 15:29:12 2026] pcieport 0000:00:1c.4:   device [8086:a294] error status/mask=00000001/00002000
+[Tue Sep 29 15:29:12 2026] pcieport 0000:00:1c.4: AER:   Error of this Agent is reported first
+[Tue Sep 29 15:29:12 2026] xhci_hcd 0000:04:00.0: PCIe Bus Error: severity=Correctable, type=Data Link Layer, (Transmitter ID)
+[Tue Sep 29 15:29:12 2026] xhci_hcd 0000:04:00.0:   device [1b21:2142] error status/mask=00001000/00002000
+[Tue Sep 29 15:29:12 2026] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[Tue Sep 29 15:29:12 2026] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[Tue Sep 29 15:29:12 2026] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[Tue Sep 29 15:29:12 2026] RAS: Correctable Errors collector initialized.
+[Tue Sep 29 15:29:15 2026] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[Tue Sep 29 15:29:15 2026] aic_btusb: module verification failed: signature and/or required key missing - tainting kernel
+[Tue Sep 29 15:29:15 2026] input: HDA NVidia HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card1/input10
+[Tue Sep 29 15:29:15 2026] input: HDA NVidia HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card1/input11
+[Tue Sep 29 15:29:15 2026] input: HDA NVidia HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card1/input12
+[Tue Sep 29 15:29:15 2026] input: HDA NVidia HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:01.0/0000:01:00.1/sound/card1/input13
+[Tue Sep 29 15:29:15 2026] nvidia: module license 'NVIDIA' taints kernel.
+[Tue Sep 29 15:29:15 2026] nvidia: module license taints kernel.
+[Tue Sep 29 15:29:16 2026] nvidia-nvlink: Nvlink Core is being initialized, major device number 234
+[Tue Sep 29 15:29:16 2026] nvidia 0000:01:00.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=none:owns=io+mem
+[Tue Sep 29 15:29:16 2026] NVRM: loading NVIDIA UNIX x86_64 Kernel Module  580.178.04  Tue Jul  7 12:38:21 UTC 2026
+[Tue Sep 29 15:29:16 2026] nvidia_uvm: module uses symbols nvUvmInterfaceDisableAccessCntr from proprietary module nvidia, inheriting taint.
+[Tue Sep 29 15:29:16 2026] nvidia-modeset: Loading NVIDIA Kernel Mode Setting Driver for UNIX platforms  580.178.04  Tue Jul  7 12:03:04 UTC 2026
+[Tue Sep 29 15:29:16 2026] [drm] [nvidia-drm] [GPU ID 0x00000100] Loading driver
+[Tue Sep 29 15:29:17 2026] [drm] Initialized nvidia-drm 0.0.0 for 0000:01:00.0 on minor 1
+[Tue Sep 29 15:29:17 2026] nvidia 0000:01:00.0: vgaarb: deactivate vga console
+[Tue Sep 29 15:29:17 2026] fbcon: nvidia-drmdrmfb (fb0) is primary device
+[Tue Sep 29 15:29:17 2026] nvidia 0000:01:00.0: [drm] fb0: nvidia-drmdrmfb frame buffer device
+[Tue Sep 29 15:31:09 2026] PM: suspend entry (deep)
+[Tue Sep 29 15:31:09 2026] PM: suspend debug: Waiting for 5 second(s).
+[Tue Sep 29 15:31:14 2026] PM: suspend exit
+[Tue Sep 29 15:32:44 2026] PM: suspend entry (deep)
+[Tue Sep 29 15:32:44 2026] PM: suspend debug: Waiting for 5 second(s).
+[Tue Sep 29 15:32:49 2026] PM: suspend exit
+[Tue Sep 29 15:35:37 2026] PM: suspend entry (deep)
+[Tue Sep 29 15:35:37 2026] printk: Suspending console(s) (use no_console_suspend to debug)
+[Tue Sep 29 15:35:37 2026] NVRM: GPU 0000:01:00.0: PreserveVideoMemoryAllocations module parameter is set. System Power Management attempted without driver procfs suspend interface. Please refer to the 'Configuring Power Management Support' section in the driver README.
+[Tue Sep 29 15:35:37 2026] nvidia 0000:01:00.0: PM: pci_pm_suspend(): nv_pmops_suspend [nvidia] returns -5
+[Tue Sep 29 15:35:37 2026] nvidia 0000:01:00.0: PM: dpm_run_callback(): pci_pm_suspend returns -5
+[Tue Sep 29 15:35:37 2026] nvidia 0000:01:00.0: PM: failed to suspend async: error -5
+[Tue Sep 29 15:35:37 2026] PM: Some devices failed to suspend, or early wake event detected
+[Tue Sep 29 15:35:37 2026] PM: suspend exit
+[Tue Sep 29 15:43:17 2026] kitty[55599]: segfault at 7ff967a85278 ip 00007ff96851c433 sp 00007fff53fa3a70 error 4 in libwayland-client.so.0.26.0[4433,7ff96851b000+7000] likely on CPU 2 (core 2, socket 0)
+[Tue Sep 29 15:51:44 2026] INFO: task nvidia-modeset/:489 blocked for more than 122 seconds.
+[Tue Sep 29 15:51:44 2026] task:nvidia-modeset/ state:D stack:0     pid:489   tgid:489   ppid:2      task_flags:0x208040 flags:0x00080000
+[Tue Sep 29 15:51:44 2026]  ? __pfx__main_loop+0x10/0x10 [nvidia_modeset 0a069d3a7db351caae62d3b7bf5b2a69be3a9953]
+[Tue Sep 29 15:51:44 2026]  nvkms_kthread_q_callback+0x144/0x170 [nvidia_modeset 0a069d3a7db351caae62d3b7bf5b2a69be3a9953]
+[Tue Sep 29 15:51:44 2026]  _main_loop+0x10e/0x160 [nvidia_modeset 0a069d3a7db351caae62d3b7bf5b2a69be3a9953]
+[Tue Sep 29 15:51:44 2026] INFO: task nvidia-modeset/:489 <reader> blocked on an rw-semaphore likely owned by task systemd-userwor:157892 <writer>
+[Tue Sep 29 15:52:04 2026] nvidia-modeset: WARNING: GPU:0: Lost display notification (0:0x00000000); continuing.
+[Tue Sep 29 15:52:44 2026] pcieport 0000:00:1c.7: AER: Multiple Correctable error message received from 0000:00:1c.7
+[Tue Sep 29 15:52:44 2026] pcieport 0000:00:1c.7: PCIe Bus Error: severity=Correctable, type=Physical Layer, (Receiver ID)
+[Tue Sep 29 15:52:44 2026] pcieport 0000:00:1c.7:   device [8086:a297] error status/mask=000020c1/00002000
+[Tue Sep 29 15:52:44 2026] pcieport 0000:00:1c.7: AER: Multiple Correctable error message received from 0000:00:1c.7 (no details found

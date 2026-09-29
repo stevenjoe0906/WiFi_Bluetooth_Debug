@@ -1,0 +1,256 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [20:52:34] 
+$ {
+    echo '=== DATE ==='
+    date
+
+    echo '=== PM TEST ==='
+    cat /sys/power/pm_test
+
+    echo '=== MODULES ==='
+    lsmod | grep -E '^(aic8800D80_fdrv|aic_btusb|nvidia|netconsole)'
+
+    echo '=== PCI ==='
+    lspci -nnk -s 05:00.0
+
+    echo '=== NETWORK ==='
+    ip -br link
+    iw dev
+
+    echo '=== AIC IRQ ==='
+    grep -E 'aicwf|aic|05:00' /proc/interrupts || true
+
+    echo '=== POWER STATE ==='
+    cat /sys/power/state
+
+    echo '=== RECENT PM/AIC LOG ==='
+    sudo dmesg | tail -200
+} | tee ~/debug25-post-success.log
+=== DATE ===
+Tue Sep 29 08:53:49 PM CEST 2026
+=== PM TEST ===
+none core processors platform [devices] freezer
+=== MODULES ===
+netconsole             53248  0
+aic8800D80_fdrv       860160  0
+=== PCI ===
+05:00.0 Network controller [0280]: AIC Semiconductor (Shanghai) CO., Ltd. Device [a69c:8d80]
+	Subsystem: Device [0002:0001]
+	Kernel driver in use: aic8800D80_fdrv
+=== NETWORK ===
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s31f6        UP             4c:ed:fb:46:fb:c4 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-e4a79a54c4a2  DOWN           b2:92:22:35:63:03 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+docker0          DOWN           e6:f1:55:02:fe:98 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+wlp5s0           DOWN           ec:1a:c3:07:72:9a <BROADCAST,MULTICAST> 
+phy#0
+	Interface wlp5s0
+		ifindex 5
+		wdev 0x1
+		addr ec:1a:c3:07:72:9a
+		type managed
+		txpower 18.00 dBm
+=== AIC IRQ ===
+ 149:          0          0          0          0          0          0          0         10          0          0          0          0  PCI-MSI-0000:05:00.0     0-edge      aicwf_pci
+=== POWER STATE ===
+freeze mem disk
+=== RECENT PM/AIC LOG ===
+[   85.704416] AICIRQ: irq=149 suspending=0 disabled=0
+[   85.704418] AICTASK: enter suspending=0 irq_disabled=1
+[   85.704422] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   85.704423] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_lvl_adj_req()
+[   85.704424] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:enable:0
+[   85.704425] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_1_4:0
+[   85.704425] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_5_9:0
+[   85.704426] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_10_13:0
+[   85.704427] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_42:0
+[   85.704428] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_58:0
+[   85.704428] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_106:0
+[   85.704429] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_122:0
+[   85.704430] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_138:0
+[   85.704430] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_155:0
+[   85.704431] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+[   85.704432] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_ofst2x_req()
+[   85.704433] AICWFDBG(LOGINFO)	get_userconfig_txpwr_ofst2x_in_fdrv:enable      :0
+[   85.704433] AICWFDBG(LOGINFO)	pwrofst2x 2.4g: [0]:11b, [1]:ofdm_highrate, [2]:ofdm_lowrate
+                 chan=	1-4	5-9	10-13
+[   85.704434] AICWFDBG(LOGINFO)	
+                 [0] =
+[   85.704435] AICWFDBG(LOGINFO)		0
+[   85.704435] AICWFDBG(LOGINFO)		0
+[   85.704436] AICWFDBG(LOGINFO)		0
+[   85.704437] AICWFDBG(LOGINFO)	
+                 [1] =
+[   85.704437] AICWFDBG(LOGINFO)		0
+[   85.704438] AICWFDBG(LOGINFO)		0
+[   85.704438] AICWFDBG(LOGINFO)		0
+[   85.704439] AICWFDBG(LOGINFO)	
+                 [2] =
+[   85.704439] AICWFDBG(LOGINFO)		0
+[   85.704440] AICWFDBG(LOGINFO)		0
+[   85.704440] AICWFDBG(LOGINFO)		0
+[   85.704441] AICWFDBG(LOGINFO)	
+               pwrofst2x 5g: [0]:ofdm_lowrate, [1]:ofdm_highrate, [2]:ofdm_midrate
+                 chan=	36-50	51-64	98-114	115-130	131-146	147-166
+[   85.704441] AICWFDBG(LOGINFO)	
+                 [0] =
+[   85.704442] AICWFDBG(LOGINFO)		0
+[   85.704443] AICWFDBG(LOGINFO)		0
+[   85.704443] AICWFDBG(LOGINFO)		0
+[   85.704444] AICWFDBG(LOGINFO)		0
+[   85.704444] AICWFDBG(LOGINFO)		0
+[   85.704445] AICWFDBG(LOGINFO)		0
+[   85.704445] AICWFDBG(LOGINFO)	
+                 [1] =
+[   85.704446] AICWFDBG(LOGINFO)		0
+[   85.704446] AICWFDBG(LOGINFO)		0
+[   85.704447] AICWFDBG(LOGINFO)		0
+[   85.704447] AICWFDBG(LOGINFO)		0
+[   85.704448] AICWFDBG(LOGINFO)		0
+[   85.704448] AICWFDBG(LOGINFO)		0
+[   85.704449] AICWFDBG(LOGINFO)	
+                 [2] =
+[   85.704449] AICWFDBG(LOGINFO)		0
+[   85.704450] AICWFDBG(LOGINFO)		0
+[   85.704450] AICWFDBG(LOGINFO)		0
+[   85.704451] AICWFDBG(LOGINFO)		0
+[   85.704451] AICWFDBG(LOGINFO)		0
+[   85.704452] AICWFDBG(LOGINFO)		0
+[   85.704452] AICWFDBG(LOGINFO)	
+[   85.704453] AICWFDBG(LOGINFO)	rwnx_send_txpwr_ofst2x_req:Do not use txpwr_ofst2x
+[   85.704454] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+[   85.704455] AICWFDBG(LOGTRACE)	>>> rwnx_send_rf_calib_req()
+[   85.704455] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:enable       :0
+[   85.704456] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:xtal_cap     :24
+[   85.704457] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:xtal_cap_fine:31
+[   85.704458] AICWFDBG(LOGTRACE)	rwnx_send_msg (106)MM_SET_RF_CALIB_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   85.704459] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   85.740533] Bluetooth: MGMT ver 1.23
+[   85.745096] NET: Registered PF_ALG protocol family
+[   86.689597] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.689623] AICTASK: enter suspending=0 irq_disabled=1
+[   86.689701] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.689717] AICWFDBG(LOGTRACE)	>>> rwnx_send_get_macaddr_req()
+[   86.689743] AICWFDBG(LOGTRACE)	rwnx_send_msg (116)MM_GET_MAC_ADDR_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   86.689753] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   86.689885] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.689906] AICTASK: enter suspending=0 irq_disabled=1
+[   86.689973] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.689987] AICWFDBG(LOGINFO)	get macaddr: ec:1a:c3:07:72:9a
+[   86.689995] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[   86.690000] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   86.690009] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   86.690553] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.690575] AICTASK: enter suspending=0 irq_disabled=1
+[   86.690648] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.690662] AICWFDBG(LOGTRACE)	>>> rwnx_send_version_req()
+[   86.690668] AICWFDBG(LOGTRACE)	rwnx_send_msg (5)MM_VERSION_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   86.690676] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   86.690750] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.690775] AICTASK: enter suspending=0 irq_disabled=1
+[   86.690845] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.690860] AICWFDBG(LOGTRACE)	>>> rwnx_set_vers()
+[   86.691498] AICWFDBG(LOGINFO)	DFS: radar st = 0
+[   86.691504] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[   86.691513] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[   86.691522] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   86.691531] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   86.691628] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.691653] AICTASK: enter suspending=0 irq_disabled=1
+[   86.691677] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.691891] rwnx_reg_notifier Enter
+[   86.691896] AICWFDBG(LOGINFO)	rwnx_reg_notifier
+[   86.691901] AICWFDBG(LOGINFO)	rwnx_radar_set_domain 
+[   86.691905] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[   86.691911] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   86.691919] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   86.691992] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.692012] AICTASK: enter suspending=0 irq_disabled=1
+[   86.692073] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.692207] AICWFDBG(LOGINFO)	getRegdomainFromRwnxDB set ccode:00 
+[   86.692229] AICWFDBG(LOGINFO)	rwnx_get_countrycode_channels support channel:1 2 3 4 5 6 7 8 9 10 11 12 13 14 36 40 44 48 52 56 60 64 100 104 108 112 116 120 124 128 132 136 140 144 149 153 157 161 165 
+[   86.692264] ieee80211 phy0: 
+               *******************************************************
+               ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+               *******************************************************
+[   86.692271] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[   86.692277] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   86.692286] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000f4cbf4d5 
+[   86.692362] AICIRQ: irq=149 suspending=0 disabled=0
+[   86.692382] AICTASK: enter suspending=0 irq_disabled=1
+[   86.692431] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000f4cbf4d5 
+[   86.692438] AICWFDBG(LOGTRACE)	>>> rwnx_dbgfs_register()
+[   86.692506] AICWFDBG(LOGINFO)	rwnx_interface_add: wlan%d, 2, 10
+[   86.692528] AICWFDBG(LOGINFO)	interface add:ec 1a c3 7 72 9a
+[   86.693162] get_txpwr_max:txpwr_max:18 
+[   86.693176] AICWFDBG(LOGINFO)	New interface create wlan0 
+[   86.699948] aic8800D80_fdrv 0000:05:00.0 wlp5s0: renamed from wlan0
+[  214.728002] netconsole: netconsole: local port 6665
+[  214.728005] netconsole: netconsole: local IPv4 address 192.168.50.105
+[  214.728006] netconsole: netconsole: interface name 'enp0s31f6'
+[  214.728007] netconsole: netconsole: local ethernet address 'ff:ff:ff:ff:ff:ff'
+[  214.728009] netconsole: netconsole: remote port 6666
+[  214.728010] netconsole: netconsole: remote IPv4 address 192.168.50.199
+[  214.728011] netconsole: netconsole: remote ethernet address 34:b1:eb:f2:81:4e
+[  214.734059] printk: console [netcon0] enabled
+[  214.734062] netconsole: network logging started
+[  222.925773] NETCONSOLE_EMERG_TEST
+[  227.501396] NETCONSOLE_INFO_TEST
+[  293.681098] PM: suspend entry (deep)
+[  293.691187] Filesystems sync: 0.010 seconds
+[  293.692851] Freezing user space processes
+[  293.693906] Freezing user space processes completed (elapsed 0.001 seconds)
+[  293.693960] OOM killer disabled.
+[  293.693971] Freezing remaining freezable tasks
+[  293.694902] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  293.694988] printk: Suspending console(s) (use no_console_suspend to debug)
+[  293.714872] AICPM TEST: suspend callback entered, doing nothing
+[  293.715211] serial 00:00: disabled
+[  293.715372] e1000e: EEE TX LPI TIMER: 00000011
+[  293.829986] PM: suspend debug: Waiting for 5 second(s).
+[  298.974086] aicwf_pcie_resume enter: 0
+[  298.974399] AICWFDBG(LOGINFO)	aic_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_patch_table_8800d80_u02.bin  
+[  298.974464] ### Upload fw_patch_table_8800d80_u02.bin fw_patch_table, size=1384
+[  298.974549] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack head_t->len:6 base_len:4 
+[  298.974554] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack memcpy_len:5 
+[  298.974557] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack adid_addrinf:1e7e9c addr_adid:201940 
+[  298.974562] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack id:0 addr:20b43c 
+[  298.974566] addr_adid 0x201940, addr_patch 0x1e0000
+[  298.974571] AICWFDBG(LOGINFO)	### Upload fw_adid_8800d80_u02.bin firmware, @ = 201940
+[  298.974575] AICWFDBG(LOGINFO)	### Load file fw_adid_8800d80_u02.bin
+[  298.974580] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_adid_8800d80_u02.bin  
+[  298.974611] AICWFDBG(LOGINFO)	file md5:f546881a81b960d89a672578eb45a809
+[  298.974619] AICWFDBG(LOGINFO)	size=1708, dst[0]=ee5fd, 0
+[  298.974628] aicpcie:     aic dma set: 840f8000 -> 00201940, size = 6ac
+[  298.974657] aicpcie:     aic dma cnt = ffffffff
+[  298.974661] aicpcie:     aic dma done, dma irq failed!, lli_cnt 65535 -> -1(0)
+[  298.974667] bin upload fail: 201940, err:-1
+[  298.974672] aicwf_resume_access load patch fail 1
+[  298.974675] resume access fail -1
+[  298.974681] aic8800D80_fdrv 0000:05:00.0: PM: dpm_run_callback(): pci_pm_resume returns -1
+[  298.974698] aic8800D80_fdrv 0000:05:00.0: PM: failed to resume async: error -1
+[  298.974702] pcieport 0000:00:1c.7: AER: Multiple Uncorrectable (Non-Fatal) error message received from 0000:05:00.0
+[  298.974729] aic8800D80_fdrv 0000:05:00.0: PCIe Bus Error: severity=Uncorrectable (Non-Fatal), type=Transaction Layer, (Receiver ID)
+[  298.974738] aic8800D80_fdrv 0000:05:00.0:   device [a69c:8d80] error status/mask=00100000/00400000
+[  298.974746] aic8800D80_fdrv 0000:05:00.0:    [20] UnsupReq               (First)
+[  298.974756] aic8800D80_fdrv 0000:05:00.0: AER:   TLP Header: 0x40000001 0x0000000f 0xdf107c00 0x00000000
+[  298.974780] aic8800D80_fdrv 0000:05:00.0: AER: can't recover (no error_detected callback)
+[  298.974837] pcieport 0000:00:1c.7: AER: device recovery failed
+[  298.975269] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io,decodes=io:owns=io+mem
+[  298.977065] serial 00:00: activated
+[  299.006493] nvme nvme0: 8/0/0 default/read/poll queues
+[  299.217517] mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops i915_hdcp_ops [i915])
+[  299.218933] OOM killer enabled.
+[  299.218946] Restarting tasks: Starting
+[  299.219098] Restarting tasks: Done
+[  299.219122] efivarfs: resyncing variable state
+[  299.315746] efivarfs: finished resyncing variable state
+[  299.315775] random: crng reseeded on system resumption
+[  299.318014] PM: suspend exit
+[  299.346079] ata3: SATA link down (SStatus 4 SControl 300)
+[  299.346114] ata4: SATA link down (SStatus 4 SControl 300)
+[  299.346143] ata2: SATA link down (SStatus 4 SControl 300)
+[  299.346173] ata6: SATA link down (SStatus 4 SControl 300)
+[  299.347314] ata5: SATA link down (SStatus 4 SControl 300)
+[  299.347347] ata1: SATA link down (SStatus 4 SControl 300)
+[  300.916957] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx
+[  544.454418] get_txpwr_max:txpwr_max:18 

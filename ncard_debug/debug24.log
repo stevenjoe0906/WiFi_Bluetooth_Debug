@@ -1,0 +1,57 @@
+# steven @ archlinux in ~ [20:14:06] 
+$ {
+    echo '=== PM TRACE MATCH ==='
+    cat /sys/power/pm_trace_dev_match 2>/dev/null || true
+
+    echo '=== PM TRACE ==='
+    cat /sys/power/pm_trace 2>/dev/null || true
+
+    echo '=== PREVIOUS BOOT PM ==='
+    sudo journalctl -k -b -1 --no-pager | \
+        grep -E 'PM:|Magic number|hash matches|pm_trace|AICPM'
+}
+=== PM TRACE MATCH ===
+=== PM TRACE ===
+0
+=== PREVIOUS BOOT PM ===
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00058000-0x00058fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x8fc18000-0x8fc52fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x90007000-0x90008fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x94b34000-0x94b79fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x95c69000-0x95c69fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x97ba4000-0x9afa1fff]
+Sep 29 19:51:54 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x9b000000-0xffffffff]
+Sep 29 19:51:54 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x90007000-0x90007fff] (4096 bytes)
+Sep 29 19:51:54 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x994c1000-0x998b2fff] (4136960 bytes)
+Sep 29 19:51:54 archlinux kernel: PM: RTC time: 17:51:53, date: 2026-09-29
+Sep 29 19:51:54 archlinux kernel: ACPI: PM: (supports S0 S3 S4 S5)
+Sep 29 19:51:54 archlinux kernel: PM:   Magic number: 10:342:897
+Sep 29 19:51:54 archlinux kernel: platform INT340E:00: hash matches
+Sep 29 19:51:54 archlinux kernel: acpi INT340E:00: hash matches
+Sep 29 19:51:54 archlinux kernel: PM: genpd: Disabling unused power domains
+Sep 29 20:09:02 archlinux kernel: PM: Enabling pm_trace changes system date and time during resume.
+                                  PM: Correct system time has to be restored manually after resume.
+Sep 29 20:10:52 archlinux kernel: PM: suspend entry (deep)
+
+
+# steven @ archlinux in ~ [20:14:24] 
+$ sudo journalctl -k -b 0 --no-pager | \
+    grep -Ei 'Magic number|hash matches|pm_trace|PM:'
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00058000-0x00058fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x8fc18000-0x8fc52fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x90007000-0x90008fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x94b34000-0x94b79fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x95c69000-0x95c69fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x97ba4000-0x9afa1fff]
+Sep 10 22:40:52 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x9b000000-0xffffffff]
+Sep 10 22:40:52 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x90007000-0x90007fff] (4096 bytes)
+Sep 10 22:40:52 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x994c1000-0x998b2fff] (4136960 bytes)
+Sep 10 22:40:52 archlinux kernel: PM: RTC time: 03:29:31, date: 2016-01-01
+Sep 10 22:40:52 archlinux kernel: ACPI: PM: (supports S0 S3 S4 S5)
+Sep 10 22:40:52 archlinux kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+Sep 10 22:40:52 archlinux kernel: PM:   Magic number: 0:284:461
+Sep 10 22:40:52 archlinux kernel: PM: genpd: Disabling unused power domains

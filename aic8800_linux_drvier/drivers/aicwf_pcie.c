@@ -1499,17 +1499,50 @@ static int aicwf_pcie_resume(struct pci_dev *pdev)
 
     pr_emerg("AICPM DEBUG47: firmware probe=%08x\n", probe);
 
+    // Debug 47
+    // if (probe == 0xffffffff) {
+    //     pr_emerg("AICPM DEBUG47: firmware inaccessible, reloading\n");
+
+    //     ret = aicwf_resume_access();
+
+    //     pr_emerg("AICPM DEBUG47: firmware reload returned %d\n", ret);
+
+    //     if (ret)
+    //         return ret;
+
+    //     pr_emerg("AICPM DEBUG47: resume exit -- FW RELOADED\n");
+    //     return 0;
+    // }
+
+    // Debug 48
     if (probe == 0xffffffff) {
-        pr_emerg("AICPM DEBUG47: firmware inaccessible, reloading\n");
-
+        u32 probe_after_cfg;
+    
+        pr_emerg("AICPM DEBUG48: firmware inaccessible\n");
+        pr_emerg("AICPM DEBUG48: reprogramming PCIe translation windows\n");
+    
+        /*
+         * Deep S3 appears to lose the AIC device-side PCIe translation
+         * table. Restore the same five mappings programmed during cold
+         * initialization.
+         */
+        aicwf_pcie_cfg(pcidev);
+    
+        probe_after_cfg = readl(pcidev->emb_mbox + 0x20c);
+    
+        pr_emerg("AICPM DEBUG48: probe after pcie_cfg=%08x\n",
+                 probe_after_cfg);
+    
+        pr_emerg("AICPM DEBUG48: starting firmware reload\n");
+    
         ret = aicwf_resume_access();
-
-        pr_emerg("AICPM DEBUG47: firmware reload returned %d\n", ret);
-
+    
+        pr_emerg("AICPM DEBUG48: firmware reload returned %d\n", ret);
+    
         if (ret)
             return ret;
-
-        pr_emerg("AICPM DEBUG47: resume exit -- FW RELOADED\n");
+    
+        pr_emerg("AICPM DEBUG48: resume exit -- FW RELOADED\n");
         return 0;
     }
 

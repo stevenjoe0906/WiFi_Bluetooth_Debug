@@ -1,0 +1,63 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [9:56:53] 
+$ sudo dmesg | grep 'AICPM DEBUG46'
+[   88.824369] AICPM DEBUG46: resume enter
+[   88.824430] AICPM DEBUG46: PCI restore complete
+[   88.824439] AICPM DEBUG46: HDMA+0x0bc=00000000
+[   88.824441] AICPM DEBUG46: MBOX+0x20c=0000003f
+[   88.824443] AICPM DEBUG46: MBOX+0x214=00000fff
+[   88.824445] AICPM DEBUG46: MBOX+0x29c=00000000
+[   88.824447] AICPM DEBUG46: SCTL+0x040=00000000
+[   88.824448] AICPM DEBUG46: SHRM+0x000=00000000
+[   88.824450] AICPM DEBUG46: SHRM+0x7f0=8d042b40
+[   88.824452] AICPM DEBUG46: resume exit -- NO FW RELOAD
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [9:57:12] 
+$ lsusb | grep -i -E 'aic|a69c'
+Bus 001 Device 005: ID a69c:8d85 AICSemi AIC 8800D80
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [9:57:28] 
+$ echo none | sudo tee /sys/power/pm_test
+none
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [9:58:07] 
+$ cat /sys/power/pm_test
+[none] core processors platform devices freezer
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [9:58:11] 
+$ cat /sys/power/mem_sleep
+s2idle [deep]
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [9:58:14] 
+$      
+Broadcast message from root@archlinux on pts/1 (Wed 2026-09-30 09:58:41 CEST):
+
+The system will suspend now!
+
+
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:01:13] 
+$ sudo dmesg | grep 'AICPM DEBUG46'
+[   88.824369] AICPM DEBUG46: resume enter
+[   88.824430] AICPM DEBUG46: PCI restore complete
+[   88.824439] AICPM DEBUG46: HDMA+0x0bc=00000000
+[   88.824441] AICPM DEBUG46: MBOX+0x20c=0000003f
+[   88.824443] AICPM DEBUG46: MBOX+0x214=00000fff
+[   88.824445] AICPM DEBUG46: MBOX+0x29c=00000000
+[   88.824447] AICPM DEBUG46: SCTL+0x040=00000000
+[   88.824448] AICPM DEBUG46: SHRM+0x000=00000000
+[   88.824450] AICPM DEBUG46: SHRM+0x7f0=8d042b40
+[   88.824452] AICPM DEBUG46: resume exit -- NO FW RELOAD
+[  237.600428] AICPM DEBUG46: resume enter
+[  237.600620] AICPM DEBUG46: PCI restore complete
+[  237.600655] AICPM DEBUG46: HDMA+0x0bc=ffffffff
+[  237.600656] AICPM DEBUG46: MBOX+0x20c=ffffffff
+[  237.600664] AICPM DEBUG46: MBOX+0x214=ffffffff
+[  237.600668] AICPM DEBUG46: MBOX+0x29c=ffffffff
+[  237.600672] AICPM DEBUG46: SCTL+0x040=ffffffff
+[  237.600677] AICPM DEBUG46: SHRM+0x000=ffffffff
+[  237.600685] AICPM DEBUG46: SHRM+0x7f0=ffffffff
+[  237.600688] AICPM DEBUG46: resume exit -- NO FW RELOAD
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:01:21] 
+$ lsusb | grep -i -E 'aic|a69c'
+Bus 001 Device 006: ID a69c:8d84 aicsemi AIC Wlan

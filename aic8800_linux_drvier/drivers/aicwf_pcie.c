@@ -1106,7 +1106,7 @@ static int aicwf_pcie_pm_suspend(struct device *dev)
 {
     struct pci_dev *pdev = to_pci_dev(dev);
 
-    pr_emerg("AICPM DEBUG50: dev_pm suspend wrapper\n");
+    pr_emerg("AICPM DEBUG51: dev_pm suspend wrapper\n");
 
     return aicwf_pcie_suspend(pdev, PMSG_SUSPEND);
 }
@@ -1575,11 +1575,11 @@ static int aicwf_pcie_resume_early(struct device *dev)
     u32 probe;
     int ret;
 
-    pr_emerg("AICPM DEBUG50: resume_early enter\n");
+    pr_emerg("AICPM DEBUG51: resume_early enter\n");
 
     /*
      * PCI core should already have restored standard PCI state before
-     * the early phase. Keep these for DEBUG50 so behavior remains as
+     * the early phase. Keep these for DEBUG51 so behavior remains as
      * close to our proven Debug48 path as possible.
      */
     ret = pci_set_power_state(pdev, PCI_D0);
@@ -1595,51 +1595,53 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
     probe = readl(pcidev->emb_mbox + 0x20c);
 
-    pr_emerg("AICPM DEBUG50: firmware probe=%08x\n", probe);
+    pr_emerg("AICPM DEBUG51: firmware probe=%08x\n", probe);
 
     if (probe == 0xffffffff) {
         u32 probe_after_cfg;
 
-        pr_emerg("AICPM DEBUG50: firmware inaccessible\n");
-        pr_emerg("AICPM DEBUG50: reprogramming PCIe translation windows\n");
+        pr_emerg("AICPM DEBUG51: firmware inaccessible\n");
+        pr_emerg("AICPM DEBUG51: reprogramming PCIe translation windows\n");
 
         aicwf_pcie_cfg(pcidev);
 
         probe_after_cfg = readl(pcidev->emb_mbox + 0x20c);
 
-        pr_emerg("AICPM DEBUG50: probe after pcie_cfg=%08x\n",
+        pr_emerg("AICPM DEBUG51: probe after pcie_cfg=%08x\n",
                  probe_after_cfg);
 
-        pr_emerg("AICPM DEBUG50: starting firmware reload\n");
+        pr_emerg("AICPM DEBUG51: starting firmware reload\n");
 
         ret = aicwf_resume_access();
 
-        pr_emerg("AICPM DEBUG50: firmware reload returned %d\n", ret);
+        pr_emerg("AICPM DEBUG51: firmware reload returned %d\n", ret);
 
         if (ret)
             return ret;
 
-        pr_emerg("AICPM DEBUG50: resume_early exit -- FW RELOADED\n");
+        pr_emerg("AICPM DEBUG51: resume_early exit -- FW RELOADED\n");
         return 0;
     }
 
     rwnx_hw->pci_suspending = 0;
 
-    pr_emerg("AICPM DEBUG50: resume_early exit -- FW STILL ALIVE\n");
+    pr_emerg("AICPM DEBUG51: resume_early exit -- FW STILL ALIVE\n");
 
     return 0;
 }
 
 static int aicwf_pcie_suspend_late(struct device *dev)
 {
-    pr_emerg("AICPM DEBUG50: suspend_late\n");
+    pr_emerg("AICPM DEBUG51: suspend_late\n");
     return 0;
 }
 
 static const struct dev_pm_ops aicwf_pcie_pm_ops = {
     .suspend      = aicwf_pcie_pm_suspend,
     .suspend_late = aicwf_pcie_suspend_late,
-    .resume_early = aicwf_pcie_resume_early,
+
+    // DEBUG51 disabled
+    // .resume_early = aicwf_pcie_resume_early,
 };
 
 // static int aicwf_pcie_resume(struct pci_dev *pdev)

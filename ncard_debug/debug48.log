@@ -1,0 +1,622 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [11:27:02] C:130
+$ sudo dmesg | grep 'AICPM DEBUG48'
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [11:27:46] C:1
+$ echo none | sudo tee /sys/power/pm_test
+none
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [11:27:53] 
+$ sudo systemctl suspend
+
+Broadcast message from root@archlinux on pts/1 (Wed 2026-09-30 11:27:58 CEST):
+
+The system will suspend now!
+
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [11:27:58] 
+$ sudo dmesg | grep -E \
+'AICPM DEBUG48|aic dma|load patch fail|fw load fail|AER|Unsupported Request|usb 1-12|error -110|error -71'
+[  120.764810] usb 1-12: PM: calling usb_dev_resume @ 1821, parent: usb1
+[  120.775701] usb 1-12: PM: usb_dev_resume returned 0 after 10876 usecs
+[  520.805261] usb 1-12: PM: calling usb_dev_suspend @ 2036, parent: usb1
+[  520.805526] usb 1-12: PM: usb_dev_suspend returned 0 after 260 usecs
+[  522.448072] AICPM DEBUG48: firmware inaccessible
+[  522.448076] AICPM DEBUG48: reprogramming PCIe translation windows
+[  522.448157] AICPM DEBUG48: probe after pcie_cfg=00000000
+[  522.448159] AICPM DEBUG48: starting firmware reload
+[  522.448250] aicpcie:     aic dma set: 83232000 -> 00201940, size = 6ac
+[  522.448279] aicpcie:     aic dma cnt = 0
+[  522.448304] aicpcie:     aic dma cnt = 1
+[  522.448306] aicpcie:     aic dma done, dma irq success, lli_cnt 0 -> 1(1)
+[  522.448377] aicpcie:     aic dma set: 83232800 -> 40100020, size = 4
+[  522.448401] aicpcie:     aic dma cnt = 2
+[  522.448403] aicpcie:     aic dma done, dma irq success, lli_cnt 1 -> 2(2)
+[  522.448407] aicpcie:     aic dma set: 83238000 -> 001e0000, size = 7fbc
+[  522.448434] aicpcie:     aic dma cnt = 2
+[  522.448464] aicpcie:     aic dma cnt = 2
+[  522.448490] aicpcie:     aic dma cnt = 2
+[  522.448518] aicpcie:     aic dma cnt = 2
+[  522.448544] aicpcie:     aic dma cnt = 2
+[  522.448567] aicpcie:     aic dma cnt = 3
+[  522.448568] aicpcie:     aic dma done, dma irq success, lli_cnt 2 -> 3(3)
+[  522.448571] aicpcie:     aic dma set: 83240000 -> 001e7e9c, size = 4
+[  522.448606] aicpcie:     aic dma cnt = 4
+[  522.448608] aicpcie:     aic dma done, dma irq success, lli_cnt 3 -> 4(4)
+[  522.448610] aicpcie:     aic dma set: 83240800 -> 001e7ea0, size = 4
+[  522.448660] aicpcie:     aic dma cnt = 5
+[  522.448662] aicpcie:     aic dma done, dma irq success, lli_cnt 4 -> 5(5)
+[  522.448664] aicpcie:     aic dma set: 83241000 -> 40500150, size = 4
+[  522.448694] aicpcie:     aic dma cnt = 6
+[  522.448694] aicpcie:     aic dma done, dma irq success, lli_cnt 5 -> 6(6)
+[  522.448696] aicpcie:     aic dma set: 83241800 -> 40500150, size = 4
+[  522.448722] aicpcie:     aic dma cnt = 7
+[  522.448723] aicpcie:     aic dma done, dma irq success, lli_cnt 6 -> 7(7)
+[  522.448725] aicpcie:     aic dma set: 83242000 -> 0020f600, size = 4
+[  522.448754] aicpcie:     aic dma cnt = 8
+[  522.448756] aicpcie:     aic dma done, dma irq success, lli_cnt 7 -> 8(8)
+[  522.448758] aicpcie:     aic dma set: 83242800 -> 40690000, size = 4
+[  522.448787] aicpcie:     aic dma cnt = 9
+[  522.448789] aicpcie:     aic dma done, dma irq success, lli_cnt 8 -> 9(9)
+[  522.448791] aicpcie:     aic dma set: 83243000 -> 0020f604, size = 4
+[  522.448820] aicpcie:     aic dma cnt = a
+[  522.448822] aicpcie:     aic dma done, dma irq success, lli_cnt 9 -> 10(10)
+[  522.448824] aicpcie:     aic dma set: 83243800 -> 40690004, size = 4
+[  522.448853] aicpcie:     aic dma cnt = b
+[  522.448855] aicpcie:     aic dma done, dma irq success, lli_cnt 10 -> 11(11)
+[  522.448857] aicpcie:     aic dma set: 83244000 -> 0020f608, size = 4
+[  522.448883] aicpcie:     aic dma cnt = c
+[  522.448885] aicpcie:     aic dma done, dma irq success, lli_cnt 11 -> 12(12)
+[  522.448887] aicpcie:     aic dma set: 83244800 -> 40690008, size = 4
+[  522.448916] aicpcie:     aic dma cnt = d
+[  522.448918] aicpcie:     aic dma done, dma irq success, lli_cnt 12 -> 13(13)
+[  522.448920] aicpcie:     aic dma set: 83245000 -> 0020f60c, size = 4
+[  522.448950] aicpcie:     aic dma cnt = e
+[  522.448952] aicpcie:     aic dma done, dma irq success, lli_cnt 13 -> 14(14)
+[  522.448954] aicpcie:     aic dma set: 83245800 -> 4069000c, size = 4
+[  522.448979] aicpcie:     aic dma cnt = f
+[  522.448981] aicpcie:     aic dma done, dma irq success, lli_cnt 14 -> 15(15)
+[  522.448983] aicpcie:     aic dma set: 83246000 -> 0020f620, size = 4
+[  522.449009] aicpcie:     aic dma cnt = 10
+[  522.449011] aicpcie:     aic dma done, dma irq success, lli_cnt 15 -> 16(16)
+[  522.449013] aicpcie:     aic dma set: 83246800 -> 0020f624, size = 4
+[  522.449038] aicpcie:     aic dma cnt = 11
+[  522.449040] aicpcie:     aic dma done, dma irq success, lli_cnt 16 -> 17(17)
+[  522.449042] aicpcie:     aic dma set: 83247000 -> 0020f628, size = 4
+[  522.449069] aicpcie:     aic dma cnt = 12
+[  522.449071] aicpcie:     aic dma done, dma irq success, lli_cnt 17 -> 18(18)
+[  522.449073] aicpcie:     aic dma set: 83247800 -> 0020f62c, size = 4
+[  522.449097] aicpcie:     aic dma cnt = 13
+[  522.449099] aicpcie:     aic dma done, dma irq success, lli_cnt 18 -> 19(19)
+[  522.449101] aicpcie:     aic dma set: 83248000 -> 0020f610, size = 4
+[  522.449127] aicpcie:     aic dma cnt = 14
+[  522.449128] aicpcie:     aic dma done, dma irq success, lli_cnt 19 -> 20(20)
+[  522.449130] aicpcie:     aic dma set: 83248800 -> 40690010, size = 4
+[  522.449156] aicpcie:     aic dma cnt = 15
+[  522.449156] aicpcie:     aic dma done, dma irq success, lli_cnt 20 -> 21(21)
+[  522.449158] aicpcie:     aic dma set: 83249000 -> 0020f630, size = 4
+[  522.449186] aicpcie:     aic dma cnt = 16
+[  522.449186] aicpcie:     aic dma done, dma irq success, lli_cnt 21 -> 22(22)
+[  522.449188] aicpcie:     aic dma set: 83249800 -> 0020f634, size = 4
+[  522.449216] aicpcie:     aic dma cnt = 17
+[  522.449217] aicpcie:     aic dma done, dma irq success, lli_cnt 22 -> 23(23)
+[  522.449220] aicpcie:     aic dma set: 8324a000 -> 0020f638, size = 4
+[  522.449246] aicpcie:     aic dma cnt = 18
+[  522.449246] aicpcie:     aic dma done, dma irq success, lli_cnt 23 -> 24(24)
+[  522.449248] aicpcie:     aic dma set: 8324a800 -> 0020f63c, size = 4
+[  522.449277] aicpcie:     aic dma cnt = 19
+[  522.449278] aicpcie:     aic dma done, dma irq success, lli_cnt 24 -> 25(25)
+[  522.449281] aicpcie:     aic dma set: 8324b000 -> 0020f61c, size = 4
+[  522.449307] aicpcie:     aic dma cnt = 1a
+[  522.449307] aicpcie:     aic dma done, dma irq success, lli_cnt 25 -> 26(26)
+[  522.449310] aicpcie:     aic dma set: 8324b800 -> 4069001c, size = 4
+[  522.449341] aicpcie:     aic dma cnt = 1b
+[  522.449343] aicpcie:     aic dma done, dma irq success, lli_cnt 26 -> 27(27)
+[  522.449345] aicpcie:     aic dma set: 8324c000 -> 0020f614, size = 4
+[  522.449371] aicpcie:     aic dma cnt = 1c
+[  522.449373] aicpcie:     aic dma done, dma irq success, lli_cnt 27 -> 28(28)
+[  522.449376] aicpcie:     aic dma set: 8324c800 -> 40690014, size = 4
+[  522.449402] aicpcie:     aic dma cnt = 1d
+[  522.449402] aicpcie:     aic dma done, dma irq success, lli_cnt 28 -> 29(29)
+[  522.449406] aicpcie:     aic dma set: 8324d000 -> 0020f618, size = 4
+[  522.449432] aicpcie:     aic dma cnt = 1e
+[  522.449432] aicpcie:     aic dma done, dma irq success, lli_cnt 29 -> 30(30)
+[  522.449434] aicpcie:     aic dma set: 8324d800 -> 40690018, size = 4
+[  522.449463] aicpcie:     aic dma cnt = 1f
+[  522.449463] aicpcie:     aic dma done, dma irq success, lli_cnt 30 -> 31(31)
+[  522.449467] aicpcie:     aic dma set: 8324e000 -> 40690084, size = 4
+[  522.449492] aicpcie:     aic dma cnt = 20
+[  522.449493] aicpcie:     aic dma done, dma irq success, lli_cnt 31 -> 32(32)
+[  522.449496] aicpcie:     aic dma set: 8324e800 -> 40690080, size = 4
+[  522.449521] aicpcie:     aic dma cnt = 21
+[  522.449522] aicpcie:     aic dma done, dma irq success, lli_cnt 32 -> 33(33)
+[  522.449524] aicpcie:     aic dma set: 8324f000 -> 40680000, size = 4
+[  522.449550] aicpcie:     aic dma cnt = 22
+[  522.449550] aicpcie:     aic dma done, dma irq success, lli_cnt 33 -> 34(34)
+[  522.449573] aicpcie:     aic dma set: 8324f800 -> 00201b38, size = 4
+[  522.449600] aicpcie:     aic dma cnt = 23
+[  522.449602] aicpcie:     aic dma done, dma irq success, lli_cnt 34 -> 35(35)
+[  522.449604] aicpcie:     aic dma set: 83250000 -> 00201b3c, size = 4
+[  522.449631] aicpcie:     aic dma cnt = 24
+[  522.449634] aicpcie:     aic dma done, dma irq success, lli_cnt 35 -> 36(36)
+[  522.449636] aicpcie:     aic dma set: 83250800 -> 002019b0, size = 4
+[  522.449679] aicpcie:     aic dma cnt = 25
+[  522.449681] aicpcie:     aic dma done, dma irq success, lli_cnt 36 -> 37(37)
+[  522.449683] aicpcie:     aic dma set: 83251000 -> 00201b50, size = 4
+[  522.449728] aicpcie:     aic dma cnt = 26
+[  522.449730] aicpcie:     aic dma done, dma irq success, lli_cnt 37 -> 38(38)
+[  522.449732] aicpcie:     aic dma set: 83251800 -> 00201ed0, size = 4
+[  522.449765] aicpcie:     aic dma cnt = 27
+[  522.449767] aicpcie:     aic dma done, dma irq success, lli_cnt 38 -> 39(39)
+[  522.449769] aicpcie:     aic dma set: 83252000 -> 00201b20, size = 4
+[  522.449795] aicpcie:     aic dma cnt = 28
+[  522.449797] aicpcie:     aic dma done, dma irq success, lli_cnt 39 -> 40(40)
+[  522.449799] aicpcie:     aic dma set: 83252800 -> 00201fa8, size = 4
+[  522.449844] aicpcie:     aic dma cnt = 29
+[  522.449846] aicpcie:     aic dma done, dma irq success, lli_cnt 40 -> 41(41)
+[  522.449848] aicpcie:     aic dma set: 83253000 -> 00201d98, size = 4
+[  522.449873] aicpcie:     aic dma cnt = 2a
+[  522.449875] aicpcie:     aic dma done, dma irq success, lli_cnt 41 -> 42(42)
+[  522.449877] aicpcie:     aic dma set: 83253800 -> 00201964, size = 4
+[  522.449926] aicpcie:     aic dma cnt = 2b
+[  522.449928] aicpcie:     aic dma done, dma irq success, lli_cnt 42 -> 43(43)
+[  522.449930] aicpcie:     aic dma set: 83254000 -> 00201dc8, size = 4
+[  522.449956] aicpcie:     aic dma cnt = 2c
+[  522.449958] aicpcie:     aic dma done, dma irq success, lli_cnt 43 -> 44(44)
+[  522.449959] aicpcie:     aic dma set: 83254800 -> 00201e60, size = 4
+[  522.449986] aicpcie:     aic dma cnt = 2d
+[  522.449988] aicpcie:     aic dma done, dma irq success, lli_cnt 44 -> 45(45)
+[  522.449990] aicpcie:     aic dma set: 83255000 -> 00201dc0, size = 4
+[  522.450028] aicpcie:     aic dma cnt = 2e
+[  522.450030] aicpcie:     aic dma done, dma irq success, lli_cnt 45 -> 46(46)
+[  522.450032] aicpcie:     aic dma set: 83255800 -> 00201ddc, size = 4
+[  522.450082] aicpcie:     aic dma cnt = 2f
+[  522.450084] aicpcie:     aic dma done, dma irq success, lli_cnt 46 -> 47(47)
+[  522.450086] aicpcie:     aic dma set: 83256000 -> 00201da4, size = 4
+[  522.450136] aicpcie:     aic dma cnt = 30
+[  522.450138] aicpcie:     aic dma done, dma irq success, lli_cnt 47 -> 48(48)
+[  522.450140] aicpcie:     aic dma set: 83256800 -> 00201970, size = 4
+[  522.450194] aicpcie:     aic dma cnt = 31
+[  522.450196] aicpcie:     aic dma done, dma irq success, lli_cnt 48 -> 49(49)
+[  522.450198] aicpcie:     aic dma set: 83257000 -> 00201950, size = 4
+[  522.450224] aicpcie:     aic dma cnt = 32
+[  522.450226] aicpcie:     aic dma done, dma irq success, lli_cnt 49 -> 50(50)
+[  522.450228] aicpcie:     aic dma set: 83257800 -> 00201fb8, size = 4
+[  522.450279] aicpcie:     aic dma cnt = 33
+[  522.450281] aicpcie:     aic dma done, dma irq success, lli_cnt 50 -> 51(51)
+[  522.450283] aicpcie:     aic dma set: 83258000 -> 00201dd4, size = 4
+[  522.450309] aicpcie:     aic dma cnt = 34
+[  522.450311] aicpcie:     aic dma done, dma irq success, lli_cnt 51 -> 52(52)
+[  522.450313] aicpcie:     aic dma set: 83258800 -> 00201b30, size = 4
+[  522.450339] aicpcie:     aic dma cnt = 35
+[  522.450341] aicpcie:     aic dma done, dma irq success, lli_cnt 52 -> 53(53)
+[  522.450343] aicpcie:     aic dma set: 83259000 -> 00201a54, size = 4
+[  522.450369] aicpcie:     aic dma cnt = 36
+[  522.450371] aicpcie:     aic dma done, dma irq success, lli_cnt 53 -> 54(54)
+[  522.450373] aicpcie:     aic dma set: 83259800 -> 00201af8, size = 4
+[  522.450399] aicpcie:     aic dma cnt = 37
+[  522.450401] aicpcie:     aic dma done, dma irq success, lli_cnt 54 -> 55(55)
+[  522.450403] aicpcie:     aic dma set: 8325a000 -> 00201afc, size = 4
+[  522.450429] aicpcie:     aic dma cnt = 38
+[  522.450431] aicpcie:     aic dma done, dma irq success, lli_cnt 55 -> 56(56)
+[  522.450433] aicpcie:     aic dma set: 8325a800 -> 00201a84, size = 4
+[  522.450459] aicpcie:     aic dma cnt = 39
+[  522.450461] aicpcie:     aic dma done, dma irq success, lli_cnt 56 -> 57(57)
+[  522.450463] aicpcie:     aic dma set: 8325b000 -> 00201eb8, size = 4
+[  522.450489] aicpcie:     aic dma cnt = 3a
+[  522.450491] aicpcie:     aic dma done, dma irq success, lli_cnt 57 -> 58(58)
+[  522.450493] aicpcie:     aic dma set: 8325b800 -> 00201ac8, size = 4
+[  522.450519] aicpcie:     aic dma cnt = 3b
+[  522.450521] aicpcie:     aic dma done, dma irq success, lli_cnt 58 -> 59(59)
+[  522.450523] aicpcie:     aic dma set: 8325c000 -> 00201958, size = 4
+[  522.450548] aicpcie:     aic dma cnt = 3c
+[  522.450550] aicpcie:     aic dma done, dma irq success, lli_cnt 59 -> 60(60)
+[  522.450552] aicpcie:     aic dma set: 8325c800 -> 00201aec, size = 4
+[  522.450578] aicpcie:     aic dma cnt = 3d
+[  522.450580] aicpcie:     aic dma done, dma irq success, lli_cnt 60 -> 61(61)
+[  522.450582] aicpcie:     aic dma set: 8325d000 -> 002019ac, size = 4
+[  522.450608] aicpcie:     aic dma cnt = 3e
+[  522.450610] aicpcie:     aic dma done, dma irq success, lli_cnt 61 -> 62(62)
+[  522.450612] aicpcie:     aic dma set: 8325d800 -> 00201e88, size = 4
+[  522.450638] aicpcie:     aic dma cnt = 3f
+[  522.450640] aicpcie:     aic dma done, dma irq success, lli_cnt 62 -> 63(63)
+[  522.450642] aicpcie:     aic dma set: 8325e000 -> 00201e80, size = 4
+[  522.450669] aicpcie:     aic dma cnt = 40
+[  522.450671] aicpcie:     aic dma done, dma irq success, lli_cnt 63 -> 64(64)
+[  522.450673] aicpcie:     aic dma set: 8325e800 -> 002019a4, size = 4
+[  522.450699] aicpcie:     aic dma cnt = 41
+[  522.450701] aicpcie:     aic dma done, dma irq success, lli_cnt 64 -> 65(65)
+[  522.450703] aicpcie:     aic dma set: 8325f000 -> 00201a04, size = 4
+[  522.450729] aicpcie:     aic dma cnt = 42
+[  522.450731] aicpcie:     aic dma done, dma irq success, lli_cnt 65 -> 66(66)
+[  522.450733] aicpcie:     aic dma set: 8325f800 -> 00201e90, size = 4
+[  522.450760] aicpcie:     aic dma cnt = 43
+[  522.450762] aicpcie:     aic dma done, dma irq success, lli_cnt 66 -> 67(67)
+[  522.450764] aicpcie:     aic dma set: 83260000 -> 00201e68, size = 4
+[  522.450790] aicpcie:     aic dma cnt = 44
+[  522.450792] aicpcie:     aic dma done, dma irq success, lli_cnt 67 -> 68(68)
+[  522.450794] aicpcie:     aic dma set: 83260800 -> 00201da0, size = 4
+[  522.450820] aicpcie:     aic dma cnt = 45
+[  522.450822] aicpcie:     aic dma done, dma irq success, lli_cnt 68 -> 69(69)
+[  522.450824] aicpcie:     aic dma set: 83261000 -> 00201e18, size = 4
+[  522.450849] aicpcie:     aic dma cnt = 46
+[  522.450851] aicpcie:     aic dma done, dma irq success, lli_cnt 69 -> 70(70)
+[  522.450853] aicpcie:     aic dma set: 83261800 -> 00201de0, size = 4
+[  522.450879] aicpcie:     aic dma cnt = 47
+[  522.450881] aicpcie:     aic dma done, dma irq success, lli_cnt 70 -> 71(71)
+[  522.450883] aicpcie:     aic dma set: 83262000 -> 00201eb0, size = 4
+[  522.450910] aicpcie:     aic dma cnt = 48
+[  522.450912] aicpcie:     aic dma done, dma irq success, lli_cnt 71 -> 72(72)
+[  522.450914] aicpcie:     aic dma set: 83262800 -> 00201b28, size = 4
+[  522.450939] aicpcie:     aic dma cnt = 49
+[  522.450941] aicpcie:     aic dma done, dma irq success, lli_cnt 72 -> 73(73)
+[  522.450943] aicpcie:     aic dma set: 83263000 -> 00201e10, size = 4
+[  522.450969] aicpcie:     aic dma cnt = 4a
+[  522.450971] aicpcie:     aic dma done, dma irq success, lli_cnt 73 -> 74(74)
+[  522.450973] aicpcie:     aic dma set: 83263800 -> 00201a88, size = 4
+[  522.450998] aicpcie:     aic dma cnt = 4b
+[  522.451001] aicpcie:     aic dma done, dma irq success, lli_cnt 74 -> 75(75)
+[  522.451005] aicpcie:     aic dma set: 83264000 -> 00201a80, size = 4
+[  522.451043] aicpcie:     aic dma cnt = 4c
+[  522.451045] aicpcie:     aic dma done, dma irq success, lli_cnt 75 -> 76(76)
+[  522.451047] aicpcie:     aic dma set: 83264800 -> 00201b0c, size = 4
+[  522.451073] aicpcie:     aic dma cnt = 4d
+[  522.451075] aicpcie:     aic dma done, dma irq success, lli_cnt 76 -> 77(77)
+[  522.451077] aicpcie:     aic dma set: 83265000 -> 00201fb4, size = 4
+[  522.451103] aicpcie:     aic dma cnt = 4e
+[  522.451105] aicpcie:     aic dma done, dma irq success, lli_cnt 77 -> 78(78)
+[  522.451107] aicpcie:     aic dma set: 83265800 -> 00201b5c, size = 4
+[  522.451140] aicpcie:     aic dma cnt = 4f
+[  522.451142] aicpcie:     aic dma done, dma irq success, lli_cnt 78 -> 79(79)
+[  522.451144] aicpcie:     aic dma set: 83266000 -> 00201eb4, size = 4
+[  522.451185] aicpcie:     aic dma cnt = 50
+[  522.451187] aicpcie:     aic dma done, dma irq success, lli_cnt 79 -> 80(80)
+[  522.451189] aicpcie:     aic dma set: 83266800 -> 002019a8, size = 4
+[  522.451264] aicpcie:     aic dma cnt = 51
+[  522.451266] aicpcie:     aic dma done, dma irq success, lli_cnt 80 -> 81(81)
+[  522.451268] aicpcie:     aic dma set: 83267000 -> 002019c8, size = 4
+[  522.451331] aicpcie:     aic dma cnt = 52
+[  522.451339] aicpcie:     aic dma done, dma irq success, lli_cnt 81 -> 82(82)
+[  522.451342] aicpcie:     aic dma set: 83267800 -> 00201ac4, size = 4
+[  522.451405] aicpcie:     aic dma cnt = 53
+[  522.451407] aicpcie:     aic dma done, dma irq success, lli_cnt 82 -> 83(83)
+[  522.451409] aicpcie:     aic dma set: 83268000 -> 00201ec0, size = 4
+[  522.451459] aicpcie:     aic dma cnt = 54
+[  522.451461] aicpcie:     aic dma done, dma irq success, lli_cnt 83 -> 84(84)
+[  522.451463] aicpcie:     aic dma set: 83268800 -> 00201db8, size = 4
+[  522.451507] aicpcie:     aic dma cnt = 55
+[  522.451508] aicpcie:     aic dma done, dma irq success, lli_cnt 84 -> 85(85)
+[  522.451511] aicpcie:     aic dma set: 83269000 -> 00201a98, size = 4
+[  522.451576] aicpcie:     aic dma cnt = 56
+[  522.451578] aicpcie:     aic dma done, dma irq success, lli_cnt 85 -> 86(86)
+[  522.451581] aicpcie:     aic dma set: 83269800 -> 00201dac, size = 4
+[  522.451613] aicpcie:     aic dma cnt = 57
+[  522.451616] aicpcie:     aic dma done, dma irq success, lli_cnt 86 -> 87(87)
+[  522.451618] aicpcie:     aic dma set: 8326a000 -> 00201fbc, size = 4
+[  522.451659] aicpcie:     aic dma cnt = 58
+[  522.451661] aicpcie:     aic dma done, dma irq success, lli_cnt 87 -> 88(88)
+[  522.451663] aicpcie:     aic dma set: 8326a800 -> 00201e98, size = 4
+[  522.451695] aicpcie:     aic dma cnt = 59
+[  522.451697] aicpcie:     aic dma done, dma irq success, lli_cnt 88 -> 89(89)
+[  522.451700] aicpcie:     aic dma set: 8326b000 -> 002019e4, size = 4
+[  522.451741] aicpcie:     aic dma cnt = 5a
+[  522.451743] aicpcie:     aic dma done, dma irq success, lli_cnt 89 -> 90(90)
+[  522.451745] aicpcie:     aic dma set: 8326b800 -> 00201af4, size = 4
+[  522.451787] aicpcie:     aic dma cnt = 5b
+[  522.451789] aicpcie:     aic dma done, dma irq success, lli_cnt 90 -> 91(91)
+[  522.451792] aicpcie:     aic dma set: 8326c000 -> 00201fd4, size = 4
+[  522.451832] aicpcie:     aic dma cnt = 5c
+[  522.451834] aicpcie:     aic dma done, dma irq success, lli_cnt 91 -> 92(92)
+[  522.451837] aicpcie:     aic dma set: 8326c800 -> 00201fd8, size = 4
+[  522.451877] aicpcie:     aic dma cnt = 5d
+[  522.451879] aicpcie:     aic dma done, dma irq success, lli_cnt 92 -> 93(93)
+[  522.451882] aicpcie:     aic dma set: 8326d000 -> 00201fd0, size = 4
+[  522.451922] aicpcie:     aic dma cnt = 5e
+[  522.451924] aicpcie:     aic dma done, dma irq success, lli_cnt 93 -> 94(94)
+[  522.451927] aicpcie:     aic dma set: 8326d800 -> 00201fc8, size = 4
+[  522.451967] aicpcie:     aic dma cnt = 5f
+[  522.451969] aicpcie:     aic dma done, dma irq success, lli_cnt 94 -> 95(95)
+[  522.451972] aicpcie:     aic dma set: 8326e000 -> 00201fc4, size = 4
+[  522.452012] aicpcie:     aic dma cnt = 60
+[  522.452015] aicpcie:     aic dma done, dma irq success, lli_cnt 95 -> 96(96)
+[  522.452017] aicpcie:     aic dma set: 8326e800 -> 00201fe8, size = 4
+[  522.452065] aicpcie:     aic dma cnt = 61
+[  522.452067] aicpcie:     aic dma done, dma irq success, lli_cnt 96 -> 97(97)
+[  522.452069] aicpcie:     aic dma set: 8326f000 -> 00201fe4, size = 4
+[  522.452110] aicpcie:     aic dma cnt = 62
+[  522.452112] aicpcie:     aic dma done, dma irq success, lli_cnt 97 -> 98(98)
+[  522.452115] aicpcie:     aic dma set: 8326f800 -> 00201fdc, size = 4
+[  522.452141] aicpcie:     aic dma cnt = 63
+[  522.452144] aicpcie:     aic dma done, dma irq success, lli_cnt 98 -> 99(99)
+[  522.452146] aicpcie:     aic dma set: 83270000 -> 00201fe0, size = 4
+[  522.452180] aicpcie:     aic dma cnt = 64
+[  522.452182] aicpcie:     aic dma done, dma irq success, lli_cnt 99 -> 100(100)
+[  522.452184] aicpcie:     aic dma set: 83270800 -> 0020f1dc, size = 4
+[  522.452216] aicpcie:     aic dma cnt = 65
+[  522.452218] aicpcie:     aic dma done, dma irq success, lli_cnt 100 -> 101(101)
+[  522.452220] aicpcie:     aic dma set: 83271000 -> 0020f1e0, size = 4
+[  522.452246] aicpcie:     aic dma cnt = 66
+[  522.452248] aicpcie:     aic dma done, dma irq success, lli_cnt 101 -> 102(102)
+[  522.452250] aicpcie:     aic dma set: 83271800 -> 0020f1e4, size = 4
+[  522.452275] aicpcie:     aic dma cnt = 67
+[  522.452278] aicpcie:     aic dma done, dma irq success, lli_cnt 102 -> 103(103)
+[  522.452280] aicpcie:     aic dma set: 83272000 -> 0020f1e8, size = 4
+[  522.452305] aicpcie:     aic dma cnt = 68
+[  522.452307] aicpcie:     aic dma done, dma irq success, lli_cnt 103 -> 104(104)
+[  522.452309] aicpcie:     aic dma set: 83272800 -> 0020f1ec, size = 4
+[  522.452335] aicpcie:     aic dma cnt = 69
+[  522.452337] aicpcie:     aic dma done, dma irq success, lli_cnt 104 -> 105(105)
+[  522.452339] aicpcie:     aic dma set: 83273000 -> 0020f1f0, size = 4
+[  522.452364] aicpcie:     aic dma cnt = 6a
+[  522.452366] aicpcie:     aic dma done, dma irq success, lli_cnt 105 -> 106(106)
+[  522.452369] aicpcie:     aic dma set: 83273800 -> 0020f1f4, size = 4
+[  522.452394] aicpcie:     aic dma cnt = 6b
+[  522.452396] aicpcie:     aic dma done, dma irq success, lli_cnt 106 -> 107(107)
+[  522.452398] aicpcie:     aic dma set: 83274000 -> 0020f1f8, size = 4
+[  522.452424] aicpcie:     aic dma cnt = 6c
+[  522.452426] aicpcie:     aic dma done, dma irq success, lli_cnt 107 -> 108(108)
+[  522.452428] aicpcie:     aic dma set: 83274800 -> 0020f1fc, size = 4
+[  522.452453] aicpcie:     aic dma cnt = 6d
+[  522.452455] aicpcie:     aic dma done, dma irq success, lli_cnt 108 -> 109(109)
+[  522.452458] aicpcie:     aic dma set: 83275000 -> 40500128, size = 4
+[  522.452483] aicpcie:     aic dma cnt = 6e
+[  522.452485] aicpcie:     aic dma done, dma irq success, lli_cnt 109 -> 110(110)
+[  522.452487] aicpcie:     aic dma set: 83275800 -> 4050004c, size = 4
+[  522.452513] aicpcie:     aic dma cnt = 6f
+[  522.452515] aicpcie:     aic dma done, dma irq success, lli_cnt 110 -> 111(111)
+[  522.452517] aicpcie:     aic dma set: 83276000 -> 4050012c, size = 4
+[  522.452542] aicpcie:     aic dma cnt = 70
+[  522.452544] aicpcie:     aic dma done, dma irq success, lli_cnt 111 -> 112(112)
+[  522.453047] aicpcie:     aic dma set: 83276800 -> 00200938, size = 4
+[  522.453073] aicpcie:     aic dma cnt = 71
+[  522.453075] aicpcie:     aic dma done, dma irq success, lli_cnt 112 -> 113(113)
+[  522.453077] aicpcie:     aic dma set: 83277000 -> 00200928, size = 4
+[  522.453103] aicpcie:     aic dma cnt = 72
+[  522.453105] aicpcie:     aic dma done, dma irq success, lli_cnt 113 -> 114(114)
+[  522.453107] aicpcie:     aic dma set: 83277800 -> 00200a68, size = 4
+[  522.453132] aicpcie:     aic dma cnt = 73
+[  522.453135] aicpcie:     aic dma done, dma irq success, lli_cnt 114 -> 115(115)
+[  522.453137] aicpcie:     aic dma set: 83278000 -> 00200590, size = 4
+[  522.453162] aicpcie:     aic dma cnt = 74
+[  522.453164] aicpcie:     aic dma done, dma irq success, lli_cnt 115 -> 116(116)
+[  522.453166] aicpcie:     aic dma set: 83278800 -> 002003f0, size = 4
+[  522.453191] aicpcie:     aic dma cnt = 75
+[  522.453194] aicpcie:     aic dma done, dma irq success, lli_cnt 116 -> 117(117)
+[  522.453196] aicpcie:     aic dma set: 83279000 -> 00200570, size = 4
+[  522.453221] aicpcie:     aic dma cnt = 76
+[  522.453223] aicpcie:     aic dma done, dma irq success, lli_cnt 117 -> 118(118)
+[  522.453225] aicpcie:     aic dma set: 83279800 -> 00200578, size = 4
+[  522.453250] aicpcie:     aic dma cnt = 77
+[  522.453252] aicpcie:     aic dma done, dma irq success, lli_cnt 118 -> 119(119)
+[  522.453254] aicpcie:     aic dma set: 8327a000 -> 00200948, size = 4
+[  522.453280] aicpcie:     aic dma cnt = 78
+[  522.453282] aicpcie:     aic dma done, dma irq success, lli_cnt 119 -> 120(120)
+[  522.453284] aicpcie:     aic dma set: 8327a800 -> 00200a48, size = 4
+[  522.453309] aicpcie:     aic dma cnt = 79
+[  522.453311] aicpcie:     aic dma done, dma irq success, lli_cnt 120 -> 121(121)
+[  522.453313] aicpcie:     aic dma set: 8327b000 -> 002007f8, size = 4
+[  522.453338] aicpcie:     aic dma cnt = 7a
+[  522.453341] aicpcie:     aic dma done, dma irq success, lli_cnt 121 -> 122(122)
+[  522.453343] aicpcie:     aic dma set: 8327b800 -> 002008d8, size = 4
+[  522.453368] aicpcie:     aic dma cnt = 7b
+[  522.453370] aicpcie:     aic dma done, dma irq success, lli_cnt 122 -> 123(123)
+[  522.453372] aicpcie:     aic dma set: 8327c000 -> 002008e0, size = 4
+[  522.453397] aicpcie:     aic dma cnt = 7c
+[  522.453399] aicpcie:     aic dma done, dma irq success, lli_cnt 123 -> 124(124)
+[  522.453402] aicpcie:     aic dma set: 8327c800 -> 002008e8, size = 4
+[  522.453427] aicpcie:     aic dma cnt = 7d
+[  522.453429] aicpcie:     aic dma done, dma irq success, lli_cnt 124 -> 125(125)
+[  522.453431] aicpcie:     aic dma set: 8327d000 -> 00200798, size = 4
+[  522.453456] aicpcie:     aic dma cnt = 7e
+[  522.453458] aicpcie:     aic dma done, dma irq success, lli_cnt 125 -> 126(126)
+[  522.453461] aicpcie:     aic dma set: 8327d800 -> 00201080, size = 4
+[  522.453486] aicpcie:     aic dma cnt = 7f
+[  522.453488] aicpcie:     aic dma done, dma irq success, lli_cnt 126 -> 127(127)
+[  522.453490] aicpcie:     aic dma set: 8327e000 -> 002009e8, size = 4
+[  522.453515] aicpcie:     aic dma cnt = 80
+[  522.453517] aicpcie:     aic dma done, dma irq success, lli_cnt 127 -> 128(128)
+[  522.453519] aicpcie:     aic dma set: 8327e800 -> 00200a38, size = 4
+[  522.453545] aicpcie:     aic dma cnt = 81
+[  522.453547] aicpcie:     aic dma done, dma irq success, lli_cnt 128 -> 129(129)
+[  522.453549] aicpcie:     aic dma set: 8327f000 -> 00200fc0, size = 4
+[  522.453574] aicpcie:     aic dma cnt = 82
+[  522.453576] aicpcie:     aic dma done, dma irq success, lli_cnt 129 -> 130(130)
+[  522.453578] aicpcie:     aic dma set: 8327f800 -> 00200fb0, size = 4
+[  522.453603] aicpcie:     aic dma cnt = 83
+[  522.453606] aicpcie:     aic dma done, dma irq success, lli_cnt 130 -> 131(131)
+[  522.453608] aicpcie:     aic dma set: 83280000 -> 00201010, size = 4
+[  522.453633] aicpcie:     aic dma cnt = 84
+[  522.453635] aicpcie:     aic dma done, dma irq success, lli_cnt 131 -> 132(132)
+[  522.453637] aicpcie:     aic dma set: 83280800 -> 00201090, size = 4
+[  522.453662] aicpcie:     aic dma cnt = 85
+[  522.453665] aicpcie:     aic dma done, dma irq success, lli_cnt 132 -> 133(133)
+[  522.453667] aicpcie:     aic dma set: 83281000 -> 00200f60, size = 4
+[  522.453692] aicpcie:     aic dma cnt = 86
+[  522.453694] aicpcie:     aic dma done, dma irq success, lli_cnt 133 -> 134(134)
+[  522.453696] aicpcie:     aic dma set: 83281800 -> 00201058, size = 4
+[  522.453721] aicpcie:     aic dma cnt = 87
+[  522.453723] aicpcie:     aic dma done, dma irq success, lli_cnt 134 -> 135(135)
+[  522.453725] aicpcie:     aic dma set: 83282000 -> 00200fa8, size = 4
+[  522.453751] aicpcie:     aic dma cnt = 88
+[  522.453753] aicpcie:     aic dma done, dma irq success, lli_cnt 135 -> 136(136)
+[  522.453755] aicpcie:     aic dma set: 83282800 -> 00200888, size = 4
+[  522.453780] aicpcie:     aic dma cnt = 89
+[  522.453782] aicpcie:     aic dma done, dma irq success, lli_cnt 136 -> 137(137)
+[  522.453784] aicpcie:     aic dma set: 83283000 -> 00200858, size = 4
+[  522.453810] aicpcie:     aic dma cnt = 8a
+[  522.453812] aicpcie:     aic dma done, dma irq success, lli_cnt 137 -> 138(138)
+[  522.453814] aicpcie:     aic dma set: 83283800 -> 002007c8, size = 4
+[  522.453839] aicpcie:     aic dma cnt = 8b
+[  522.453841] aicpcie:     aic dma done, dma irq success, lli_cnt 138 -> 139(139)
+[  522.453843] aicpcie:     aic dma set: 83284000 -> 00201020, size = 4
+[  522.453869] aicpcie:     aic dma cnt = 8c
+[  522.453871] aicpcie:     aic dma done, dma irq success, lli_cnt 139 -> 140(140)
+[  522.453873] aicpcie:     aic dma set: 83284800 -> 00200478, size = 4
+[  522.453898] aicpcie:     aic dma cnt = 8d
+[  522.453900] aicpcie:     aic dma done, dma irq success, lli_cnt 140 -> 141(141)
+[  522.453902] aicpcie:     aic dma set: 83285000 -> 002008a0, size = 4
+[  522.453928] aicpcie:     aic dma cnt = 8e
+[  522.453930] aicpcie:     aic dma done, dma irq success, lli_cnt 141 -> 142(142)
+[  522.453932] aicpcie:     aic dma set: 83285800 -> 001e7f24, size = 4
+[  522.453957] aicpcie:     aic dma cnt = 8f
+[  522.453959] aicpcie:     aic dma done, dma irq success, lli_cnt 142 -> 143(143)
+[  522.488626] aicpcie:     aic dma set: 83286000 -> 00120000, size = 8000
+[  522.488652] aicpcie:     aic dma cnt = 8f
+[  522.488678] aicpcie:     aic dma cnt = 8f
+[  522.488704] aicpcie:     aic dma cnt = 8f
+[  522.488729] aicpcie:     aic dma cnt = 8f
+[  522.488755] aicpcie:     aic dma cnt = 8f
+[  522.488780] aicpcie:     aic dma cnt = 8f
+[  522.488803] aicpcie:     aic dma cnt = 90
+[  522.488804] aicpcie:     aic dma done, dma irq success, lli_cnt 143 -> 144(144)
+[  522.488809] aicpcie:     aic dma set: 8328e000 -> 00128000, size = 8000
+[  522.488836] aicpcie:     aic dma cnt = 90
+[  522.488862] aicpcie:     aic dma cnt = 90
+[  522.488888] aicpcie:     aic dma cnt = 90
+[  522.488913] aicpcie:     aic dma cnt = 90
+[  522.488939] aicpcie:     aic dma cnt = 90
+[  522.488964] aicpcie:     aic dma cnt = 90
+[  522.488987] aicpcie:     aic dma cnt = 91
+[  522.488989] aicpcie:     aic dma done, dma irq success, lli_cnt 144 -> 145(145)
+[  522.488996] aicpcie:     aic dma set: 83296000 -> 00130000, size = 8000
+[  522.489040] aicpcie:     aic dma cnt = 91
+[  522.489075] aicpcie:     aic dma cnt = 91
+[  522.489102] aicpcie:     aic dma cnt = 91
+[  522.489127] aicpcie:     aic dma cnt = 91
+[  522.489153] aicpcie:     aic dma cnt = 91
+[  522.489177] aicpcie:     aic dma cnt = 92
+[  522.489178] aicpcie:     aic dma done, dma irq success, lli_cnt 145 -> 146(146)
+[  522.489182] aicpcie:     aic dma set: 8329e000 -> 00138000, size = 8000
+[  522.489210] aicpcie:     aic dma cnt = 92
+[  522.489235] aicpcie:     aic dma cnt = 92
+[  522.489261] aicpcie:     aic dma cnt = 92
+[  522.489287] aicpcie:     aic dma cnt = 92
+[  522.489312] aicpcie:     aic dma cnt = 92
+[  522.489337] aicpcie:     aic dma cnt = 92
+[  522.489360] aicpcie:     aic dma cnt = 93
+[  522.489362] aicpcie:     aic dma done, dma irq success, lli_cnt 146 -> 147(147)
+[  522.489366] aicpcie:     aic dma set: 832a6000 -> 00140000, size = 8000
+[  522.489393] aicpcie:     aic dma cnt = 93
+[  522.489419] aicpcie:     aic dma cnt = 93
+[  522.489444] aicpcie:     aic dma cnt = 93
+[  522.489470] aicpcie:     aic dma cnt = 93
+[  522.489496] aicpcie:     aic dma cnt = 93
+[  522.489521] aicpcie:     aic dma cnt = 93
+[  522.489543] aicpcie:     aic dma cnt = 94
+[  522.489545] aicpcie:     aic dma done, dma irq success, lli_cnt 147 -> 148(148)
+[  522.489549] aicpcie:     aic dma set: 832ae000 -> 00148000, size = 8000
+[  522.489576] aicpcie:     aic dma cnt = 94
+[  522.489602] aicpcie:     aic dma cnt = 94
+[  522.489628] aicpcie:     aic dma cnt = 94
+[  522.489653] aicpcie:     aic dma cnt = 94
+[  522.489679] aicpcie:     aic dma cnt = 94
+[  522.489704] aicpcie:     aic dma cnt = 94
+[  522.489727] aicpcie:     aic dma cnt = 95
+[  522.489729] aicpcie:     aic dma done, dma irq success, lli_cnt 148 -> 149(149)
+[  522.489733] aicpcie:     aic dma set: 832b8000 -> 00150000, size = 8000
+[  522.489770] aicpcie:     aic dma cnt = 95
+[  522.489795] aicpcie:     aic dma cnt = 95
+[  522.489821] aicpcie:     aic dma cnt = 95
+[  522.489847] aicpcie:     aic dma cnt = 95
+[  522.489872] aicpcie:     aic dma cnt = 95
+[  522.489895] aicpcie:     aic dma cnt = 96
+[  522.489896] aicpcie:     aic dma done, dma irq success, lli_cnt 149 -> 150(150)
+[  522.489900] aicpcie:     aic dma set: 832c0000 -> 00158000, size = 8000
+[  522.489928] aicpcie:     aic dma cnt = 96
+[  522.489953] aicpcie:     aic dma cnt = 96
+[  522.489979] aicpcie:     aic dma cnt = 96
+[  522.490018] aicpcie:     aic dma cnt = 96
+[  522.490045] aicpcie:     aic dma cnt = 96
+[  522.490068] aicpcie:     aic dma cnt = 97
+[  522.490069] aicpcie:     aic dma done, dma irq success, lli_cnt 150 -> 151(151)
+[  522.490073] aicpcie:     aic dma set: 832c8000 -> 00160000, size = 8000
+[  522.490105] aicpcie:     aic dma cnt = 97
+[  522.490131] aicpcie:     aic dma cnt = 97
+[  522.490157] aicpcie:     aic dma cnt = 97
+[  522.490182] aicpcie:     aic dma cnt = 97
+[  522.490208] aicpcie:     aic dma cnt = 97
+[  522.490231] aicpcie:     aic dma cnt = 98
+[  522.490232] aicpcie:     aic dma done, dma irq success, lli_cnt 151 -> 152(152)
+[  522.490236] aicpcie:     aic dma set: 832d0000 -> 00168000, size = 7e38
+[  522.490263] aicpcie:     aic dma cnt = 98
+[  522.490289] aicpcie:     aic dma cnt = 98
+[  522.490315] aicpcie:     aic dma cnt = 98
+[  522.490340] aicpcie:     aic dma cnt = 98
+[  522.490366] aicpcie:     aic dma cnt = 98
+[  522.490389] aicpcie:     aic dma cnt = 98
+[  522.490412] aicpcie:     aic dma cnt = 99
+[  522.490413] aicpcie:     aic dma done, dma irq success, lli_cnt 152 -> 153(153)
+[  522.490417] aicpcie:     aic dma set: 00120198 -> 832d8000, size = 4
+[  522.490443] aicpcie:     aic dma cnt = 9a
+[  522.490445] aicpcie:     aic dma done, dma irq success, lli_cnt 153 -> 154(154)
+[  522.492011] aicpcie:     aic dma set: 001201a0 -> 832d8800, size = 4
+[  522.492037] aicpcie:     aic dma cnt = 9b
+[  522.492039] aicpcie:     aic dma done, dma irq success, lli_cnt 154 -> 155(155)
+[  522.494038] aicpcie:     aic dma set: 0012001c -> 832d9000, size = 4
+[  522.494062] aicpcie:     aic dma cnt = 9c
+[  522.494064] aicpcie:     aic dma done, dma irq success, lli_cnt 155 -> 156(156)
+[  522.496038] aicpcie:     aic dma set: 001201a4 -> 832d9800, size = 4
+[  522.496061] aicpcie:     aic dma cnt = 9d
+[  522.496076] aicpcie:     aic dma done, dma irq success, lli_cnt 156 -> 157(157)
+[  522.498016] aicpcie:     aic dma set: 832da000 -> 00170400, size = 4
+[  522.498039] aicpcie:     aic dma cnt = 9e
+[  522.498054] aicpcie:     aic dma done, dma irq success, lli_cnt 157 -> 158(158)
+[  522.498056] aicpcie:     aic dma set: 832da800 -> 00170408, size = 4
+[  522.498081] aicpcie:     aic dma cnt = 9f
+[  522.498083] aicpcie:     aic dma done, dma irq success, lli_cnt 158 -> 159(159)
+[  522.498085] aicpcie:     aic dma set: 832db000 -> 00170404, size = 4
+[  522.498110] aicpcie:     aic dma cnt = a0
+[  522.498112] aicpcie:     aic dma done, dma irq success, lli_cnt 159 -> 160(160)
+[  522.498114] aicpcie:     aic dma set: 832db800 -> 0017040c, size = 4
+[  522.498139] aicpcie:     aic dma cnt = a1
+[  522.498141] aicpcie:     aic dma done, dma irq success, lli_cnt 160 -> 161(161)
+[  522.498143] aicpcie:     aic dma set: 832dc000 -> 00175b18, size = 4
+[  522.498168] aicpcie:     aic dma cnt = a2
+[  522.498170] aicpcie:     aic dma done, dma irq success, lli_cnt 161 -> 162(162)
+[  522.498172] aicpcie:     aic dma set: 832dc800 -> 00175b1c, size = 4
+[  522.498197] aicpcie:     aic dma cnt = a3
+[  522.498199] aicpcie:     aic dma done, dma irq success, lli_cnt 162 -> 163(163)
+[  522.498205] aicpcie:     aic dma set: 832dd000 -> 00170430, size = 4
+[  522.498229] aicpcie:     aic dma cnt = a4
+[  522.498231] aicpcie:     aic dma done, dma irq success, lli_cnt 163 -> 164(164)
+[  522.498233] aicpcie:     aic dma set: 832dd800 -> 00170434, size = 4
+[  522.498258] aicpcie:     aic dma cnt = a5
+[  522.498260] aicpcie:     aic dma done, dma irq success, lli_cnt 164 -> 165(165)
+[  522.498262] aicpcie:     aic dma set: 832de000 -> 00170438, size = 4
+[  522.498287] aicpcie:     aic dma cnt = a6
+[  522.498289] aicpcie:     aic dma done, dma irq success, lli_cnt 165 -> 166(166)
+[  522.498291] aicpcie:     aic dma set: 832de800 -> 0017043c, size = 4
+[  522.498316] aicpcie:     aic dma cnt = a7
+[  522.498318] aicpcie:     aic dma done, dma irq success, lli_cnt 166 -> 167(167)
+[  522.618077] usb 1-12: PM: calling usb_dev_resume @ 2087, parent: usb1
+[  522.741124] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[  523.202870] AICPM DEBUG48: firmware reload returned 0
+[  523.203603] AICPM DEBUG48: resume exit -- FW RELOADED
+[  527.994267] usb 1-12: device descriptor read/64, error -110
+[  543.866520] usb 1-12: device descriptor read/64, error -110
+[  544.082447] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[  549.498633] usb 1-12: device descriptor read/64, error -110
+[  565.370794] usb 1-12: device descriptor read/64, error -110
+[  565.586793] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[  576.730815] usb 1-12: device not accepting address 5, error -62
+[  576.845914] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[  587.994959] usb 1-12: device not accepting address 5, error -62
+[  587.998406] usb 1-12: PM: usb_dev_resume returned 0 after 65379480 usecs
+[  588.028795] usb 1-12: USB disconnect, device number 5
+[  588.142915] usb 1-12: new high-speed USB device number 6 using xhci_hcd
+[  593.530999] usb 1-12: device descriptor read/64, error -110
+[  609.402935] usb 1-12: device descriptor read/64, error -110
+[  609.618831] usb 1-12: new high-speed USB device number 7 using xhci_hcd
+[  615.034897] usb 1-12: device descriptor read/64, error -110
+[  630.928665] usb 1-12: device descriptor read/64, error -110
+[  631.412356] usb 1-12: new high-speed USB device number 8 using xhci_hcd
+[  642.301957] usb 1-12: device not accepting address 8, error -62
+[  642.414022] usb 1-12: new high-speed USB device number 9 using xhci_hcd
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [11:30:59] 
+$ lsusb | grep -i -E 'aic|a69c'
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [11:31:10] C:1
+$ ip link show wlp5s0
+5: wlp5s0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether ec:1a:c3:07:72:9a brd ff:ff:ff:ff:ff:ff
+    altname wlxec1ac307729a

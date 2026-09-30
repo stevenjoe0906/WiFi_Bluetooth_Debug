@@ -1,0 +1,1595 @@
+[Wed Sep 30 09:33:57 2026] scsi host1: PM: calling scsi_bus_suspend @ 1837, parent: ata2
+[Wed Sep 30 09:33:57 2026] scsi host1: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] scsi host0: PM: calling scsi_bus_suspend @ 1837, parent: ata1
+[Wed Sep 30 09:33:57 2026] scsi host0: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] scsi host2: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input21: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] ieee80211 phy0: PM: calling wiphy_suspend [cfg80211] @ 1839, parent: 0000:05:00.0
+[Wed Sep 30 09:33:57 2026] input input20: PM: calling input_dev_suspend @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] input input20: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input19: PM: calling input_dev_suspend @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] ieee80211 phy0: PM: wiphy_suspend [cfg80211] returned 0 after 6 usecs
+[Wed Sep 30 09:33:57 2026] input input19: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend @ 14, parent: 0000:00:1c.7
+[Wed Sep 30 09:33:57 2026] input input18: PM: calling input_dev_suspend @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] AICPM S01 ENTER
+[Wed Sep 30 09:33:57 2026] input input18: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] AICPM S04 vif loop done
+[Wed Sep 30 09:33:57 2026] input input17: PM: calling input_dev_suspend @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] AICPM S13 set pci_suspending
+[Wed Sep 30 09:33:57 2026] input input17: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] AICPM S14 before cb_lock
+[Wed Sep 30 09:33:57 2026] input input16: PM: calling input_dev_suspend @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] AICPM S15 cb_lock acquired
+[Wed Sep 30 09:33:57 2026] input input16: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] AICPM S18 cb_lock released
+[Wed Sep 30 09:33:57 2026] input input15: PM: calling input_dev_suspend @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] AICPM S19 before pci_save_state
+[Wed Sep 30 09:33:57 2026] input input15: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] AICPM S20 pci_save_state ret=0
+[Wed Sep 30 09:33:57 2026] sound pcmC1D8p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] AICPM S21 before pci_disable_device
+[Wed Sep 30 09:33:57 2026] sound pcmC1D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 1 usecs
+[Wed Sep 30 09:33:57 2026] AICPM S22 after pci_disable_device
+[Wed Sep 30 09:33:57 2026] sound pcmC1D7p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] AICPM S23 before pci_set_power_state
+[Wed Sep 30 09:33:57 2026] sound pcmC1D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC1D3p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] sound pcmC1D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC1D2c: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] sound pcmC1D2c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC1D1p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] sound pcmC1D1p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC1D0c: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] sound pcmC1D0c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC1D0p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card1
+[Wed Sep 30 09:33:57 2026] sound pcmC1D0p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input14: PM: calling input_dev_suspend @ 1805, parent: acpi.video_bus.0
+[Wed Sep 30 09:33:57 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend @ 12, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] input input14: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] AICPM S24 EXIT ret=0
+[Wed Sep 30 09:33:57 2026] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend returned 0 after 1072 usecs
+[Wed Sep 30 09:33:57 2026] i915 0000:00:02.0: PM: calling pci_pm_suspend @ 139, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend returned 0 after 18760 usecs
+[Wed Sep 30 09:33:57 2026] usb usb2: PM: usb_dev_suspend returned 0 after 21136 usecs
+[Wed Sep 30 09:33:57 2026] usb usb4: PM: usb_dev_suspend returned 0 after 21620 usecs
+[Wed Sep 30 09:33:57 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend @ 1840, parent: 0000:00:1c.4
+[Wed Sep 30 09:33:57 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend returned 0 after 399 usecs
+[Wed Sep 30 09:33:57 2026] platform coretemp.0: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] platform coretemp.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input13: PM: calling input_dev_suspend @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] input input13: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input12: PM: calling input_dev_suspend @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] input input12: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input11: PM: calling input_dev_suspend @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] input input11: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input10: PM: calling input_dev_suspend @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] input input10: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC0D9p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] sound pcmC0D9p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC0D8p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] sound pcmC0D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC0D7p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] sound pcmC0D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] sound pcmC0D3p: PM: calling do_pcm_suspend [snd_pcm] @ 1805, parent: card0
+[Wed Sep 30 09:33:57 2026] sound pcmC0D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input9: PM: calling input_dev_suspend @ 1805, parent: eeepc-wmi
+[Wed Sep 30 09:33:57 2026] input input9: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] eeepc-wmi eeepc-wmi: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] eeepc-wmi eeepc-wmi: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] iTCO_wdt iTCO_wdt: PM: calling platform_pm_suspend @ 1805, parent: 0000:00:1f.4
+[Wed Sep 30 09:33:57 2026] iTCO_wdt iTCO_wdt: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend @ 97, parent: 0000:00:01.0
+[Wed Sep 30 09:33:57 2026] input input8: PM: calling input_dev_suspend @ 1805, parent: pcspkr
+[Wed Sep 30 09:33:57 2026] input input8: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend @ 14, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] mei_me 0000:00:16.0: PM: calling pci_pm_suspend @ 135, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend @ 138, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] input input7: PM: calling input_dev_suspend @ 1805, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:33:57 2026] e1000e: EEE TX LPI TIMER: 00000011
+[Wed Sep 30 09:33:57 2026] input input7: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input6: PM: calling input_dev_suspend @ 1805, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:33:57 2026] input input6: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] nvme 0000:02:00.0: PM: calling pci_pm_suspend @ 1840, parent: 0000:00:1b.0
+[Wed Sep 30 09:33:57 2026] input input5: PM: calling input_dev_suspend @ 1805, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:33:57 2026] input input5: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] leds input4::kana: PM: calling led_suspend @ 1805, parent: input4
+[Wed Sep 30 09:33:57 2026] leds input4::kana: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] leds input4::compose: PM: calling led_suspend @ 1805, parent: input4
+[Wed Sep 30 09:33:57 2026] leds input4::compose: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] leds input4::scrolllock: PM: calling led_suspend @ 1805, parent: input4
+[Wed Sep 30 09:33:57 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend returned 0 after 64 usecs
+[Wed Sep 30 09:33:57 2026] leds input4::scrolllock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] leds input4::capslock: PM: calling led_suspend @ 1805, parent: input4
+[Wed Sep 30 09:33:57 2026] leds input4::capslock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] leds input4::numlock: PM: calling led_suspend @ 1805, parent: input4
+[Wed Sep 30 09:33:57 2026] leds input4::numlock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input4: PM: calling input_dev_suspend @ 1805, parent: 0003:0C45:7667.0002
+[Wed Sep 30 09:33:57 2026] input input4: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input3: PM: calling input_dev_suspend @ 1805, parent: 0003:093A:2510.0001
+[Wed Sep 30 09:33:57 2026] input input3: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_suspend @ 1805, parent: rtc0
+[Wed Sep 30 09:33:57 2026] alarmtimer alarmtimer.0.auto: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] rtc rtc0: PM: calling rtc_suspend @ 1805, parent: PNP0B00:00
+[Wed Sep 30 09:33:57 2026] rtc rtc0: PM: rtc_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026]  ata3: PM: calling ata_port_pm_suspend @ 1845, parent: 0000:00:17.0
+[Wed Sep 30 09:33:57 2026]  ata5: PM: calling ata_port_pm_suspend @ 1843, parent: 0000:00:17.0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.31: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026]  ata1: PM: calling ata_port_pm_suspend @ 1839, parent: 0000:00:17.0
+[Wed Sep 30 09:33:57 2026]  ata2: PM: calling ata_port_pm_suspend @ 1844, parent: 0000:00:17.0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.31: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026]  ata4: PM: calling ata_port_pm_suspend @ 1841, parent: 0000:00:17.0
+[Wed Sep 30 09:33:57 2026]  ata6: PM: calling ata_port_pm_suspend @ 1842, parent: 0000:00:17.0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.30: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.30: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] usb 1-10: PM: calling usb_dev_suspend @ 1829, parent: usb1
+[Wed Sep 30 09:33:57 2026] usb 1-9: PM: calling usb_dev_suspend @ 140, parent: usb1
+[Wed Sep 30 09:33:57 2026] port serial8250:0.29: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.29: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.28: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.28: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.27: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.27: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.26: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.26: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.25: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.25: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.24: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.24: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026]  ata1: PM: ata_port_pm_suspend returned 0 after 86 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.23: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.23: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.22: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026]  ata5: PM: ata_port_pm_suspend returned 0 after 117 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.22: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.21: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.21: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.20: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] usb 1-9: PM: usb_dev_suspend returned 0 after 115 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.20: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.19: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.19: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.18: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.18: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026]  ata6: PM: ata_port_pm_suspend returned 0 after 173 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.17: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026]  ata2: PM: ata_port_pm_suspend returned 0 after 206 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.17: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] mei_me 0000:00:16.0: PM: pci_pm_suspend returned 0 after 380 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.16: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.16: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.15: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.15: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.14: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.14: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.13: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.13: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.12: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.12: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.11: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.11: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.10: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.10: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.9: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.9: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.8: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.8: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.7: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.7: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.6: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.6: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.5: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.5: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.4: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.4: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.3: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.3: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.2: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.2: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port serial8250:0.1: PM: calling pm_runtime_force_suspend @ 1805, parent: serial8250:0
+[Wed Sep 30 09:33:57 2026] port serial8250:0.1: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] serial8250 serial8250: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] serial8250 serial8250: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] port 00:00:0.0: PM: calling pm_runtime_force_suspend @ 1805, parent: 00:00:0
+[Wed Sep 30 09:33:57 2026] port 00:00:0.0: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input2: PM: calling input_dev_suspend @ 1805, parent: LNXPWRBN:00
+[Wed Sep 30 09:33:57 2026] input input2: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input1: PM: calling input_dev_suspend @ 1805, parent: PNP0C0C:00
+[Wed Sep 30 09:33:57 2026] input input1: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] input input0: PM: calling input_dev_suspend @ 1805, parent: PNP0C0E:00
+[Wed Sep 30 09:33:57 2026] input input0: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] pcspkr pcspkr: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] pcspkr pcspkr: PM: platform_pm_suspend returned 0 after 185 usecs
+[Wed Sep 30 09:33:57 2026] serial 00:00: PM: calling pnp_bus_suspend @ 1805, parent: pnp0
+[Wed Sep 30 09:33:57 2026] serial 00:00: disabled
+[Wed Sep 30 09:33:57 2026] serial 00:00: PM: pnp_bus_suspend returned 0 after 279 usecs
+[Wed Sep 30 09:33:57 2026] platform efivars.0: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] platform efivars.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] platform rtc-efi.0: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] platform rtc-efi.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:04: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:04: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:03: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:03: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:02: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:02: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:01: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:01: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:00: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-fan PNP0C0B:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] platform INT340E:00: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] platform INT340E:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend @ 1805, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:33:57 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:33:57 2026]  ata3: PM: ata_port_pm_suspend returned 0 after 1160 usecs
+[Wed Sep 30 09:33:57 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend returned 0 after 111 usecs
+[Wed Sep 30 09:33:57 2026] platform PNP0C04:00: PM: calling platform_pm_suspend @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:33:57 2026] platform PNP0C04:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] platform PNP0103:00: PM: calling platform_pm_suspend @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:33:57 2026] platform PNP0103:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] platform INT0800:00: PM: calling platform_pm_suspend @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:33:57 2026] platform INT0800:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:33:57 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026]  ata4: PM: ata_port_pm_suspend returned 0 after 1244 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend @ 1833, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend @ 1832, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] platform acpi-cpufreq: PM: calling platform_pm_suspend @ 1805, parent: platform
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend @ 1837, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] pci 0000:00:1f.2: PM: calling pci_pm_suspend @ 135, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] ahci 0000:00:17.0: PM: calling pci_pm_suspend @ 1839, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] platform acpi-cpufreq: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1c.7: PM: pci_pm_suspend returned 0 after 6 usecs
+[Wed Sep 30 09:33:57 2026] ahci 0000:00:17.0: PM: pci_pm_suspend returned 0 after 5 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1c.0: PM: pci_pm_suspend returned 0 after 9 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1d.0: PM: pci_pm_suspend returned 0 after 9 usecs
+[Wed Sep 30 09:33:57 2026] pci 0000:00:1f.2: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] pci 0000:00:1f.0: PM: calling pci_pm_suspend @ 1844, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] pci 0000:00:1f.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend @ 1834, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1c.4: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 09:33:57 2026] regulator regulator.0: PM: calling regulator_suspend @ 1805, parent: reg-dummy
+[Wed Sep 30 09:33:57 2026] regulator regulator.0: PM: regulator_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] usb 1-10: PM: usb_dev_suspend returned 0 after 21458 usecs
+[Wed Sep 30 09:33:57 2026] usb usb1: PM: calling usb_dev_suspend @ 1831, parent: 0000:00:14.0
+[Wed Sep 30 09:33:57 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend returned 0 after 27638 usecs
+[Wed Sep 30 09:33:57 2026] pci 0000:01:00.0: PM: calling pci_pm_suspend @ 1845, parent: 0000:00:01.0
+[Wed Sep 30 09:33:57 2026] pci 0000:01:00.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:01.0: PM: calling pci_pm_suspend @ 1838, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:01.0: PM: pci_pm_suspend returned 0 after 1 usecs
+[Wed Sep 30 09:33:57 2026] nvme 0000:02:00.0: PM: pci_pm_suspend returned 0 after 30718 usecs
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend @ 1835, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] pcieport 0000:00:1b.0: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 09:33:57 2026] usb usb1: PM: usb_dev_suspend returned 0 after 9933 usecs
+[Wed Sep 30 09:33:57 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend @ 142, parent: pci0000:00
+[Wed Sep 30 09:33:57 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend returned 0 after 130 usecs
+[Wed Sep 30 09:33:57 2026] e1000e 0000:00:1f.6: PM: pci_pm_suspend returned 0 after 50741 usecs
+[Wed Sep 30 09:33:57 2026] i915 0000:00:02.0: PM: pci_pm_suspend returned 0 after 120046 usecs
+[Wed Sep 30 09:33:57 2026] PM: suspend of devices complete after 142.870 msecs
+[Wed Sep 30 09:33:57 2026] PM: start suspend of devices complete after 157.810 msecs
+[Wed Sep 30 09:33:57 2026] PM: suspend debug: Waiting for 5 second(s).
+[Wed Sep 30 09:34:02 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_resume @ 1836, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:01.0: PM: calling pci_pm_resume @ 139, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] skl_uncore 0000:00:00.0: PM: pci_pm_resume returned 0 after 33 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:01.0: PM: pci_pm_resume returned 0 after 15 usecs
+[Wed Sep 30 09:34:02 2026] i915 0000:00:02.0: PM: calling pci_pm_resume @ 14, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_resume @ 1836, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] mei_me 0000:00:16.0: PM: calling pci_pm_resume @ 139, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] ahci 0000:00:17.0: PM: calling pci_pm_resume @ 1831, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] regulator regulator.0: PM: calling regulator_resume @ 1805, parent: reg-dummy
+[Wed Sep 30 09:34:02 2026] regulator regulator.0: PM: regulator_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_resume @ 142, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_resume @ 1835, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] ahci 0000:00:17.0: PM: pci_pm_resume returned 0 after 61 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1c.0: PM: pci_pm_resume returned 0 after 19 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1b.0: PM: pci_pm_resume returned 0 after 42 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_resume @ 1840, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_resume @ 1838, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_resume @ 1845, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] pci 0000:00:1f.2: PM: calling pci_pm_resume @ 97, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] pci 0000:00:1f.0: PM: calling pci_pm_resume @ 1831, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_resume @ 142, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_resume @ 1829, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_resume returned 0 after 7 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1c.7: PM: pci_pm_resume returned 0 after 44 usecs
+[Wed Sep 30 09:34:02 2026] pci 0000:01:00.0: PM: calling pci_pm_resume @ 137, parent: 0000:00:01.0
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1d.0: PM: pci_pm_resume returned 0 after 60 usecs
+[Wed Sep 30 09:34:02 2026] pcieport 0000:00:1c.4: PM: pci_pm_resume returned 0 after 90 usecs
+[Wed Sep 30 09:34:02 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_resume returned 0 after 302 usecs
+[Wed Sep 30 09:34:02 2026]  ata2: PM: calling ata_port_pm_resume @ 1838, parent: 0000:00:17.0
+[Wed Sep 30 09:34:02 2026]  ata1: PM: calling ata_port_pm_resume @ 1836, parent: 0000:00:17.0
+[Wed Sep 30 09:34:02 2026]  ata3: PM: calling ata_port_pm_resume @ 1845, parent: 0000:00:17.0
+[Wed Sep 30 09:34:02 2026]  ata3: PM: ata_port_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 09:34:02 2026]  ata2: PM: ata_port_pm_resume returned 0 after 7 usecs
+[Wed Sep 30 09:34:02 2026]  ata4: PM: calling ata_port_pm_resume @ 1840, parent: 0000:00:17.0
+[Wed Sep 30 09:34:02 2026] pci 0000:00:1f.0: PM: pci_pm_resume returned 0 after 147 usecs
+[Wed Sep 30 09:34:02 2026] pci 0000:00:1f.2: PM: pci_pm_resume returned 0 after 138 usecs
+[Wed Sep 30 09:34:02 2026]  ata1: PM: ata_port_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 09:34:02 2026]  ata4: PM: ata_port_pm_resume returned 0 after 2543 usecs
+[Wed Sep 30 09:34:02 2026] nvme 0000:02:00.0: PM: calling pci_pm_resume @ 1836, parent: 0000:00:1b.0
+[Wed Sep 30 09:34:02 2026]  ata6: PM: calling ata_port_pm_resume @ 1838, parent: 0000:00:17.0
+[Wed Sep 30 09:34:02 2026]  ata5: PM: calling ata_port_pm_resume @ 1834, parent: 0000:00:17.0
+[Wed Sep 30 09:34:02 2026] nvme 0000:02:00.0: PM: pci_pm_resume returned 0 after 8 usecs
+[Wed Sep 30 09:34:02 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_resume @ 1831, parent: 0000:00:1c.7
+[Wed Sep 30 09:34:02 2026]  ata5: PM: ata_port_pm_resume returned 0 after 16 usecs
+[Wed Sep 30 09:34:02 2026]  ata6: PM: ata_port_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 09:34:02 2026] pci 0000:01:00.0: PM: pci_pm_resume returned 0 after 2853 usecs
+[Wed Sep 30 09:34:02 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_resume @ 142, parent: 0000:00:01.0
+[Wed Sep 30 09:34:02 2026] scsi host1: PM: calling scsi_bus_resume @ 1833, parent: ata2
+[Wed Sep 30 09:34:02 2026] scsi host0: PM: calling scsi_bus_resume @ 137, parent: ata1
+[Wed Sep 30 09:34:02 2026] usb usb1: PM: calling usb_dev_resume @ 1837, parent: 0000:00:14.0
+[Wed Sep 30 09:34:02 2026] scsi host1: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] usb usb2: PM: calling usb_dev_resume @ 1836, parent: 0000:00:14.0
+[Wed Sep 30 09:34:02 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_resume @ 1844, parent: 0000:00:1c.4
+[Wed Sep 30 09:34:02 2026] scsi host3: PM: calling scsi_bus_resume @ 1841, parent: ata4
+[Wed Sep 30 09:34:02 2026] scsi host4: PM: calling scsi_bus_resume @ 97, parent: ata5
+[Wed Sep 30 09:34:02 2026] scsi host2: PM: calling scsi_bus_resume @ 1842, parent: ata3
+[Wed Sep 30 09:34:02 2026] scsi host2: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] scsi host3: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] scsi host5: PM: calling scsi_bus_resume @ 1838, parent: ata6
+[Wed Sep 30 09:34:02 2026] platform acpi-cpufreq: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] scsi host4: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] platform acpi-cpufreq: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] scsi host5: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_resume @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:34:02 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_resume returned 0 after 7 usecs
+[Wed Sep 30 09:34:02 2026] platform INT0800:00: PM: calling platform_pm_resume @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:34:02 2026] platform INT0800:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] platform PNP0103:00: PM: calling platform_pm_resume @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:34:02 2026] platform PNP0103:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] platform PNP0C04:00: PM: calling platform_pm_resume @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:34:02 2026] platform PNP0C04:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_resume @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:34:02 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_resume @ 1805, parent: 0000:00:1f.0
+[Wed Sep 30 09:34:02 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_resume @ 1805, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_resume returned 0 after 67 usecs
+[Wed Sep 30 09:34:02 2026] platform INT340E:00: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] platform INT340E:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:00: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:00: PM: platform_pm_resume returned 0 after 2 usecs
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:01: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:01: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:02: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:02: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:03: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:03: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:04: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-fan PNP0C0B:04: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io,decodes=io:owns=io+mem
+[Wed Sep 30 09:34:02 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_resume returned 0 after 39 usecs
+[Wed Sep 30 09:34:02 2026] platform rtc-efi.0: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] platform rtc-efi.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] platform efivars.0: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] platform efivars.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] serial 00:00: PM: calling pnp_bus_resume @ 1805, parent: pnp0
+[Wed Sep 30 09:34:02 2026] serial 00:00: activated
+[Wed Sep 30 09:34:02 2026] serial 00:00: PM: pnp_bus_resume returned 0 after 1550 usecs
+[Wed Sep 30 09:34:02 2026] pcspkr pcspkr: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] pcspkr pcspkr: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input0: PM: calling input_dev_resume @ 1805, parent: PNP0C0E:00
+[Wed Sep 30 09:34:02 2026] input input0: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input1: PM: calling input_dev_resume @ 1805, parent: PNP0C0C:00
+[Wed Sep 30 09:34:02 2026] input input1: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input2: PM: calling input_dev_resume @ 1805, parent: LNXPWRBN:00
+[Wed Sep 30 09:34:02 2026] input input2: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port 00:00:0.0: PM: calling pm_runtime_force_resume @ 1805, parent: 00:00:0
+[Wed Sep 30 09:34:02 2026] port 00:00:0.0: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] serial8250 serial8250: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] serial8250 serial8250: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.1: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.1: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.2: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.2: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.3: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.3: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.4: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.4: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.5: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.5: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.6: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.6: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.7: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.7: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.8: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.8: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.9: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.9: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.10: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.10: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.11: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.11: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.12: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.12: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.13: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.13: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.14: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.14: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.15: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.15: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.16: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.16: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.17: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.17: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.18: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.18: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.19: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.19: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.20: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.20: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.21: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.21: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.22: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.22: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.23: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.23: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.24: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.24: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.25: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.25: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.26: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.26: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.27: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.27: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.28: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.28: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.29: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.29: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.30: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.30: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] port serial8250:0.31: PM: calling pm_runtime_force_resume @ 1805, parent: serial8250:0
+[Wed Sep 30 09:34:02 2026] port serial8250:0.31: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] rtc rtc0: PM: calling rtc_resume @ 1805, parent: PNP0B00:00
+[Wed Sep 30 09:34:02 2026] rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_resume @ 1805, parent: rtc0
+[Wed Sep 30 09:34:02 2026] alarmtimer alarmtimer.0.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_resume returned 0 after 3342 usecs
+[Wed Sep 30 09:34:02 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_resume returned 0 after 3238 usecs
+[Wed Sep 30 09:34:02 2026] usb usb3: PM: calling usb_dev_resume @ 1855, parent: 0000:04:00.0
+[Wed Sep 30 09:34:02 2026] usb usb3: PM: usb_dev_resume returned 0 after 107 usecs
+[Wed Sep 30 09:34:02 2026] usb usb4: PM: calling usb_dev_resume @ 1855, parent: 0000:04:00.0
+[Wed Sep 30 09:34:02 2026] mei_me 0000:00:16.0: PM: pci_pm_resume returned 0 after 11932 usecs
+[Wed Sep 30 09:34:02 2026] AICPM DEBUG44: resume enter
+[Wed Sep 30 09:34:02 2026] AICPM DEBUG44: PCI restore complete
+[Wed Sep 30 09:34:02 2026] AICPM DEBUG44: pci_suspending cleared
+[Wed Sep 30 09:34:02 2026] AICPM DEBUG44: resume exit
+[Wed Sep 30 09:34:02 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_resume returned 0 after 11767 usecs
+[Wed Sep 30 09:34:02 2026] ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 1831, parent: 0000:05:00.0
+[Wed Sep 30 09:34:02 2026] ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 1 usecs
+[Wed Sep 30 09:34:02 2026] usb usb2: PM: usb_dev_resume returned 0 after 20324 usecs
+[Wed Sep 30 09:34:02 2026] usb usb4: PM: usb_dev_resume returned 0 after 21337 usecs
+[Wed Sep 30 09:34:02 2026] nvme nvme0: 8/0/0 default/read/poll queues
+[Wed Sep 30 09:34:02 2026] usb usb1: PM: usb_dev_resume returned 0 after 51453 usecs
+[Wed Sep 30 09:34:02 2026] usb 1-10: PM: calling usb_dev_resume @ 1837, parent: usb1
+[Wed Sep 30 09:34:02 2026] usb 1-9: PM: calling usb_dev_resume @ 1859, parent: usb1
+[Wed Sep 30 09:34:02 2026] usb 1-12: PM: calling usb_dev_resume @ 1833, parent: usb1
+[Wed Sep 30 09:34:02 2026] usb 1-12: PM: usb_dev_resume returned 0 after 10918 usecs
+[Wed Sep 30 09:34:02 2026] usb 1-9: PM: usb_dev_resume returned 0 after 11113 usecs
+[Wed Sep 30 09:34:02 2026] input input3: PM: calling input_dev_resume @ 1805, parent: 0003:093A:2510.0001
+[Wed Sep 30 09:34:02 2026] input input3: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] usb 1-10: PM: usb_dev_resume returned 0 after 93144 usecs
+[Wed Sep 30 09:34:02 2026] input input4: PM: calling input_dev_resume @ 1805, parent: 0003:0C45:7667.0002
+[Wed Sep 30 09:34:02 2026] input input4: PM: input_dev_resume returned 0 after 14 usecs
+[Wed Sep 30 09:34:02 2026] leds input4::numlock: PM: calling led_resume @ 1805, parent: input4
+[Wed Sep 30 09:34:02 2026] leds input4::numlock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] leds input4::capslock: PM: calling led_resume @ 1805, parent: input4
+[Wed Sep 30 09:34:02 2026] leds input4::capslock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] leds input4::scrolllock: PM: calling led_resume @ 1805, parent: input4
+[Wed Sep 30 09:34:02 2026] leds input4::scrolllock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] leds input4::compose: PM: calling led_resume @ 1805, parent: input4
+[Wed Sep 30 09:34:02 2026] leds input4::compose: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] leds input4::kana: PM: calling led_resume @ 1805, parent: input4
+[Wed Sep 30 09:34:02 2026] leds input4::kana: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input5: PM: calling input_dev_resume @ 1805, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:34:02 2026] input input5: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input6: PM: calling input_dev_resume @ 1805, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:34:02 2026] input input6: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input7: PM: calling input_dev_resume @ 1805, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:34:02 2026] input input7: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input8: PM: calling input_dev_resume @ 1805, parent: pcspkr
+[Wed Sep 30 09:34:02 2026] input input8: PM: input_dev_resume returned 0 after 71 usecs
+[Wed Sep 30 09:34:02 2026] iTCO_wdt iTCO_wdt: PM: calling platform_pm_resume @ 1805, parent: 0000:00:1f.4
+[Wed Sep 30 09:34:02 2026] iTCO_wdt iTCO_wdt: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] eeepc-wmi eeepc-wmi: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] eeepc-wmi eeepc-wmi: PM: platform_pm_resume returned 0 after 81 usecs
+[Wed Sep 30 09:34:02 2026] input input9: PM: calling input_dev_resume @ 1805, parent: eeepc-wmi
+[Wed Sep 30 09:34:02 2026] input input9: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input10: PM: calling input_dev_resume @ 1805, parent: card0
+[Wed Sep 30 09:34:02 2026] input input10: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input11: PM: calling input_dev_resume @ 1805, parent: card0
+[Wed Sep 30 09:34:02 2026] input input11: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input12: PM: calling input_dev_resume @ 1805, parent: card0
+[Wed Sep 30 09:34:02 2026] input input12: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input13: PM: calling input_dev_resume @ 1805, parent: card0
+[Wed Sep 30 09:34:02 2026] input input13: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] platform coretemp.0: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] platform coretemp.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_resume @ 1805, parent: platform
+[Wed Sep 30 09:34:02 2026] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input14: PM: calling input_dev_resume @ 1805, parent: acpi.video_bus.0
+[Wed Sep 30 09:34:02 2026] input input14: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] e1000e 0000:00:1f.6: PM: pci_pm_resume returned 0 after 249257 usecs
+[Wed Sep 30 09:34:02 2026] i915 0000:00:02.0: PM: pci_pm_resume returned 0 after 250253 usecs
+[Wed Sep 30 09:34:02 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_resume @ 1835, parent: pci0000:00
+[Wed Sep 30 09:34:02 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_resume returned 0 after 12551 usecs
+[Wed Sep 30 09:34:02 2026] input input15: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] snd_hda_codec_intelhdmi hdaudioC1D2: PM: calling hda_codec_pm_resume [snd_hda_codec] @ 1860, parent: 0000:00:1f.3
+[Wed Sep 30 09:34:02 2026] input input15: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input16: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input16: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input17: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input17: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input18: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input18: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input19: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input19: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input20: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input20: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input21: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input21: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input22: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input22: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input23: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input23: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] input input24: PM: calling input_dev_resume @ 1805, parent: card1
+[Wed Sep 30 09:34:02 2026] input input24: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] rfkill rfkill0: PM: calling rfkill_resume [rfkill] @ 1805, parent: hci0
+[Wed Sep 30 09:34:02 2026] rfkill rfkill0: PM: rfkill_resume [rfkill] returned 0 after 1 usecs
+[Wed Sep 30 09:34:02 2026] rfkill rfkill1: PM: calling rfkill_resume [rfkill] @ 1805, parent: phy0
+[Wed Sep 30 09:34:02 2026] rfkill rfkill1: PM: rfkill_resume [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 09:34:02 2026] snd_hda_codec_intelhdmi hdaudioC1D2: PM: hda_codec_pm_resume [snd_hda_codec] returned 0 after 19430 usecs
+[Wed Sep 30 09:34:02 2026] PM: resume of devices complete after 289.530 msecs
+[Wed Sep 30 09:34:02 2026] GFP mask restored
+[Wed Sep 30 09:34:02 2026] mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops i915_hdcp_ops [i915])
+[Wed Sep 30 09:34:03 2026] OOM killer enabled.
+[Wed Sep 30 09:34:03 2026] Restarting tasks: Starting
+[Wed Sep 30 09:34:03 2026] Restarting tasks: Done
+[Wed Sep 30 09:34:03 2026] efivarfs: resyncing variable state
+[Wed Sep 30 09:34:03 2026] ata2: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:34:03 2026] ata5: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:34:03 2026] efivarfs: finished resyncing variable state
+[Wed Sep 30 09:34:03 2026] ata6: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:34:03 2026] random: crng reseeded on system resumption
+[Wed Sep 30 09:34:03 2026] ata4: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:34:03 2026] ata3: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:34:03 2026] ata1: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:34:03 2026] PM: suspend exit
+[Wed Sep 30 09:34:04 2026] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx
+[Wed Sep 30 09:41:46 2026] PM: suspend entry (deep)
+[Wed Sep 30 09:41:46 2026] Filesystems sync: 0.021 seconds
+[Wed Sep 30 09:41:47 2026] Freezing user space processes
+[Wed Sep 30 09:41:47 2026] Freezing user space processes completed (elapsed 0.001 seconds)
+[Wed Sep 30 09:41:47 2026] OOM killer disabled.
+[Wed Sep 30 09:41:47 2026] Freezing remaining freezable tasks
+[Wed Sep 30 09:41:47 2026] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[Wed Sep 30 09:41:47 2026] GFP mask restricted
+[Wed Sep 30 09:41:47 2026] rfkill rfkill1: PM: calling rfkill_suspend [rfkill] @ 2087, parent: phy0
+[Wed Sep 30 09:41:47 2026] snd_hda_codec_intelhdmi hdaudioC1D2: PM: calling hda_codec_pm_suspend [snd_hda_codec] @ 1837, parent: 0000:00:1f.3
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: pci_pm_suspend returned 0 after 5 usecs
+[Wed Sep 30 09:41:47 2026] usb usb4: PM: calling usb_dev_suspend @ 2117, parent: 0000:04:00.0
+[Wed Sep 30 09:41:47 2026] usb usb3: PM: calling usb_dev_suspend @ 2121, parent: 0000:04:00.0
+[Wed Sep 30 09:41:47 2026] usb usb3: PM: usb_dev_suspend returned 0 after 73 usecs
+[Wed Sep 30 09:41:47 2026] usb usb2: PM: calling usb_dev_suspend @ 2121, parent: 0000:00:14.0
+[Wed Sep 30 09:41:47 2026] scsi host5: PM: calling scsi_bus_suspend @ 2123, parent: ata6
+[Wed Sep 30 09:41:47 2026] scsi host5: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] scsi host4: PM: calling scsi_bus_suspend @ 2123, parent: ata5
+[Wed Sep 30 09:41:47 2026] scsi host4: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] scsi host3: PM: calling scsi_bus_suspend @ 2124, parent: ata4
+[Wed Sep 30 09:41:47 2026] scsi host3: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] scsi host2: PM: calling scsi_bus_suspend @ 2126, parent: ata3
+[Wed Sep 30 09:41:47 2026] scsi host2: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] scsi host1: PM: calling scsi_bus_suspend @ 2127, parent: ata2
+[Wed Sep 30 09:41:47 2026] scsi host1: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] scsi host0: PM: calling scsi_bus_suspend @ 2127, parent: ata1
+[Wed Sep 30 09:41:47 2026] scsi host0: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] rfkill rfkill1: PM: rfkill_suspend [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_codec_intelhdmi hdaudioC1D2: PM: hda_codec_pm_suspend [snd_hda_codec] returned 0 after 364 usecs
+[Wed Sep 30 09:41:47 2026] rfkill rfkill0: PM: calling rfkill_suspend [rfkill] @ 2087, parent: hci0
+[Wed Sep 30 09:41:47 2026] ieee80211 phy0: PM: calling wiphy_suspend [cfg80211] @ 2137, parent: 0000:05:00.0
+[Wed Sep 30 09:41:47 2026] ieee80211 phy0: PM: wiphy_suspend [cfg80211] returned 0 after 2 usecs
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend @ 1835, parent: 0000:00:1c.7
+[Wed Sep 30 09:41:47 2026] AICPM S01 ENTER
+[Wed Sep 30 09:41:47 2026] AICPM S04 vif loop done
+[Wed Sep 30 09:41:47 2026] AICPM S13 set pci_suspending
+[Wed Sep 30 09:41:47 2026] AICPM S14 before cb_lock
+[Wed Sep 30 09:41:47 2026] AICPM S15 cb_lock acquired
+[Wed Sep 30 09:41:47 2026] AICPM S18 cb_lock released
+[Wed Sep 30 09:41:47 2026] AICPM S19 before pci_save_state
+[Wed Sep 30 09:41:47 2026] AICPM S20 pci_save_state ret=0
+[Wed Sep 30 09:41:47 2026] AICPM S21 before pci_disable_device
+[Wed Sep 30 09:41:47 2026] AICPM S22 after pci_disable_device
+[Wed Sep 30 09:41:47 2026] AICPM S23 before pci_set_power_state
+[Wed Sep 30 09:41:47 2026] AICPM S24 EXIT ret=0
+[Wed Sep 30 09:41:47 2026] rfkill rfkill0: PM: rfkill_suspend [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend returned 0 after 13046 usecs
+[Wed Sep 30 09:41:47 2026] input input24: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] usb 1-12: PM: calling usb_dev_suspend @ 1829, parent: usb1
+[Wed Sep 30 09:41:47 2026] usb 1-12: PM: usb_dev_suspend returned 0 after 248 usecs
+[Wed Sep 30 09:41:47 2026] usb usb4: PM: usb_dev_suspend returned 0 after 20580 usecs
+[Wed Sep 30 09:41:47 2026] input input24: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend @ 2130, parent: 0000:00:1c.4
+[Wed Sep 30 09:41:47 2026] usb usb2: PM: usb_dev_suspend returned 0 after 21460 usecs
+[Wed Sep 30 09:41:47 2026] input input23: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input23: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend returned 0 after 399 usecs
+[Wed Sep 30 09:41:47 2026] input input22: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input22: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input21: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input21: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input20: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input20: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input19: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input19: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input18: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input18: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input17: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input17: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input16: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input16: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input15: PM: calling input_dev_suspend @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] input input15: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D8p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D7p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D3p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D2c: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D2c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D1p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D1p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D0c: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D0c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC1D0p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card1
+[Wed Sep 30 09:41:47 2026] sound pcmC1D0p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input14: PM: calling input_dev_suspend @ 2087, parent: acpi.video_bus.0
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend @ 14, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] input input14: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend returned 0 after 657 usecs
+[Wed Sep 30 09:41:47 2026] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: calling pci_pm_suspend @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] platform coretemp.0: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] platform coretemp.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input13: PM: calling input_dev_suspend @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] input input13: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input12: PM: calling input_dev_suspend @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] input input12: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input11: PM: calling input_dev_suspend @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] input input11: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input10: PM: calling input_dev_suspend @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] input input10: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC0D9p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] sound pcmC0D9p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC0D8p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] sound pcmC0D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC0D7p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] sound pcmC0D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] sound pcmC0D3p: PM: calling do_pcm_suspend [snd_pcm] @ 2087, parent: card0
+[Wed Sep 30 09:41:47 2026] sound pcmC0D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input9: PM: calling input_dev_suspend @ 2087, parent: eeepc-wmi
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend @ 14, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend @ 2118, parent: 0000:00:01.0
+[Wed Sep 30 09:41:47 2026] input input9: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] e1000e: EEE TX LPI TIMER: 00000011
+[Wed Sep 30 09:41:47 2026] eeepc-wmi eeepc-wmi: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] eeepc-wmi eeepc-wmi: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] iTCO_wdt iTCO_wdt: PM: calling platform_pm_suspend @ 2087, parent: 0000:00:1f.4
+[Wed Sep 30 09:41:47 2026] iTCO_wdt iTCO_wdt: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input8: PM: calling input_dev_suspend @ 2087, parent: pcspkr
+[Wed Sep 30 09:41:47 2026] input input8: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input7: PM: calling input_dev_suspend @ 2087, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:41:47 2026] input input7: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input6: PM: calling input_dev_suspend @ 2087, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend @ 2113, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: calling pci_pm_suspend @ 2130, parent: 0000:00:1b.0
+[Wed Sep 30 09:41:47 2026] input input6: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input5: PM: calling input_dev_suspend @ 2087, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:41:47 2026] input input5: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: calling pci_pm_suspend @ 2112, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] leds input4::kana: PM: calling led_suspend @ 2087, parent: input4
+[Wed Sep 30 09:41:47 2026] leds input4::kana: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] leds input4::compose: PM: calling led_suspend @ 2087, parent: input4
+[Wed Sep 30 09:41:47 2026] leds input4::compose: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] leds input4::scrolllock: PM: calling led_suspend @ 2087, parent: input4
+[Wed Sep 30 09:41:47 2026] leds input4::scrolllock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] leds input4::capslock: PM: calling led_suspend @ 2087, parent: input4
+[Wed Sep 30 09:41:47 2026] leds input4::capslock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] leds input4::numlock: PM: calling led_suspend @ 2087, parent: input4
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend returned 0 after 91 usecs
+[Wed Sep 30 09:41:47 2026] leds input4::numlock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input4: PM: calling input_dev_suspend @ 2087, parent: 0003:0C45:7667.0002
+[Wed Sep 30 09:41:47 2026] input input4: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input3: PM: calling input_dev_suspend @ 2087, parent: 0003:093A:2510.0001
+[Wed Sep 30 09:41:47 2026] input input3: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_suspend @ 2087, parent: rtc0
+[Wed Sep 30 09:41:47 2026] alarmtimer alarmtimer.0.auto: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] rtc rtc0: PM: calling rtc_suspend @ 2087, parent: PNP0B00:00
+[Wed Sep 30 09:41:47 2026] rtc rtc0: PM: rtc_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] usb 1-9: PM: calling usb_dev_suspend @ 2115, parent: usb1
+[Wed Sep 30 09:41:47 2026]  ata3: PM: calling ata_port_pm_suspend @ 2134, parent: 0000:00:17.0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.31: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026]  ata1: PM: calling ata_port_pm_suspend @ 2136, parent: 0000:00:17.0
+[Wed Sep 30 09:41:47 2026]  ata2: PM: calling ata_port_pm_suspend @ 2135, parent: 0000:00:17.0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.31: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.30: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026]  ata6: PM: calling ata_port_pm_suspend @ 2131, parent: 0000:00:17.0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.30: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026]  ata5: PM: calling ata_port_pm_suspend @ 2132, parent: 0000:00:17.0
+[Wed Sep 30 09:41:47 2026] usb 1-10: PM: calling usb_dev_suspend @ 2119, parent: usb1
+[Wed Sep 30 09:41:47 2026]  ata4: PM: calling ata_port_pm_suspend @ 2133, parent: 0000:00:17.0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.29: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] usb 1-9: PM: usb_dev_suspend returned 0 after 60 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.29: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026]  ata1: PM: ata_port_pm_suspend returned 0 after 63 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.28: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.28: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.27: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.27: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.26: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.26: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.25: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.25: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.24: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.24: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.23: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.23: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026]  ata5: PM: ata_port_pm_suspend returned 0 after 99 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.22: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026]  ata6: PM: ata_port_pm_suspend returned 0 after 112 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.22: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.21: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026]  ata2: PM: ata_port_pm_suspend returned 0 after 164 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.21: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.20: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.20: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.19: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.19: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.18: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.18: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.17: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.17: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.16: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.16: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.15: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.15: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.14: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.14: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.13: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.13: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.12: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.12: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.11: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.11: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.10: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.10: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.9: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.9: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.8: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.8: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.7: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.7: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: pci_pm_suspend returned 0 after 459 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.6: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.6: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.5: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.5: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.4: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.4: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.3: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.3: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.2: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.2: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port serial8250:0.1: PM: calling pm_runtime_force_suspend @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:47 2026] port serial8250:0.1: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] serial8250 serial8250: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] serial8250 serial8250: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] port 00:00:0.0: PM: calling pm_runtime_force_suspend @ 2087, parent: 00:00:0
+[Wed Sep 30 09:41:47 2026] port 00:00:0.0: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input2: PM: calling input_dev_suspend @ 2087, parent: LNXPWRBN:00
+[Wed Sep 30 09:41:47 2026] input input2: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input1: PM: calling input_dev_suspend @ 2087, parent: PNP0C0C:00
+[Wed Sep 30 09:41:47 2026] input input1: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] input input0: PM: calling input_dev_suspend @ 2087, parent: PNP0C0E:00
+[Wed Sep 30 09:41:47 2026] input input0: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcspkr pcspkr: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] pcspkr pcspkr: PM: platform_pm_suspend returned 0 after 13 usecs
+[Wed Sep 30 09:41:47 2026] serial 00:00: PM: calling pnp_bus_suspend @ 2087, parent: pnp0
+[Wed Sep 30 09:41:47 2026] serial 00:00: disabled
+[Wed Sep 30 09:41:47 2026] serial 00:00: PM: pnp_bus_suspend returned 0 after 306 usecs
+[Wed Sep 30 09:41:47 2026] platform efivars.0: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] platform efivars.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] platform rtc-efi.0: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] platform rtc-efi.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:04: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:04: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:03: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:03: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:02: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:02: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:01: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:01: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:00: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-fan PNP0C0B:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] platform INT340E:00: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] platform INT340E:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend @ 2087, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend returned 0 after 122 usecs
+[Wed Sep 30 09:41:47 2026] platform PNP0C04:00: PM: calling platform_pm_suspend @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] platform PNP0C04:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] platform PNP0103:00: PM: calling platform_pm_suspend @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] platform PNP0103:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] platform INT0800:00: PM: calling platform_pm_suspend @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] platform INT0800:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend @ 2124, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] platform acpi-cpufreq: PM: calling platform_pm_suspend @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend @ 2127, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: calling pci_pm_suspend @ 2131, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: calling pci_pm_suspend @ 2112, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: pci_pm_suspend returned 0 after 21 usecs
+[Wed Sep 30 09:41:47 2026] platform acpi-cpufreq: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: pci_pm_suspend returned 0 after 24 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend @ 2123, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend @ 2125, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: pci_pm_suspend returned 0 after 5 usecs
+[Wed Sep 30 09:41:47 2026]  ata3: PM: ata_port_pm_suspend returned 0 after 1183 usecs
+[Wed Sep 30 09:41:47 2026] regulator regulator.0: PM: calling regulator_suspend @ 2087, parent: reg-dummy
+[Wed Sep 30 09:41:47 2026] regulator regulator.0: PM: regulator_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026]  ata4: PM: ata_port_pm_suspend returned 0 after 1208 usecs
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: calling pci_pm_suspend @ 2136, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: pci_pm_suspend returned 0 after 2 usecs
+[Wed Sep 30 09:41:47 2026] usb 1-10: PM: usb_dev_suspend returned 0 after 21667 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend returned 0 after 27825 usecs
+[Wed Sep 30 09:41:47 2026] usb usb1: PM: calling usb_dev_suspend @ 2122, parent: 0000:00:14.0
+[Wed Sep 30 09:41:47 2026] pci 0000:01:00.0: PM: calling pci_pm_suspend @ 2135, parent: 0000:00:01.0
+[Wed Sep 30 09:41:47 2026] pci 0000:01:00.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: calling pci_pm_suspend @ 2128, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: pci_pm_suspend returned 0 after 1 usecs
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: pci_pm_suspend returned 0 after 30100 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend @ 2126, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 09:41:47 2026] usb usb1: PM: usb_dev_suspend returned 0 after 9965 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend @ 2121, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend returned 0 after 127 usecs
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: pci_pm_suspend returned 0 after 52504 usecs
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: pci_pm_suspend returned 0 after 118647 usecs
+[Wed Sep 30 09:41:47 2026] PM: suspend of devices complete after 185.078 msecs
+[Wed Sep 30 09:41:47 2026] PM: start suspend of devices complete after 199.893 msecs
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend_late @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend_late @ 2130, parent: 0000:00:01.0
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend_late @ 2129, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: calling pci_pm_suspend_late @ 2126, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend_late returned 0 after 3 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend_late @ 2090, parent: 0000:00:1c.7
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend_late @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend_late @ 2117, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend_late @ 2136, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend_late @ 2123, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: calling pci_pm_suspend_late @ 2136, parent: 0000:00:1b.0
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: calling pci_pm_suspend_late @ 2125, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:01:00.0: PM: calling pci_pm_suspend_late @ 2112, parent: 0000:00:01.0
+[Wed Sep 30 09:41:47 2026] pci 0000:01:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend_late @ 2136, parent: 0000:00:1c.4
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: calling pci_pm_suspend_late @ 2125, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: calling pci_pm_suspend_late @ 2112, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend_late @ 2119, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend_late @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: calling pci_pm_suspend_late @ 2130, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend_late @ 2118, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: calling pci_pm_suspend_late @ 2133, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend_late @ 2117, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend_late @ 2123, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: pci_pm_suspend_late returned 0 after 820 usecs
+[Wed Sep 30 09:41:47 2026] PM: late suspend of devices complete after 1.111 msecs
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend_noirq @ 2128, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: pci_pm_suspend_noirq returned 0 after 7 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend_noirq @ 2112, parent: 0000:00:01.0
+[Wed Sep 30 09:41:47 2026] iTCO_wdt iTCO_wdt: PM: calling iTCO_wdt_suspend_noirq [iTCO_wdt] @ 2087, parent: 0000:00:1f.4
+[Wed Sep 30 09:41:47 2026] iTCO_wdt iTCO_wdt: PM: iTCO_wdt_suspend_noirq [iTCO_wdt] returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend_noirq @ 2134, parent: 0000:00:1c.7
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend_noirq @ 2117, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend_noirq @ 2136, parent: 0000:00:1c.4
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend_noirq @ 2131, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend_noirq @ 2118, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: calling pci_pm_suspend_noirq @ 2124, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: calling pci_pm_suspend_noirq @ 2132, parent: 0000:00:1b.0
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: calling pci_pm_suspend_noirq @ 1835, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend_noirq @ 14, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend_noirq @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend_noirq returned 0 after 109 usecs
+[Wed Sep 30 09:41:47 2026] ACPI: EC: interrupt blocked
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend_noirq returned 0 after 5 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: calling pci_pm_suspend_noirq @ 2122, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend_noirq @ 2121, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend_noirq @ 2128, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend_noirq @ 2135, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: calling pci_pm_suspend_noirq @ 2123, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: pci_pm_suspend_noirq returned 0 after 245 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: pci_pm_suspend_noirq returned 0 after 240 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: pci_pm_suspend_noirq returned 0 after 294 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: pci_pm_suspend_noirq returned 0 after 294 usecs
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: pci_pm_suspend_noirq returned 0 after 11403 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend_noirq returned 0 after 11535 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend_noirq @ 2127, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: pci_pm_suspend_noirq returned 0 after 12077 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend_noirq returned 0 after 12284 usecs
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: calling pci_pm_suspend_noirq @ 2129, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: pci_pm_suspend_noirq returned 0 after 12236 usecs
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: pci_pm_suspend_noirq returned 0 after 12450 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend_noirq @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: pci_pm_suspend_noirq returned 0 after 12391 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend_noirq returned 0 after 13314 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: pci_pm_suspend_noirq returned 0 after 12121 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: pci_pm_suspend_noirq returned 0 after 11141 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend_noirq returned 0 after 24101 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:01:00.0: PM: calling pci_pm_suspend_noirq @ 2118, parent: 0000:00:01.0
+[Wed Sep 30 09:41:47 2026] pci 0000:01:00.0: PM: pci_pm_suspend_noirq returned 0 after 41 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: calling pci_pm_suspend_noirq @ 2125, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: pci_pm_suspend_noirq returned 0 after 12094 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: pci_pm_suspend_noirq returned 0 after 12412 usecs
+[Wed Sep 30 09:41:47 2026] PM: noirq suspend of devices complete after 37.037 msecs
+[Wed Sep 30 09:41:47 2026] ACPI: PM: Preparing to enter system sleep state S3
+[Wed Sep 30 09:41:47 2026] ACPI: EC: event blocked
+[Wed Sep 30 09:41:47 2026] ACPI: EC: EC stopped
+[Wed Sep 30 09:41:47 2026] ACPI: PM: Saving platform NVS memory
+[Wed Sep 30 09:41:47 2026] Disabling non-boot CPUs ...
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 11 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 10 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 9 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 8 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 7 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 6 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 5 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 4 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 3 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 2 is now offline
+[Wed Sep 30 09:41:47 2026] smpboot: CPU 1 is now offline
+[Wed Sep 30 09:41:47 2026] Checking wakeup interrupts
+[Wed Sep 30 09:41:47 2026] Calling kvm_suspend+0x0/0x30 [kvm]
+[Wed Sep 30 09:41:47 2026] Calling intel_epb_save+0x0/0x30
+[Wed Sep 30 09:41:47 2026] Calling mce_syscore_suspend+0x0/0x40
+[Wed Sep 30 09:41:47 2026] Calling ledtrig_cpu_syscore_suspend+0x0/0x20
+[Wed Sep 30 09:41:47 2026] Calling timekeeping_syscore_suspend+0x0/0x10
+[Wed Sep 30 09:41:47 2026] Calling irq_gc_suspend+0x0/0x80
+[Wed Sep 30 09:41:47 2026] Calling ioapic_suspend+0x0/0x10
+[Wed Sep 30 09:41:47 2026] Calling i8259A_suspend+0x0/0x30
+[Wed Sep 30 09:41:47 2026] Calling fw_suspend+0x0/0x20
+[Wed Sep 30 09:41:47 2026] Calling acpi_save_bm_rld+0x0/0x30
+[Wed Sep 30 09:41:47 2026] Calling lapic_suspend+0x0/0x170
+[Wed Sep 30 09:41:47 2026] ACPI: PM: Low-level resume complete
+[Wed Sep 30 09:41:47 2026] ACPI: EC: EC started
+[Wed Sep 30 09:41:47 2026] ACPI: PM: Restoring platform NVS memory
+[Wed Sep 30 09:41:47 2026] Calling init_counter_refs+0x0/0x40
+[Wed Sep 30 09:41:47 2026] Calling lapic_resume+0x0/0x2e0
+[Wed Sep 30 09:41:47 2026] Calling acpi_restore_bm_rld+0x0/0x70
+[Wed Sep 30 09:41:47 2026] Calling irqrouter_resume+0x0/0x90
+[Wed Sep 30 09:41:47 2026] Calling i8259A_resume+0x0/0x40
+[Wed Sep 30 09:41:47 2026] Calling ioapic_resume+0x0/0xd0
+[Wed Sep 30 09:41:47 2026] Calling irq_gc_resume+0x0/0x70
+[Wed Sep 30 09:41:47 2026] Calling irq_pm_syscore_resume+0x0/0x20
+[Wed Sep 30 09:41:47 2026] Calling timekeeping_syscore_resume+0x0/0x10
+[Wed Sep 30 09:41:47 2026] Timekeeping suspended for 39.872 seconds
+[Wed Sep 30 09:41:47 2026] Calling ledtrig_cpu_syscore_resume+0x0/0x20
+[Wed Sep 30 09:41:47 2026] Calling mce_syscore_resume+0x0/0x50
+[Wed Sep 30 09:41:47 2026] Calling intel_epb_restore+0x0/0x70
+[Wed Sep 30 09:41:47 2026] Calling microcode_bsp_syscore_resume+0x0/0x20
+[Wed Sep 30 09:41:47 2026] Calling kvm_resume+0x0/0x40 [kvm]
+[Wed Sep 30 09:41:47 2026] Enabling non-boot CPUs ...
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 1 APIC 0x2
+[Wed Sep 30 09:41:47 2026] CPU1 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 2 APIC 0x4
+[Wed Sep 30 09:41:47 2026] CPU2 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 3 APIC 0x6
+[Wed Sep 30 09:41:47 2026] CPU3 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 4 APIC 0x8
+[Wed Sep 30 09:41:47 2026] CPU4 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 5 APIC 0xa
+[Wed Sep 30 09:41:47 2026] CPU5 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 6 APIC 0x1
+[Wed Sep 30 09:41:47 2026] CPU6 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 7 APIC 0x3
+[Wed Sep 30 09:41:47 2026] CPU7 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 8 APIC 0x5
+[Wed Sep 30 09:41:47 2026] CPU8 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 9 APIC 0x7
+[Wed Sep 30 09:41:47 2026] CPU9 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 10 APIC 0x9
+[Wed Sep 30 09:41:47 2026] CPU10 is up
+[Wed Sep 30 09:41:47 2026] smpboot: Booting Node 0 Processor 11 APIC 0xb
+[Wed Sep 30 09:41:47 2026] CPU11 is up
+[Wed Sep 30 09:41:47 2026] ACPI: PM: Waking up from system sleep state S3
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_resume_noirq @ 2134, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:01.0: PM: calling pci_pm_resume_noirq @ 2129, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: calling pci_pm_resume_noirq @ 2118, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_resume_noirq @ 2112, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: calling pci_pm_resume_noirq @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] skl_uncore 0000:00:00.0: PM: pci_pm_resume_noirq returned 0 after 8 usecs
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: calling pci_pm_resume_noirq @ 2134, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_resume_noirq @ 2127, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_resume_noirq @ 14, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_resume_noirq @ 2128, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_resume_noirq @ 2132, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_resume_noirq @ 2124, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: calling pci_pm_resume_noirq @ 2117, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: calling pci_pm_resume_noirq @ 1835, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_resume_noirq @ 2131, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_resume_noirq @ 2121, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] i915 0000:00:02.0: PM: pci_pm_resume_noirq returned 0 after 157 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.0: PM: pci_pm_resume_noirq returned 0 after 291 usecs
+[Wed Sep 30 09:41:47 2026] pci 0000:00:1f.2: PM: pci_pm_resume_noirq returned 0 after 294 usecs
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_resume_noirq returned 0 after 298 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_resume_noirq @ 2136, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] ACPI: EC: interrupt unblocked
+[Wed Sep 30 09:41:47 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_resume_noirq returned 0 after 5 usecs
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:47 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] mei_me 0000:00:16.0: PM: pci_pm_resume_noirq returned 0 after 462 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: pci0000:00
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_resume_noirq @ 2087, parent: platform
+[Wed Sep 30 09:41:47 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_resume_noirq returned 0 after 0 usecs
+[Wed Sep 30 09:41:47 2026] ahci 0000:00:17.0: PM: pci_pm_resume_noirq returned 0 after 622 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.0: PM: pci_pm_resume_noirq returned 0 after 690 usecs
+[Wed Sep 30 09:41:47 2026] e1000e 0000:00:1f.6: PM: pci_pm_resume_noirq returned 0 after 631 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1b.0: PM: pci_pm_resume_noirq returned 0 after 724 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1d.0: PM: pci_pm_resume_noirq returned 0 after 667 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.7: PM: pci_pm_resume_noirq returned 0 after 695 usecs
+[Wed Sep 30 09:41:47 2026] pcieport 0000:00:1c.4: PM: pci_pm_resume_noirq returned 0 after 698 usecs
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: calling pci_pm_resume_noirq @ 2118, parent: 0000:00:1b.0
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_resume_noirq @ 2122, parent: 0000:00:1c.7
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_resume_noirq @ 2123, parent: 0000:00:1c.4
+[Wed Sep 30 09:41:47 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_resume_noirq returned 0 after 238 usecs
+[Wed Sep 30 09:41:47 2026] nvme 0000:02:00.0: PM: pci_pm_resume_noirq returned 0 after 245 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_resume_noirq returned 0 after 252 usecs
+[Wed Sep 30 09:41:47 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_resume_noirq returned 0 after 1144 usecs
+[Wed Sep 30 09:41:47 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_resume_noirq returned 0 after 712 usecs
+[Wed Sep 30 09:41:47 2026] iTCO_wdt iTCO_wdt: PM: calling iTCO_wdt_resume_noirq [iTCO_wdt] @ 2087, parent: 0000:00:1f.4
+[Wed Sep 30 09:41:47 2026] iTCO_wdt iTCO_wdt: PM: iTCO_wdt_resume_noirq [iTCO_wdt] returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:01.0: PM: pci_pm_resume_noirq returned 0 after 1136293 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:01:00.0: PM: calling pci_pm_resume_noirq @ 2135, parent: 0000:00:01.0
+[Wed Sep 30 09:41:48 2026] pci 0000:01:00.0: PM: pci_pm_resume_noirq returned 0 after 114 usecs
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_resume_noirq @ 2090, parent: 0000:00:01.0
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_resume_noirq returned 0 after 59 usecs
+[Wed Sep 30 09:41:48 2026] PM: noirq resume of devices complete after 1137.011 msecs
+[Wed Sep 30 09:41:48 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_resume_early @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:01.0: PM: calling pci_pm_resume_early @ 2135, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] skl_uncore 0000:00:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] i915 0000:00:02.0: PM: calling pci_pm_resume_early @ 2129, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_resume_early @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:01.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] mei_me 0000:00:16.0: PM: calling pci_pm_resume_early @ 2113, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] ahci 0000:00:17.0: PM: calling pci_pm_resume_early @ 2135, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_resume_early @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] mei_me 0000:00:16.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] ahci 0000:00:17.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1b.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_resume_early @ 2146, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_resume_early @ 2135, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.4: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_resume_early @ 2113, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.7: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.0: PM: calling pci_pm_resume_early @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_resume_early @ 2144, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.2: PM: calling pci_pm_resume_early @ 2145, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_resume_early @ 2146, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_resume_early @ 2135, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1d.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] e1000e 0000:00:1f.6: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:01:00.0: PM: calling pci_pm_resume_early @ 2143, parent: 0000:00:01.0
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.2: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:01:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_resume_early @ 2113, parent: 0000:00:01.0
+[Wed Sep 30 09:41:48 2026] nvme 0000:02:00.0: PM: calling pci_pm_resume_early @ 2124, parent: 0000:00:1b.0
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_resume_early @ 2133, parent: 0000:00:1c.4
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_resume_early @ 2143, parent: 0000:00:1c.7
+[Wed Sep 30 09:41:48 2026] nvme 0000:02:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_resume_early @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_resume_early @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_resume_early @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_resume_early @ 2087, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] i915 0000:00:02.0: PM: pci_pm_resume_early returned 0 after 1096 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_resume_early @ 2114, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_resume_early returned 0 after 3 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_resume_early @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_resume_early returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] PM: early resume of devices complete after 2.014 msecs
+[Wed Sep 30 09:41:48 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_resume @ 2114, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:01.0: PM: calling pci_pm_resume @ 2143, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] skl_uncore 0000:00:00.0: PM: pci_pm_resume returned 0 after 8 usecs
+[Wed Sep 30 09:41:48 2026] i915 0000:00:02.0: PM: calling pci_pm_resume @ 2129, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_resume @ 2114, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] mei_me 0000:00:16.0: PM: calling pci_pm_resume @ 2135, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] ahci 0000:00:17.0: PM: calling pci_pm_resume @ 2142, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] regulator regulator.0: PM: calling regulator_resume @ 2087, parent: reg-dummy
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_resume @ 2144, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:01.0: PM: pci_pm_resume returned 0 after 142 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_resume @ 2145, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] regulator regulator.0: PM: regulator_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_resume @ 2143, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] ahci 0000:00:17.0: PM: pci_pm_resume returned 0 after 37 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.0: PM: pci_pm_resume returned 0 after 30 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_resume @ 2090, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_resume @ 2142, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.4: PM: pci_pm_resume returned 0 after 99 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.0: PM: calling pci_pm_resume @ 2124, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1d.0: PM: pci_pm_resume returned 0 after 39 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.2: PM: calling pci_pm_resume @ 2146, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.0: PM: pci_pm_resume returned 0 after 2 usecs
+[Wed Sep 30 09:41:48 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_resume @ 2133, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1b.0: PM: pci_pm_resume returned 0 after 136 usecs
+[Wed Sep 30 09:41:48 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_resume @ 2142, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] pci 0000:00:1f.2: PM: pci_pm_resume returned 0 after 1 usecs
+[Wed Sep 30 09:41:48 2026] pcieport 0000:00:1c.7: PM: pci_pm_resume returned 0 after 113 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:01:00.0: PM: calling pci_pm_resume @ 2143, parent: 0000:00:01.0
+[Wed Sep 30 09:41:48 2026]  ata1: PM: calling ata_port_pm_resume @ 2144, parent: 0000:00:17.0
+[Wed Sep 30 09:41:48 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_resume returned 0 after 6 usecs
+[Wed Sep 30 09:41:48 2026] pci 0000:01:00.0: PM: pci_pm_resume returned 0 after 1 usecs
+[Wed Sep 30 09:41:48 2026]  ata1: PM: ata_port_pm_resume returned 0 after 4 usecs
+[Wed Sep 30 09:41:48 2026]  ata2: PM: calling ata_port_pm_resume @ 2146, parent: 0000:00:17.0
+[Wed Sep 30 09:41:48 2026]  ata2: PM: ata_port_pm_resume returned 0 after 4 usecs
+[Wed Sep 30 09:41:48 2026]  ata3: PM: calling ata_port_pm_resume @ 1837, parent: 0000:00:17.0
+[Wed Sep 30 09:41:48 2026]  ata4: PM: calling ata_port_pm_resume @ 2090, parent: 0000:00:17.0
+[Wed Sep 30 09:41:48 2026]  ata3: PM: ata_port_pm_resume returned 0 after 4 usecs
+[Wed Sep 30 09:41:48 2026]  ata5: PM: calling ata_port_pm_resume @ 2143, parent: 0000:00:17.0
+[Wed Sep 30 09:41:48 2026]  ata6: PM: calling ata_port_pm_resume @ 2113, parent: 0000:00:17.0
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_resume @ 2144, parent: 0000:00:1c.4
+[Wed Sep 30 09:41:48 2026]  ata5: PM: ata_port_pm_resume returned 0 after 10 usecs
+[Wed Sep 30 09:41:48 2026] nvme 0000:02:00.0: PM: calling pci_pm_resume @ 2146, parent: 0000:00:1b.0
+[Wed Sep 30 09:41:48 2026]  ata4: PM: ata_port_pm_resume returned 0 after 4 usecs
+[Wed Sep 30 09:41:48 2026]  ata6: PM: ata_port_pm_resume returned 0 after 6 usecs
+[Wed Sep 30 09:41:48 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_resume @ 1837, parent: 0000:00:1c.7
+[Wed Sep 30 09:41:48 2026] nvme 0000:02:00.0: PM: pci_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 09:41:48 2026] AICPM DEBUG44: resume enter
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_resume @ 2124, parent: 0000:00:01.0
+[Wed Sep 30 09:41:48 2026] scsi host0: PM: calling scsi_bus_resume @ 2123, parent: ata1
+[Wed Sep 30 09:41:48 2026] scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] scsi host1: PM: calling scsi_bus_resume @ 2123, parent: ata2
+[Wed Sep 30 09:41:48 2026] scsi host1: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] scsi host2: PM: calling scsi_bus_resume @ 2130, parent: ata3
+[Wed Sep 30 09:41:48 2026] scsi host2: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] scsi host4: PM: calling scsi_bus_resume @ 2127, parent: ata5
+[Wed Sep 30 09:41:48 2026] scsi host4: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] scsi host3: PM: calling scsi_bus_resume @ 2120, parent: ata4
+[Wed Sep 30 09:41:48 2026] scsi host5: PM: calling scsi_bus_resume @ 2113, parent: ata6
+[Wed Sep 30 09:41:48 2026] scsi host5: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] scsi host3: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] platform acpi-cpufreq: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] platform acpi-cpufreq: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_resume @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] ACPI: EC: event unblocked
+[Wed Sep 30 09:41:48 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_resume returned 0 after 9 usecs
+[Wed Sep 30 09:41:48 2026] platform INT0800:00: PM: calling platform_pm_resume @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] platform INT0800:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] platform PNP0103:00: PM: calling platform_pm_resume @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] platform PNP0103:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] platform PNP0C04:00: PM: calling platform_pm_resume @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] AICPM DEBUG44: PCI restore complete
+[Wed Sep 30 09:41:48 2026] platform PNP0C04:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] AICPM DEBUG44: pci_suspending cleared
+[Wed Sep 30 09:41:48 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_resume @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] AICPM DEBUG44: resume exit
+[Wed Sep 30 09:41:48 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_resume @ 2087, parent: 0000:00:1f.0
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_resume returned 0 after 3111 usecs
+[Wed Sep 30 09:41:48 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_resume returned 0 after 2704 usecs
+[Wed Sep 30 09:41:48 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] usb usb1: PM: calling usb_dev_resume @ 2114, parent: 0000:00:14.0
+[Wed Sep 30 09:41:48 2026] usb usb2: PM: calling usb_dev_resume @ 2146, parent: 0000:00:14.0
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_resume @ 2087, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 1837, parent: 0000:05:00.0
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_resume returned 0 after 19 usecs
+[Wed Sep 30 09:41:48 2026] platform INT340E:00: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] platform INT340E:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:00: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 1 usecs
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:01: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:01: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:02: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:02: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:03: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:03: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:04: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-fan PNP0C0B:04: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_resume returned 0 after 7 usecs
+[Wed Sep 30 09:41:48 2026] platform rtc-efi.0: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] platform rtc-efi.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] platform efivars.0: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] platform efivars.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] serial 00:00: PM: calling pnp_bus_resume @ 2087, parent: pnp0
+[Wed Sep 30 09:41:48 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_resume returned 0 after 3497 usecs
+[Wed Sep 30 09:41:48 2026] usb usb3: PM: calling usb_dev_resume @ 2144, parent: 0000:04:00.0
+[Wed Sep 30 09:41:48 2026] usb usb3: PM: usb_dev_resume returned 0 after 31 usecs
+[Wed Sep 30 09:41:48 2026] usb usb4: PM: calling usb_dev_resume @ 2144, parent: 0000:04:00.0
+[Wed Sep 30 09:41:48 2026] serial 00:00: activated
+[Wed Sep 30 09:41:48 2026] serial 00:00: PM: pnp_bus_resume returned 0 after 1252 usecs
+[Wed Sep 30 09:41:48 2026] pcspkr pcspkr: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] pcspkr pcspkr: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input0: PM: calling input_dev_resume @ 2087, parent: PNP0C0E:00
+[Wed Sep 30 09:41:48 2026] input input0: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input1: PM: calling input_dev_resume @ 2087, parent: PNP0C0C:00
+[Wed Sep 30 09:41:48 2026] input input1: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input2: PM: calling input_dev_resume @ 2087, parent: LNXPWRBN:00
+[Wed Sep 30 09:41:48 2026] input input2: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port 00:00:0.0: PM: calling pm_runtime_force_resume @ 2087, parent: 00:00:0
+[Wed Sep 30 09:41:48 2026] port 00:00:0.0: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] serial8250 serial8250: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] serial8250 serial8250: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.1: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.1: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.2: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.2: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.3: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.3: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.4: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.4: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.5: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.5: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.6: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.6: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.7: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.7: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.8: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.8: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.9: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.9: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.10: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.10: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.11: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.11: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.12: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.12: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.13: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.13: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.14: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.14: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.15: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.15: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.16: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.16: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.17: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.17: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.18: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.18: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.19: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.19: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.20: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.20: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.21: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.21: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.22: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.22: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.23: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.23: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.24: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.24: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.25: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.25: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.26: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.26: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.27: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.27: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.28: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.28: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.29: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.29: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.30: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.30: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] port serial8250:0.31: PM: calling pm_runtime_force_resume @ 2087, parent: serial8250:0
+[Wed Sep 30 09:41:48 2026] port serial8250:0.31: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] rtc rtc0: PM: calling rtc_resume @ 2087, parent: PNP0B00:00
+[Wed Sep 30 09:41:48 2026] rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_resume @ 2087, parent: rtc0
+[Wed Sep 30 09:41:48 2026] alarmtimer alarmtimer.0.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_resume returned 0 after 3357 usecs
+[Wed Sep 30 09:41:48 2026] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io,decodes=io:owns=io+mem
+[Wed Sep 30 09:41:48 2026] mei_me 0000:00:16.0: PM: pci_pm_resume returned 0 after 11864 usecs
+[Wed Sep 30 09:41:48 2026] usb usb2: PM: usb_dev_resume returned 0 after 20657 usecs
+[Wed Sep 30 09:41:48 2026] usb usb4: PM: usb_dev_resume returned 0 after 20773 usecs
+[Wed Sep 30 09:41:48 2026] nvme nvme0: 8/0/0 default/read/poll queues
+[Wed Sep 30 09:41:48 2026] usb usb1: PM: usb_dev_resume returned 0 after 153564 usecs
+[Wed Sep 30 09:41:48 2026] usb 1-10: PM: calling usb_dev_resume @ 2114, parent: usb1
+[Wed Sep 30 09:41:48 2026] usb 1-9: PM: calling usb_dev_resume @ 2148, parent: usb1
+[Wed Sep 30 09:41:48 2026] usb 1-12: PM: calling usb_dev_resume @ 1982, parent: usb1
+[Wed Sep 30 09:41:48 2026] usb 1-10: PM: usb_dev_resume returned 0 after 11157 usecs
+[Wed Sep 30 09:41:48 2026] usb 1-9: PM: usb_dev_resume returned 0 after 11341 usecs
+[Wed Sep 30 09:41:48 2026] input input3: PM: calling input_dev_resume @ 2087, parent: 0003:093A:2510.0001
+[Wed Sep 30 09:41:48 2026] input input3: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input4: PM: calling input_dev_resume @ 2087, parent: 0003:0C45:7667.0002
+[Wed Sep 30 09:41:48 2026] input input4: PM: input_dev_resume returned 0 after 15 usecs
+[Wed Sep 30 09:41:48 2026] leds input4::numlock: PM: calling led_resume @ 2087, parent: input4
+[Wed Sep 30 09:41:48 2026] leds input4::numlock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] leds input4::capslock: PM: calling led_resume @ 2087, parent: input4
+[Wed Sep 30 09:41:48 2026] leds input4::capslock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] leds input4::scrolllock: PM: calling led_resume @ 2087, parent: input4
+[Wed Sep 30 09:41:48 2026] leds input4::scrolllock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] leds input4::compose: PM: calling led_resume @ 2087, parent: input4
+[Wed Sep 30 09:41:48 2026] leds input4::compose: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] leds input4::kana: PM: calling led_resume @ 2087, parent: input4
+[Wed Sep 30 09:41:48 2026] leds input4::kana: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input5: PM: calling input_dev_resume @ 2087, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:41:48 2026] input input5: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input6: PM: calling input_dev_resume @ 2087, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:41:48 2026] input input6: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input7: PM: calling input_dev_resume @ 2087, parent: 0003:0C45:7667.0003
+[Wed Sep 30 09:41:48 2026] input input7: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input8: PM: calling input_dev_resume @ 2087, parent: pcspkr
+[Wed Sep 30 09:41:48 2026] input input8: PM: input_dev_resume returned 0 after 288 usecs
+[Wed Sep 30 09:41:48 2026] iTCO_wdt iTCO_wdt: PM: calling platform_pm_resume @ 2087, parent: 0000:00:1f.4
+[Wed Sep 30 09:41:48 2026] iTCO_wdt iTCO_wdt: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] eeepc-wmi eeepc-wmi: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] eeepc-wmi eeepc-wmi: PM: platform_pm_resume returned 0 after 64 usecs
+[Wed Sep 30 09:41:48 2026] input input9: PM: calling input_dev_resume @ 2087, parent: eeepc-wmi
+[Wed Sep 30 09:41:48 2026] input input9: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input10: PM: calling input_dev_resume @ 2087, parent: card0
+[Wed Sep 30 09:41:48 2026] input input10: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input11: PM: calling input_dev_resume @ 2087, parent: card0
+[Wed Sep 30 09:41:48 2026] input input11: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input12: PM: calling input_dev_resume @ 2087, parent: card0
+[Wed Sep 30 09:41:48 2026] input input12: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input13: PM: calling input_dev_resume @ 2087, parent: card0
+[Wed Sep 30 09:41:48 2026] input input13: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] platform coretemp.0: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] platform coretemp.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_resume @ 2087, parent: platform
+[Wed Sep 30 09:41:48 2026] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] input input14: PM: calling input_dev_resume @ 2087, parent: acpi.video_bus.0
+[Wed Sep 30 09:41:48 2026] input input14: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:48 2026] i915 0000:00:02.0: PM: pci_pm_resume returned 0 after 224350 usecs
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_resume @ 2145, parent: pci0000:00
+[Wed Sep 30 09:41:48 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_resume returned 0 after 12581 usecs
+[Wed Sep 30 09:41:48 2026] input input15: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:48 2026] snd_hda_codec_intelhdmi hdaudioC1D2: PM: calling hda_codec_pm_resume [snd_hda_codec] @ 2152, parent: 0000:00:1f.3
+[Wed Sep 30 09:41:48 2026] input input15: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input16: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input16: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input17: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input17: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input18: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input18: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input19: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] snd_hda_codec_intelhdmi hdaudioC1D2: PM: hda_codec_pm_resume [snd_hda_codec] returned 0 after 5896 usecs
+[Wed Sep 30 09:41:49 2026] input input19: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input20: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input20: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input21: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input21: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input22: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input22: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input23: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input23: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] input input24: PM: calling input_dev_resume @ 2087, parent: card1
+[Wed Sep 30 09:41:49 2026] input input24: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 09:41:49 2026] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[Wed Sep 30 09:41:49 2026] ata3: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:41:49 2026] ata5: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:41:49 2026] ata6: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:41:49 2026] ata1: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:41:49 2026] ata4: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:41:49 2026] ata2: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 09:41:49 2026] e1000e 0000:00:1f.6: PM: pci_pm_resume returned 0 after 393466 usecs
+[Wed Sep 30 09:41:49 2026] usb 1-12: device firmware changed
+[Wed Sep 30 09:41:49 2026] usb 1-12: PM: usb_dev_resume returned 0 after 248916 usecs
+[Wed Sep 30 09:41:49 2026] rfkill rfkill0: PM: calling rfkill_resume [rfkill] @ 2087, parent: hci0
+[Wed Sep 30 09:41:49 2026] rfkill rfkill0: PM: rfkill_resume [rfkill] returned 0 after 2 usecs
+[Wed Sep 30 09:41:49 2026] rfkill rfkill1: PM: calling rfkill_resume [rfkill] @ 2087, parent: phy0
+[Wed Sep 30 09:41:49 2026] rfkill rfkill1: PM: rfkill_resume [rfkill] returned 0 after 1 usecs
+[Wed Sep 30 09:41:49 2026] PM: resume of devices complete after 409.995 msecs
+[Wed Sep 30 09:41:49 2026] GFP mask restored
+[Wed Sep 30 09:41:49 2026] mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops i915_hdcp_ops [i915])
+[Wed Sep 30 09:41:49 2026] OOM killer enabled.
+[Wed Sep 30 09:41:49 2026] Restarting tasks: Starting
+[Wed Sep 30 09:41:49 2026] usb 1-12: USB disconnect, device number 5
+[Wed Sep 30 09:41:49 2026] Restarting tasks: Done
+[Wed Sep 30 09:41:49 2026] efivarfs: resyncing variable state
+[Wed Sep 30 09:41:49 2026] efivarfs: finished resyncing variable state
+[Wed Sep 30 09:41:49 2026] random: crng reseeded on system resumption
+[Wed Sep 30 09:41:49 2026] usb 1-12: new high-speed USB device number 6 using xhci_hcd
+[Wed Sep 30 09:41:49 2026] PM: suspend exit
+[Wed Sep 30 09:41:49 2026] usb 1-12: New USB device found, idVendor=a69c, idProduct=8d84, bcdDevice= 1.00
+[Wed Sep 30 09:41:49 2026] usb 1-12: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Wed Sep 30 09:41:49 2026] usb 1-12: Product: AIC Wlan
+[Wed Sep 30 09:41:49 2026] usb 1-12: Manufacturer: aicsemi
+[Wed Sep 30 09:41:49 2026] usb 1-12: SerialNumber: 20220103
+[Wed Sep 30 09:41:50 2026] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx

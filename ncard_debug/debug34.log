@@ -1,0 +1,42 @@
+# steven @ archlinux in ~ [6:28:02] C:1
+$ ls -la /sys/fs/pstore
+mount | grep pstore
+
+ls /sys/module/efi_pstore 2>/dev/null
+grep -E 'CONFIG_PSTORE|CONFIG_EFI_VARS_PSTORE' /usr/lib/modules/$(uname -r)/build/.config 2>/dev/null
+ls: cannot open directory '/sys/fs/pstore': Permission denied
+none on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
+parameters  uevent
+CONFIG_EFI_VARS_PSTORE=y
+CONFIG_EFI_VARS_PSTORE_DEFAULT_DISABLE=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_DEFAULT_KMSG_BYTES=10240
+CONFIG_PSTORE_COMPRESS=y
+# CONFIG_PSTORE_CONSOLE is not set
+# CONFIG_PSTORE_PMSG is not set
+# CONFIG_PSTORE_FTRACE is not set
+CONFIG_PSTORE_RAM=m
+CONFIG_PSTORE_ZONE=m
+CONFIG_PSTORE_BLK=m
+CONFIG_PSTORE_BLK_BLKDEV=""
+CONFIG_PSTORE_BLK_KMSG_SIZE=64
+CONFIG_PSTORE_BLK_MAX_REASON=2
+
+# steven @ archlinux in ~ [6:30:09] 
+$ sudo ls -la /sys/fs/pstore
+total 0
+drwxr-x---  2 root root 0 Sep 30 06:25 .
+drwxr-xr-x 10 root root 0 Sep 30 06:25 ..
+
+# steven @ archlinux in ~ [6:30:33] 
+$ dmesg | grep -iE 'pstore|efi.*pstore|ramoops'
+dmesg: read kernel buffer failed: Operation not permitted
+
+# steven @ archlinux in ~ [6:31:20] C:1
+$ sudo !!
+
+# steven @ archlinux in ~ [6:31:24] C:1
+$ sudo dmesg | grep -iE 'pstore|efi.*pstore|ramoops'
+
+# steven @ archlinux in ~ [6:31:24] C:1
+$ 

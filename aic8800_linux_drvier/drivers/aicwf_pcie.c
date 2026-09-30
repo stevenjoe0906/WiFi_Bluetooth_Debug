@@ -349,6 +349,96 @@ static int aicwf_sw_resume(void)
 
 	return 0;
 }
+
+// For DEBUG52
+static int aicwf_resume_fw_only(void)
+{
+    int ret;
+    struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
+
+#ifdef CONFIG_USB_BT
+    struct aicbt_patch_table *head = NULL;
+    struct aicbt_patch_info_t patch_info = {
+        .info_len       = 0,
+        .adid_addrinf   = 0,
+        .addr_adid      = 0,
+        .patch_addrinf  = 0,
+        .addr_patch     = 0,
+        .reset_addr     = 0,
+        .reset_val      = 0,
+        .adid_flag_addr = 0,
+        .adid_flag      = 0,
+    };
+
+    head = aicbt_patch_table_alloc(
+        rwnx_hw,
+        FW_PATCH_TABLE_NAME_8800D80_U02);
+
+    if (!head) {
+        pr_emerg("AICPM DEBUG52: patch table alloc failed\n");
+        return -1;
+    }
+
+    patch_info.addr_adid  = FW_RAM_ADID_BASE_ADDR_8800D80_U02;
+    patch_info.addr_patch = FW_RAM_PATCH_BASE_ADDR_8800D80_U02;
+
+    aicbt_patch_info_unpack(&patch_info, head);
+
+    if (!patch_info.info_len) {
+        pr_emerg("AICPM DEBUG52: patch info unpack failed\n");
+        return -1;
+    }
+
+    pr_emerg("AICPM DEBUG52: uploading ADID\n");
+
+    ret = rwnx_plat_bin_fw_upload_2(
+        rwnx_hw,
+        patch_info.addr_adid,
+        FW_ADID_BASE_NAME_8800D80_U02);
+    if (ret)
+        return ret;
+
+    pr_emerg("AICPM DEBUG52: uploading patch\n");
+
+    ret = rwnx_plat_bin_fw_upload_2(
+        rwnx_hw,
+        patch_info.addr_patch,
+        FW_PATCH_BASE_NAME_8800D80_U02);
+    if (ret)
+        return ret;
+
+    pr_emerg("AICPM DEBUG52: loading BT patch table\n");
+
+    ret = aicbt_patch_table_load(rwnx_hw, head);
+    if (ret)
+        return ret;
+
+    mdelay(15);
+#endif
+
+    pr_emerg("AICPM DEBUG52: uploading FMAC\n");
+
+    ret = rwnx_plat_bin_fw_upload_2(
+        rwnx_hw,
+        RAM_FMAC_FW_ADDR,
+        RWNX_PCIE_FW_NAME);
+    if (ret)
+        return ret;
+
+    pr_emerg("AICPM DEBUG52: patch_config\n");
+
+    patch_config(rwnx_hw);
+
+    pr_emerg("AICPM DEBUG52: resetting firmware\n");
+
+    pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
+
+    pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
+
+    return 0;
+}
+
+
 static int aicwf_resume_access(void)
 {
 	int ret = 0;
@@ -413,6 +503,7 @@ static int aicwf_resume_access(void)
 
 	patch_config(rwnx_hw);
 	pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
+  aicwf_resume_fw_only();
 
 	aicwf_sw_resume();
 
@@ -1106,7 +1197,7 @@ static int aicwf_pcie_pm_suspend(struct device *dev)
 {
     struct pci_dev *pdev = to_pci_dev(dev);
 
-    pr_emerg("AICPM DEBUG51: dev_pm suspend wrapper\n");
+    pr_emerg("AICPM DEBUG52: dev_pm suspend wrapper\n");
 
     return aicwf_pcie_suspend(pdev, PMSG_SUSPEND);
 }
@@ -1575,11 +1666,11 @@ static int aicwf_pcie_resume_early(struct device *dev)
     u32 probe;
     int ret;
 
-    pr_emerg("AICPM DEBUG51: resume_early enter\n");
+    pr_emerg("AICPM DEBUG52: resume_early enter\n");
 
     /*
      * PCI core should already have restored standard PCI state before
-     * the early phase. Keep these for DEBUG51 so behavior remains as
+     * the early phase. Keep these for DEBUG52 so behavior remains as
      * close to our proven Debug48 path as possible.
      */
     ret = pci_set_power_state(pdev, PCI_D0);
@@ -1595,53 +1686,46 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
     probe = readl(pcidev->emb_mbox + 0x20c);
 
-    pr_emerg("AICPM DEBUG51: firmware probe=%08x\n", probe);
-
+    pr_emerg("AICPM DEBUG52: firmware probe=%08x\n", probe);
+    
     if (probe == 0xffffffff) {
-        u32 probe_after_cfg;
-
-        pr_emerg("AICPM DEBUG51: firmware inaccessible\n");
-        pr_emerg("AICPM DEBUG51: reprogramming PCIe translation windows\n");
-
+        pr_emerg("AICPM DEBUG52: firmware inaccessible\n");
+    
         aicwf_pcie_cfg(pcidev);
-
-        probe_after_cfg = readl(pcidev->emb_mbox + 0x20c);
-
-        pr_emerg("AICPM DEBUG51: probe after pcie_cfg=%08x\n",
-                 probe_after_cfg);
-
-        pr_emerg("AICPM DEBUG51: starting firmware reload\n");
-
-        ret = aicwf_resume_access();
-
-        pr_emerg("AICPM DEBUG51: firmware reload returned %d\n", ret);
-
+    
+        probe = readl(pcidev->emb_mbox + 0x20c);
+        pr_emerg("AICPM DEBUG52: probe after pcie_cfg=%08x\n", probe);
+    
+        pr_emerg("AICPM DEBUG52: starting firmware-only recovery\n");
+    
+        ret = aicwf_resume_fw_only();
+    
+        pr_emerg("AICPM DEBUG52: firmware-only recovery returned %d\n",
+                 ret);
+    
         if (ret)
             return ret;
-
-        pr_emerg("AICPM DEBUG51: resume_early exit -- FW RELOADED\n");
-        return 0;
+    } else {
+        pr_emerg("AICPM DEBUG52: firmware still alive\n");
     }
 
     rwnx_hw->pci_suspending = 0;
 
-    pr_emerg("AICPM DEBUG51: resume_early exit -- FW STILL ALIVE\n");
+    pr_emerg("AICPM DEBUG52: resume_early exit -- FW STILL ALIVE\n");
 
     return 0;
 }
 
 static int aicwf_pcie_suspend_late(struct device *dev)
 {
-    pr_emerg("AICPM DEBUG51: suspend_late\n");
+    pr_emerg("AICPM DEBUG52: suspend_late\n");
     return 0;
 }
 
 static const struct dev_pm_ops aicwf_pcie_pm_ops = {
     .suspend      = aicwf_pcie_pm_suspend,
     .suspend_late = aicwf_pcie_suspend_late,
-
-    // DEBUG51 disabled
-    // .resume_early = aicwf_pcie_resume_early,
+    .resume_early = aicwf_pcie_resume_early,
 };
 
 // static int aicwf_pcie_resume(struct pci_dev *pdev)

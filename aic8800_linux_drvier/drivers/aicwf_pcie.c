@@ -1157,102 +1157,138 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // 	return ret;
 // }
 
+// No-op testing
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     pr_emerg("AICPM DEBUG38: resume callback entered, doing nothing\n");
+//     return 0;
+// }
+
+// Progressively step 1
 static int aicwf_pcie_resume(struct pci_dev *pdev)
 {
-	struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
-	bool fw_started;
-	int ret = 0;
+    int ret;
 
-	pr_emerg("AICPM R01 ENTER txdata_cnt=%d\n",
-		 atomic_read(&rwnx_hw->txdata_cnt));
+    pr_emerg("AICPM DEBUG39: resume enter\n");
 
-	pr_emerg("AICPM R02 before pci_set_power_state D0\n");
-	ret = pci_set_power_state(pdev, PCI_D0);
-	pr_emerg("AICPM R03 after pci_set_power_state ret=%d\n", ret);
+    ret = pci_set_power_state(pdev, PCI_D0);
+    if (ret) {
+        pr_emerg("AICPM DEBUG39: pci_set_power_state failed: %d\n", ret);
+        return ret;
+    }
 
-	if (ret) {
-		printk("failed on pci_set_power_state %d\n", ret);
-		return ret;
-	}
+    ret = pci_enable_device(pdev);
+    if (ret) {
+        pr_emerg("AICPM DEBUG39: pci_enable_device failed: %d\n", ret);
+        return ret;
+    }
 
-	pr_emerg("AICPM R04 before pci_enable_device\n");
-	ret = pci_enable_device(pdev);
-	pr_emerg("AICPM R05 after pci_enable_device ret=%d\n", ret);
+    pci_restore_state(pdev);
 
-	if (ret) {
-		printk("failed on pci_enable_device %d\n", ret);
-		return ret;
-	}
+    /* Patch #10 */
+    pci_set_master(pdev);
 
-	pr_emerg("AICPM R06 before pci_restore_state\n");
+    pr_emerg("AICPM DEBUG39: PCI restore complete, skipping firmware resume\n");
 
-#if (LINUX_VERSION_CODE > KERNEL_VERSION(2, 6, 37))
-	pci_restore_state(pdev);
-#else
-	ret = pci_restore_state(pdev);
-	if (ret) {
-		printk("failed on pci_restore_state %d\n", ret);
-		return ret;
-	}
-#endif
-
-	pr_emerg("AICPM R07 after pci_restore_state\n");
-
-	pr_emerg("AICPM R08 before pci_set_master\n");
-	pci_set_master(pdev);
-	pr_emerg("AICPM R09 after pci_set_master\n");
-
-	pr_emerg("AICPM R10 before fw_started BAR read\n");
-
-	fw_started =
-		*(volatile u32 *)
-		(g_rwnx_plat->pcidev->pci_bar0_vaddr + 0x120000)
-		== 0x1a2000;
-
-	pr_emerg("AICPM R11 after fw_started BAR read fw_started=%d\n",
-		 fw_started);
-
-	if (!fw_started) {
-		pr_emerg("AICPM R12 before aicwf_resume_access\n");
-
-		ret = aicwf_resume_access();
-
-		pr_emerg("AICPM R13 after aicwf_resume_access ret=%d\n", ret);
-
-		if (ret) {
-			printk("resume access fail %d\n", ret);
-			return ret;
-		}
-
-		pr_emerg("AICPM R14 reload path completed\n");
-	} else {
-		pr_emerg("AICPM R15 firmware already started, skip reload\n");
-
-		printk("resume skip reload\n");
-
-		pr_emerg("AICPM R16 before clear pci_suspending\n");
-
-		g_rwnx_plat->pcidev->rwnx_hw->pci_suspending = 0;
-
-		pr_emerg("AICPM R17 after clear pci_suspending\n");
-
-#ifdef CONFIG_TEMP_CONTROL
-		pr_emerg("AICPM R18 before mod_timer\n");
-		mod_timer(&g_rwnx_plat->pcidev->tp_ctrl_timer,
-			  jiffies + msecs_to_jiffies(TEMP_GET_INTERVAL));
-		pr_emerg("AICPM R19 after mod_timer\n");
-#endif
-
-		pr_emerg("AICPM R20 EXIT skip-reload ret=%d\n", ret);
-		return ret;
-	}
-
-	pr_emerg("AICPM R21 EXIT reload ret=%d\n", ret);
-
-	printk("%s end\n", __func__);
-
-	return ret;
+    return 0;
 }
+
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+// 	struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
+// 	bool fw_started;
+// 	int ret = 0;
+// 
+// 	pr_emerg("AICPM R01 ENTER txdata_cnt=%d\n",
+// 		 atomic_read(&rwnx_hw->txdata_cnt));
+// 
+// 	pr_emerg("AICPM R02 before pci_set_power_state D0\n");
+// 	ret = pci_set_power_state(pdev, PCI_D0);
+// 	pr_emerg("AICPM R03 after pci_set_power_state ret=%d\n", ret);
+// 
+// 	if (ret) {
+// 		printk("failed on pci_set_power_state %d\n", ret);
+// 		return ret;
+// 	}
+// 
+// 	pr_emerg("AICPM R04 before pci_enable_device\n");
+// 	ret = pci_enable_device(pdev);
+// 	pr_emerg("AICPM R05 after pci_enable_device ret=%d\n", ret);
+// 
+// 	if (ret) {
+// 		printk("failed on pci_enable_device %d\n", ret);
+// 		return ret;
+// 	}
+// 
+// 	pr_emerg("AICPM R06 before pci_restore_state\n");
+// 
+// #if (LINUX_VERSION_CODE > KERNEL_VERSION(2, 6, 37))
+// 	pci_restore_state(pdev);
+// #else
+// 	ret = pci_restore_state(pdev);
+// 	if (ret) {
+// 		printk("failed on pci_restore_state %d\n", ret);
+// 		return ret;
+// 	}
+// #endif
+// 
+// 	pr_emerg("AICPM R07 after pci_restore_state\n");
+// 
+// 	pr_emerg("AICPM R08 before pci_set_master\n");
+// 	pci_set_master(pdev);
+// 	pr_emerg("AICPM R09 after pci_set_master\n");
+// 
+// 	pr_emerg("AICPM R10 before fw_started BAR read\n");
+// 
+// 	fw_started =
+// 		*(volatile u32 *)
+// 		(g_rwnx_plat->pcidev->pci_bar0_vaddr + 0x120000)
+// 		== 0x1a2000;
+// 
+// 	pr_emerg("AICPM R11 after fw_started BAR read fw_started=%d\n",
+// 		 fw_started);
+// 
+// 	if (!fw_started) {
+// 		pr_emerg("AICPM R12 before aicwf_resume_access\n");
+// 
+// 		ret = aicwf_resume_access();
+// 
+// 		pr_emerg("AICPM R13 after aicwf_resume_access ret=%d\n", ret);
+// 
+// 		if (ret) {
+// 			printk("resume access fail %d\n", ret);
+// 			return ret;
+// 		}
+// 
+// 		pr_emerg("AICPM R14 reload path completed\n");
+// 	} else {
+// 		pr_emerg("AICPM R15 firmware already started, skip reload\n");
+// 
+// 		printk("resume skip reload\n");
+// 
+// 		pr_emerg("AICPM R16 before clear pci_suspending\n");
+// 
+// 		g_rwnx_plat->pcidev->rwnx_hw->pci_suspending = 0;
+// 
+// 		pr_emerg("AICPM R17 after clear pci_suspending\n");
+// 
+// #ifdef CONFIG_TEMP_CONTROL
+// 		pr_emerg("AICPM R18 before mod_timer\n");
+// 		mod_timer(&g_rwnx_plat->pcidev->tp_ctrl_timer,
+// 			  jiffies + msecs_to_jiffies(TEMP_GET_INTERVAL));
+// 		pr_emerg("AICPM R19 after mod_timer\n");
+// #endif
+// 
+// 		pr_emerg("AICPM R20 EXIT skip-reload ret=%d\n", ret);
+// 		return ret;
+// 	}
+// 
+// 	pr_emerg("AICPM R21 EXIT reload ret=%d\n", ret);
+// 
+// 	printk("%s end\n", __func__);
+// 
+// 	return ret;
+// }
 
 static struct pci_driver aicwf_pci_driver = {
 	.name 	   = KBUILD_MODNAME,

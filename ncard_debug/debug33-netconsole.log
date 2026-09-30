@@ -1,0 +1,13 @@
+$ cat debug33-netconsole.log 
+** 1 printk messages dropped **
+[ 3773.328358] NETCONSOLE_EMERG_TEST
+[ 3939.635973] NETCONSOLE_INFO_TEST
+[ 4038.946784] NETCONSOLE_INFO_TEST
+[ 4038.956657] NETCONSOLE_EMERG_TEST
+[ 4142.015969] PM: suspend entry (deep)
+[ 4142.025962] Filesystems sync: 0.009 seconds
+[ 4142.111916] Freezing user space processes
+[ 4142.113059] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 4142.113119] OOM killer disabled.
+[ 4142.113131] Freezing remaining freezable tasks
+[ 4142.113985] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)

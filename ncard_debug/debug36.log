@@ -1,0 +1,32 @@
+# steven @ archlinux in ~ [6:34:10] 
+$ cat /proc/cmdline
+cat /sys/module/printk/parameters/console_suspend
+
+cat /sys/power/pm_print_times
+cat /sys/power/pm_debug_messages
+
+BOOT_IMAGE=/vmlinuz-linux root=UUID=f2a7937a-0f16-49e6-8fe8-dfd1f8c6f8e9 rw loglevel=3 quiet
+Y
+1
+1
+
+# steven @ archlinux in ~ [6:36:03] 
+$ ethtool -i enp0s31f6  
+readlink -f /sys/class/net/enp0s31f6/device
+driver: e1000e
+version: 7.2.6-arch2-1
+firmware-version: 0.2-4
+expansion-rom-version: 
+bus-info: 0000:00:1f.6
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+/sys/devices/pci0000:00/0000:00:1f.6
+
+# steven @ archlinux in ~ [6:36:05] 
+$ cat /sys/class/net/enp0s31f6/device/power/control
+cat /sys/class/net/enp0s31f6/device/power/wakeup
+on
+enabled

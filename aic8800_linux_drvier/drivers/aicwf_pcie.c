@@ -1389,67 +1389,137 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // }
 
 // Progressively step 7
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
+//     struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
+//     u32 hdma_bc;
+//     u32 mbox_20c;
+//     u32 mbox_214;
+//     u32 mbox_29c;
+//     u32 sctl_040;
+//     u32 shrm_000;
+//     u32 shrm_7f0;
+//     int ret;
+// 
+//     pr_emerg("AICPM DEBUG46: resume enter\n");
+// 
+//     ret = pci_set_power_state(pdev, PCI_D0);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG46: pci_set_power_state failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     ret = pci_enable_device(pdev);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG46: pci_enable_device failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     pci_restore_state(pdev);
+//     pci_set_master(pdev);
+// 
+//     pr_emerg("AICPM DEBUG46: PCI restore complete\n");
+// 
+//     /*
+//      * READ ONLY.
+//      *
+//      * All addresses below are inside the driver's existing translated
+//      * BAR0 windows. Do not access BAR0 + 0x120000.
+//      */
+//     hdma_bc  = readl(pcidev->emb_hdma + 0x0bc);
+//     mbox_20c = readl(pcidev->emb_mbox + 0x20c);
+//     mbox_214 = readl(pcidev->emb_mbox + 0x214);
+//     mbox_29c = readl(pcidev->emb_mbox + 0x29c);
+//     sctl_040 = readl(pcidev->emb_sctl + 0x040);
+//     shrm_000 = readl(pcidev->emb_shrm + 0x000);
+//     shrm_7f0 = readl(pcidev->emb_shrm + 0x7f0);
+// 
+//     pr_emerg("AICPM DEBUG46: HDMA+0x0bc=%08x\n", hdma_bc);
+//     pr_emerg("AICPM DEBUG46: MBOX+0x20c=%08x\n", mbox_20c);
+//     pr_emerg("AICPM DEBUG46: MBOX+0x214=%08x\n", mbox_214);
+//     pr_emerg("AICPM DEBUG46: MBOX+0x29c=%08x\n", mbox_29c);
+//     pr_emerg("AICPM DEBUG46: SCTL+0x040=%08x\n", sctl_040);
+//     pr_emerg("AICPM DEBUG46: SHRM+0x000=%08x\n", shrm_000);
+//     pr_emerg("AICPM DEBUG46: SHRM+0x7f0=%08x\n", shrm_7f0);
+// 
+//     /*
+//      * Still do NOT reload firmware.
+//      * Preserve Debug44 behavior.
+//      */
+//     rwnx_hw->pci_suspending = 0;
+// 
+//     pr_emerg("AICPM DEBUG46: resume exit -- NO FW RELOAD\n");
+// 
+//     return 0;
+// }
+
+// Progressively step 8
 static int aicwf_pcie_resume(struct pci_dev *pdev)
 {
     struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
     struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
-    u32 hdma_bc;
-    u32 mbox_20c;
-    u32 mbox_214;
-    u32 mbox_29c;
-    u32 sctl_040;
-    u32 shrm_000;
-    u32 shrm_7f0;
+    u32 probe;
     int ret;
 
-    pr_emerg("AICPM DEBUG46: resume enter\n");
+    pr_emerg("AICPM DEBUG47: resume enter\n");
 
     ret = pci_set_power_state(pdev, PCI_D0);
     if (ret) {
-        pr_emerg("AICPM DEBUG46: pci_set_power_state failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG47: pci_set_power_state failed: %d\n", ret);
         return ret;
     }
 
     ret = pci_enable_device(pdev);
     if (ret) {
-        pr_emerg("AICPM DEBUG46: pci_enable_device failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG47: pci_enable_device failed: %d\n", ret);
         return ret;
     }
 
     pci_restore_state(pdev);
     pci_set_master(pdev);
 
-    pr_emerg("AICPM DEBUG46: PCI restore complete\n");
-
     /*
-     * READ ONLY.
+     * D80 has only one 64 KiB BAR.
      *
-     * All addresses below are inside the driver's existing translated
-     * BAR0 windows. Do not access BAR0 + 0x120000.
+     * Do NOT use:
+     *
+     *     pci_bar0_vaddr + RAM_FMAC_FW_ADDR
+     *
+     * RAM_FMAC_FW_ADDR (0x00120000) is an embedded address, not a
+     * BAR offset on the one-BAR D80.
+     *
+     * Probe a register through an existing translated BAR window.
+     * Debug46 showed:
+     *
+     *   firmware alive: MBOX+0x20c = 0000003f
+     *   firmware lost : MBOX+0x20c = ffffffff
      */
-    hdma_bc  = readl(pcidev->emb_hdma + 0x0bc);
-    mbox_20c = readl(pcidev->emb_mbox + 0x20c);
-    mbox_214 = readl(pcidev->emb_mbox + 0x214);
-    mbox_29c = readl(pcidev->emb_mbox + 0x29c);
-    sctl_040 = readl(pcidev->emb_sctl + 0x040);
-    shrm_000 = readl(pcidev->emb_shrm + 0x000);
-    shrm_7f0 = readl(pcidev->emb_shrm + 0x7f0);
+    probe = readl(pcidev->emb_mbox + 0x20c);
 
-    pr_emerg("AICPM DEBUG46: HDMA+0x0bc=%08x\n", hdma_bc);
-    pr_emerg("AICPM DEBUG46: MBOX+0x20c=%08x\n", mbox_20c);
-    pr_emerg("AICPM DEBUG46: MBOX+0x214=%08x\n", mbox_214);
-    pr_emerg("AICPM DEBUG46: MBOX+0x29c=%08x\n", mbox_29c);
-    pr_emerg("AICPM DEBUG46: SCTL+0x040=%08x\n", sctl_040);
-    pr_emerg("AICPM DEBUG46: SHRM+0x000=%08x\n", shrm_000);
-    pr_emerg("AICPM DEBUG46: SHRM+0x7f0=%08x\n", shrm_7f0);
+    pr_emerg("AICPM DEBUG47: firmware probe=%08x\n", probe);
+
+    if (probe == 0xffffffff) {
+        pr_emerg("AICPM DEBUG47: firmware inaccessible, reloading\n");
+
+        ret = aicwf_resume_access();
+
+        pr_emerg("AICPM DEBUG47: firmware reload returned %d\n", ret);
+
+        if (ret)
+            return ret;
+
+        pr_emerg("AICPM DEBUG47: resume exit -- FW RELOADED\n");
+        return 0;
+    }
 
     /*
-     * Still do NOT reload firmware.
-     * Preserve Debug44 behavior.
+     * Firmware survived the suspend cycle.
+     * Do not overwrite/reset a running firmware image.
      */
     rwnx_hw->pci_suspending = 0;
 
-    pr_emerg("AICPM DEBUG46: resume exit -- NO FW RELOAD\n");
+    pr_emerg("AICPM DEBUG47: resume exit -- FW STILL ALIVE\n");
 
     return 0;
 }

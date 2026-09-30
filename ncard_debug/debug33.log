@@ -1,0 +1,633 @@
+# steven @ archlinux in ~ [6:27:19] 
+$ sudo journalctl -b -1 -k --no-pager | grep -E \
+'AICPM|PM:|aicwf_pcie|aic dma|resume access|UnsupReq|AER|failed to resume'
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00058000-0x00058fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x8fc18000-0x8fc52fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x90007000-0x90008fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x94b34000-0x94b79fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x95c69000-0x95c69fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x97ba4000-0x9afa1fff]
+Sep 30 05:04:59 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x9b000000-0xffffffff]
+Sep 30 05:04:59 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x90007000-0x90007fff] (4096 bytes)
+Sep 30 05:04:59 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x994c1000-0x998b2fff] (4136960 bytes)
+Sep 30 05:04:59 archlinux kernel: PM: RTC time: 03:04:58, date: 2026-09-30
+Sep 30 05:04:59 archlinux kernel: ACPI: PM: (supports S0 S3 S4 S5)
+Sep 30 05:04:59 archlinux kernel: acpi PNP0A08:00: _OSC: OS now controls [AER PCIeCapability LTR DPC]
+Sep 30 05:04:59 archlinux kernel: pcieport 0000:00:1b.0: AER: enabled with IRQ 121
+Sep 30 05:04:59 archlinux kernel: pcieport 0000:00:1c.4: AER: enabled with IRQ 123
+Sep 30 05:04:59 archlinux kernel: pcieport 0000:00:1c.7: AER: enabled with IRQ 124
+Sep 30 05:04:59 archlinux kernel: PM:   Magic number: 10:103:59
+Sep 30 05:04:59 archlinux kernel: PM: genpd: Disabling unused power domains
+Sep 30 05:17:36 archlinux kernel: aicwf_pcie_probe
+Sep 30 05:17:36 archlinux kernel: aicwf_pcie_init
+Sep 30 05:17:36 archlinux kernel: aicwf_pcie_init success
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 824f8000 -> 001dc000, size = 400
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 0 -> 1(1)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 001dc100 -> 824f8800, size = 400
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 1 -> 2(2)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 824f9000 -> 00201940, size = 6ac
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 2 -> 3(3)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 824f9800 -> 40100020, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 3 -> 4(4)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 824fa000 -> 001e0000, size = 7fbc
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 4 -> 5(5)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82502000 -> 40580000, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 5 -> 6(6)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82503000 -> 0020b43c, size = 3f08
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 6 -> 7(7)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82507000 -> 001e7e9c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 7 -> 8(8)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82507800 -> 001e7ea0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 8 -> 9(9)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82508000 -> 40500150, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 9 -> 10(10)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82508800 -> 40500150, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 10 -> 11(11)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82509000 -> 0020f600, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 11 -> 12(12)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82509800 -> 40690000, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 12 -> 13(13)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250a000 -> 0020f604, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 13 -> 14(14)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250a800 -> 40690004, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 14 -> 15(15)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250b000 -> 0020f608, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 10
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 15 -> 16(16)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250b800 -> 40690008, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 11
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 16 -> 17(17)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250c000 -> 0020f60c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 12
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 17 -> 18(18)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250c800 -> 4069000c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 13
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 18 -> 19(19)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250d000 -> 0020f620, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 14
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 19 -> 20(20)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250d800 -> 0020f624, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 15
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 20 -> 21(21)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250e000 -> 0020f628, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 16
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 21 -> 22(22)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250e800 -> 0020f62c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 17
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 22 -> 23(23)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250f000 -> 0020f610, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 18
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 23 -> 24(24)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8250f800 -> 40690010, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 19
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 24 -> 25(25)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82510000 -> 0020f630, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 25 -> 26(26)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82510800 -> 0020f634, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 26 -> 27(27)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82511000 -> 0020f638, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 27 -> 28(28)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82511800 -> 0020f63c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 28 -> 29(29)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82512000 -> 0020f61c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 29 -> 30(30)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82512800 -> 4069001c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 1f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 30 -> 31(31)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82513000 -> 0020f614, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 20
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 31 -> 32(32)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82513800 -> 40690014, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 21
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 32 -> 33(33)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82514000 -> 0020f618, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 22
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 33 -> 34(34)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82514800 -> 40690018, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 23
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 34 -> 35(35)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82515000 -> 40690084, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 24
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 35 -> 36(36)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82515800 -> 40690080, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 25
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 36 -> 37(37)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82516000 -> 40680000, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 26
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 37 -> 38(38)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82516800 -> 00201b38, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 27
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 38 -> 39(39)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82517000 -> 00201b3c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 28
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 39 -> 40(40)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82517800 -> 002019b0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 29
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 40 -> 41(41)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82518000 -> 00201b50, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 41 -> 42(42)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82518800 -> 00201ed0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 42 -> 43(43)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82519000 -> 00201b20, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 43 -> 44(44)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82519800 -> 00201fa8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 44 -> 45(45)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251a000 -> 00201d98, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 45 -> 46(46)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251a800 -> 00201964, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 2f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 46 -> 47(47)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251b000 -> 00201dc8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 30
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 47 -> 48(48)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251b800 -> 00201e60, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 31
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 48 -> 49(49)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251c000 -> 00201dc0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 32
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 49 -> 50(50)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251c800 -> 00201ddc, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 33
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 50 -> 51(51)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251d000 -> 00201da4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 34
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 51 -> 52(52)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251d800 -> 00201970, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 35
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 52 -> 53(53)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251e000 -> 00201950, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 36
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 53 -> 54(54)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251e800 -> 00201fb8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 37
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 54 -> 55(55)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251f000 -> 00201dd4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 38
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 55 -> 56(56)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8251f800 -> 00201b30, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 39
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 56 -> 57(57)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82520000 -> 00201a54, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 57 -> 58(58)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82520800 -> 00201af8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 58 -> 59(59)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82521000 -> 00201afc, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 59 -> 60(60)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82521800 -> 00201a84, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 60 -> 61(61)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82522000 -> 00201eb8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 61 -> 62(62)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82522800 -> 00201ac8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 3f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 62 -> 63(63)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82523000 -> 00201958, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 40
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 63 -> 64(64)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82523800 -> 00201aec, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 41
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 64 -> 65(65)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82524000 -> 002019ac, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 42
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 65 -> 66(66)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82524800 -> 00201e88, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 43
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 66 -> 67(67)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82525000 -> 00201e80, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 44
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 67 -> 68(68)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82525800 -> 002019a4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 45
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 68 -> 69(69)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82526000 -> 00201a04, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 46
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 69 -> 70(70)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82526800 -> 00201e90, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 47
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 70 -> 71(71)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82527000 -> 00201e68, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 48
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 71 -> 72(72)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82527800 -> 00201da0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 49
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 72 -> 73(73)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82528000 -> 00201e18, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 73 -> 74(74)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82528800 -> 00201de0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 74 -> 75(75)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82529000 -> 00201eb0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 75 -> 76(76)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82529800 -> 00201b28, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 76 -> 77(77)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252a000 -> 00201e10, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 77 -> 78(78)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252a800 -> 00201a88, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 4f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 78 -> 79(79)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252b000 -> 00201a80, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 50
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 79 -> 80(80)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252b800 -> 00201b0c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 51
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 80 -> 81(81)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252c000 -> 00201fb4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 52
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 81 -> 82(82)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252c800 -> 00201b5c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 53
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 82 -> 83(83)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252d000 -> 00201eb4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 54
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 83 -> 84(84)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252d800 -> 002019a8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 55
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 84 -> 85(85)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252e000 -> 002019c8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 56
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 85 -> 86(86)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252e800 -> 00201ac4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 57
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 86 -> 87(87)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252f000 -> 00201ec0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 58
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 87 -> 88(88)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8252f800 -> 00201db8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 59
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 88 -> 89(89)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82530000 -> 00201a98, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 89 -> 90(90)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82530800 -> 00201dac, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 90 -> 91(91)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82531000 -> 00201fbc, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 91 -> 92(92)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82531800 -> 00201e98, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 92 -> 93(93)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82532000 -> 002019e4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 93 -> 94(94)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82532800 -> 00201af4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 5f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 94 -> 95(95)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82533000 -> 00201fd4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 60
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 95 -> 96(96)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82533800 -> 00201fd8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 61
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 96 -> 97(97)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82534000 -> 00201fd0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 62
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 97 -> 98(98)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82534800 -> 00201fc8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 63
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 98 -> 99(99)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82535000 -> 00201fc4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 64
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 99 -> 100(100)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82535800 -> 00201fe8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 65
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 100 -> 101(101)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82536000 -> 00201fe4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 66
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 101 -> 102(102)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82536800 -> 00201fdc, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 67
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 102 -> 103(103)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82537000 -> 00201fe0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 68
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 103 -> 104(104)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82537800 -> 0020f1dc, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 69
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 104 -> 105(105)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82538000 -> 0020f1e0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 105 -> 106(106)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82538800 -> 0020f1e4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 106 -> 107(107)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82539000 -> 0020f1e8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 107 -> 108(108)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82539800 -> 0020f1ec, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 108 -> 109(109)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253a000 -> 0020f1f0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 109 -> 110(110)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253a800 -> 0020f1f4, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 6f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 110 -> 111(111)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253b000 -> 0020f1f8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 70
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 111 -> 112(112)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253b800 -> 0020f1fc, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 71
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 112 -> 113(113)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253c000 -> 40500128, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 72
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 113 -> 114(114)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253c800 -> 4050004c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 73
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 114 -> 115(115)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253d000 -> 4050012c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 74
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 115 -> 116(116)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253d800 -> 00200938, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 75
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 116 -> 117(117)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253e000 -> 00200928, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 76
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 117 -> 118(118)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253e800 -> 00200a68, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 77
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 118 -> 119(119)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253f000 -> 00200590, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 78
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 119 -> 120(120)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8253f800 -> 002003f0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 79
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 120 -> 121(121)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82540000 -> 00200570, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 121 -> 122(122)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82540800 -> 00200578, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 122 -> 123(123)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82541000 -> 00200948, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 123 -> 124(124)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82541800 -> 00200a48, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 124 -> 125(125)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82542000 -> 002007f8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 125 -> 126(126)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82542800 -> 002008d8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 7f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 126 -> 127(127)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82543000 -> 002008e0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 80
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 127 -> 128(128)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82543800 -> 002008e8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 81
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 128 -> 129(129)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82544000 -> 00200798, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 82
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 129 -> 130(130)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82544800 -> 00201080, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 83
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 130 -> 131(131)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82545000 -> 002009e8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 84
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 131 -> 132(132)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82545800 -> 00200a38, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 85
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 132 -> 133(133)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82546000 -> 00200fc0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 86
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 133 -> 134(134)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82546800 -> 00200fb0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 87
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 134 -> 135(135)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82547000 -> 00201010, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 88
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 135 -> 136(136)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82547800 -> 00201090, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 89
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 136 -> 137(137)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82548000 -> 00200f60, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 137 -> 138(138)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82548800 -> 00201058, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 138 -> 139(139)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82549000 -> 00200fa8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 139 -> 140(140)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82549800 -> 00200888, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 140 -> 141(141)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254a000 -> 00200858, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 141 -> 142(142)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254a800 -> 002007c8, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 8f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 142 -> 143(143)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254b000 -> 00201020, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 90
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 143 -> 144(144)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254b800 -> 00200478, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 91
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 144 -> 145(145)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254c000 -> 002008a0, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 92
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 145 -> 146(146)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254c800 -> 001e7f24, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 146 -> 147(147)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8254d000 -> 00120000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 93
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 147 -> 148(148)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82555000 -> 00128000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 94
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 148 -> 149(149)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8255d000 -> 00130000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 95
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 149 -> 150(150)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82565000 -> 00138000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 96
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 150 -> 151(151)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 8256d000 -> 00140000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 97
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 151 -> 152(152)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82578000 -> 00148000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 98
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 152 -> 153(153)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82580000 -> 00150000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 99
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 153 -> 154(154)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82588000 -> 00158000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9a
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 154 -> 155(155)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82590000 -> 00160000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9b
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 155 -> 156(156)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 82598000 -> 00168000, size = 8000
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9c
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 156 -> 157(157)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825a0000 -> 00170000, size = 6840
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9d
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9e
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 157 -> 158(158)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 00120198 -> 825a7000, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = 9f
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 158 -> 159(159)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 001201a0 -> 825a7800, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a0
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 159 -> 160(160)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 0012001c -> 825a8000, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a1
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 160 -> 161(161)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 001201a4 -> 825a8800, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a2
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 161 -> 162(162)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825a9000 -> 00178000, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a3
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 162 -> 163(163)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825a9800 -> 00178008, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 163 -> 164(164)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825aa000 -> 00178004, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a5
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 164 -> 165(165)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825aa800 -> 0017800c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a6
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 165 -> 166(166)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825ab000 -> 0017d718, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a7
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 166 -> 167(167)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825ab800 -> 0017d71c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a8
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 167 -> 168(168)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825ac000 -> 00178030, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = a9
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 168 -> 169(169)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825ac800 -> 00178034, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = aa
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 169 -> 170(170)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825ad000 -> 00178038, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = ab
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 170 -> 171(171)
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma set: 825ad800 -> 0017803c, size = 4
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma cnt = ac
+Sep 30 05:17:36 archlinux kernel: aicpcie:     aic dma done, dma irq success, lli_cnt 171 -> 172(172)
+Sep 30 06:14:00 archlinux kernel: PM: suspend entry (deep)
+
+# steven @ archlinux in ~ [6:28:01] 
+$ sudo journalctl -b -1 -k --no-pager | grep 'AICPM R'
+
+# steven @ archlinux in ~ [6:28:02] C:1

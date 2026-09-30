@@ -1,0 +1,1797 @@
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 140 -> 141(141)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454a000 -> 00200858, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 8e
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 141 -> 142(142)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454a800 -> 002007c8, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 142 -> 143(143)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454b000 -> 00201020, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 143 -> 144(144)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454b800 -> 00200478, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 144 -> 145(145)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454c000 -> 002008a0, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 145 -> 146(146)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454c800 -> 001e7f24, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 146 -> 147(147)
+[Wed Sep 30 08:50:38 2026] patch version - Aug 01 2025 11:05:26 - git a26f071
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	### Upload fmacfwbt_8800D80_pcie.bin firmware, @ = 120000
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	### Load file fmacfwbt_8800D80_pcie.bin
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fmacfwbt_8800D80_pcie.bin  
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	file md5:95574f9bbcfc3ef043ced139dbfdccee
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	size=354368, dst[0]=1a7c00, 4b27609a
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8454d000 -> 00120000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 147 -> 148(148)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84555000 -> 00128000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 148 -> 149(149)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8455d000 -> 00130000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 149 -> 150(150)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84565000 -> 00138000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 150 -> 151(151)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 8456d000 -> 00140000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 151 -> 152(152)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84578000 -> 00148000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 99
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 152 -> 153(153)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84580000 -> 00150000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 99
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9a
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 153 -> 154(154)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84588000 -> 00158000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9a
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9b
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 154 -> 155(155)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84590000 -> 00160000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9b
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9c
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 155 -> 156(156)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 84598000 -> 00168000, size = 8000
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9c
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9d
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 156 -> 157(157)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845a0000 -> 00170000, size = 6840
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9d
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9e
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 157 -> 158(158)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 00120198 -> 845a7000, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = 9f
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 158 -> 159(159)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 001201a0 -> 845a7800, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a0
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 159 -> 160(160)
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	patch_config: cfg_base:1763dc,patch_str_base:178000,adap_test=0
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 0012001c -> 845a8000, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a1
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 160 -> 161(161)
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rd_version_val=06090101
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 001201a4 -> 845a8800, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a2
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 161 -> 162(162)
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	patch_config: patch_buff_base:17d718
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845a9000 -> 00178000, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a3
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 162 -> 163(163)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845a9800 -> 00178008, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 163 -> 164(164)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845aa000 -> 00178004, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a5
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 164 -> 165(165)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845aa800 -> 0017800c, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a6
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 165 -> 166(166)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845ab000 -> 0017d718, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a7
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 166 -> 167(167)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845ab800 -> 0017d71c, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a8
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 167 -> 168(168)
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	0x17d718: 0x176564
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845ac000 -> 00178030, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = a9
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 168 -> 169(169)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845ac800 -> 00178034, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = aa
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 169 -> 170(170)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845ad000 -> 00178038, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = ab
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 170 -> 171(171)
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma set: 845ad800 -> 0017803c, size = 4
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma cnt = ac
+[Wed Sep 30 08:50:38 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 171 -> 172(172)
+[Wed Sep 30 08:50:38 2026] usb 1-12: USB disconnect, device number 4
+[Wed Sep 30 08:50:38 2026] usb 1-12: new high-speed USB device number 5 using xhci_hcd
+[Wed Sep 30 08:50:38 2026] usb 1-12: New USB device found, idVendor=a69c, idProduct=8d85, bcdDevice= 1.00
+[Wed Sep 30 08:50:38 2026] usb 1-12: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Wed Sep 30 08:50:38 2026] usb 1-12: Product: AIC 8800D80
+[Wed Sep 30 08:50:38 2026] usb 1-12: Manufacturer: AICSemi
+[Wed Sep 30 08:50:38 2026] usb 1-12: SerialNumber: 20220103
+[Wed Sep 30 08:50:38 2026] Bluetooth: MGMT ver 1.23
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	userconfig file path:aic_userconfig_8800d80.txt 
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	### Load file aic_userconfig_8800d80.txt
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/aic_userconfig_8800d80.txt  
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	file md5:4c1619f2ad65562412588a297dfbc86f
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	### Load file done: aic_userconfig_8800d80.txt, size=2724
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: AIC USERCONFIG 2022/0803/1707
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_lvl
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=enable value=1
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_1m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_2m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_5m5_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_11m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_6m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_9m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_12m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_18m_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_24m_2g4 value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_36m_2g4 value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_48m_2g4 value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11b_11ag_54m_2g4 value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs0_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs1_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs2_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs3_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs4_2g4 value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs5_2g4 value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs6_2g4 value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs7_2g4 value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs8_2g4 value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs9_2g4 value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs0_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs1_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs2_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs3_2g4 value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs4_2g4 value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs5_2g4 value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs6_2g4 value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs7_2g4 value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs8_2g4 value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs9_2g4 value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs10_2g4 value=13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs11_2g4 value=13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_6m_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_9m_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_12m_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_18m_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_24m_5g value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_36m_5g value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_48m_5g value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11a_54m_5g value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs0_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs1_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs2_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs3_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs4_5g value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs5_5g value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs6_5g value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs7_5g value=15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs8_5g value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11n_11ac_mcs9_5g value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs0_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs1_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs2_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs3_5g value=18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs4_5g value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs5_5g value=16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs6_5g value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs7_5g value=14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs8_5g value=13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs9_5g value=13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs10_5g value=12
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_11ax_mcs11_5g value=12
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_lvl_adj
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_enable value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_2g4_chan_1_4 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_2g4_chan_5_9 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_2g4_chan_10_13 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_42 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_58 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_106 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_122 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_138 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=lvl_adj_5g_chan_155 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_loss
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_enable_2g4 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_value_2g4 value=2
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_enable_5g value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=loss_value_5g value=5
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: txpwr_ofst
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_enable value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_11b_chan_1_4 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_11b_chan_5_9 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_11b_chan_10_13 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_highrate_chan_1_4 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_highrate_chan_5_9 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_highrate_chan_10_13 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_lowrate_chan_1_4 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_lowrate_chan_5_9 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_2g4_ofdm_lowrate_chan_10_13 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_42 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_58 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_106 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_122 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_138 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_lowrate_chan_155 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_42 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_58 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_106 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_122 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_138 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_highrate_chan_155 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_42 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_58 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_106 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_122 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_138 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=ofst_5g_ofdm_midrate_chan_155 value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_userconfig_parsing3: xtal cap
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=xtal_enable value=0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=xtal_cap value=24
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_plat_nvram_set_value_v3:command=xtal_cap_fine value=31
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	userconfig download complete
+
+[Wed Sep 30 08:50:38 2026] rwnx_platform_on done 
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_elems_allocs()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_cmd_mgr_init()
+[Wed Sep 30 08:50:38 2026] tcp_ack_init 
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (124)MM_SET_STACK_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:38 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:38 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	is 5g support = 1, vendor_info = 0x00
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (129)MM_GET_FW_VERSION_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:38 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:38 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	Firmware Version: la Aug 14 2025 17:20:58 - g934268ae
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_lvl_v3_req()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:enable:1
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_1m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_2m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_5m5_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_11m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_6m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_9m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_12m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_18m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_24m_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_36m_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_48m_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11b_11ag_54m_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs0_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs1_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs2_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs3_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs4_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs5_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs6_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs7_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs8_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs9_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs0_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs1_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs2_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs3_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs4_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs5_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs6_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs7_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs8_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs9_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs10_2g4:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs11_2g4:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_1m_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_2m_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_5m5_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_11m_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_6m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_9m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_12m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_18m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_24m_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_36m_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_48m_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11a_54m_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs0_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs1_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs2_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs3_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs4_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs5_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs6_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs7_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs8_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11n_11ac_mcs9_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs0_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs1_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs2_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs3_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs4_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs5_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs6_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs7_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs8_5g:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs9_5g:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs10_5g:12
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_v3_in_fdrv:lvl_11ax_mcs11_5g:12
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGDEBUG)	get_userconfig_txpwr_loss:loss_enable_2g4: 0, val_2g4: 2, loss_enable_5g: 0, val_5g: 5
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:enable:1
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_1m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_2m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_5m5_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_11m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_6m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_9m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_12m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_18m_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_24m_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_36m_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_48m_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11b_11ag_54m_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs0_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs1_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs2_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs3_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs4_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs5_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs6_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs7_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs8_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs9_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs0_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs1_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs2_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs3_2g4:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs4_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs5_2g4:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs6_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs7_2g4:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs8_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs9_2g4:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs10_2g4:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs11_2g4:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_1m_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_2m_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_5m5_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_11m_5g:-128
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_6m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_9m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_12m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_18m_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_24m_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_36m_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_48m_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11a_54m_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs0_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs1_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs2_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs3_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs4_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs5_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs6_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs7_5g:15
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs8_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11n_11ac_mcs9_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs0_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs1_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs2_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs3_5g:18
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs4_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs5_5g:16
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs6_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs7_5g:14
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs8_5g:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs9_5g:13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs10_5g:12
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_lvl_v3_req:lvl_11ax_mcs11_5g:12
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (120)MM_SET_TXPWR_IDX_LVL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:38 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:38 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_lvl_adj_req()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:enable:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_1_4:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_5_9:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_2g4_chan_10_13:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_42:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_58:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_106:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_122:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_138:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_lvl_adj_in_fdrv:lvl_adj_5g_chan_155:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_txpwr_ofst2x_req()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_txpwr_ofst2x_in_fdrv:enable      :0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	pwrofst2x 2.4g: [0]:11b, [1]:ofdm_highrate, [2]:ofdm_lowrate
+                             chan=	1-4	5-9	10-13
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                             [0] =
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                             [1] =
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                             [2] =
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                           pwrofst2x 5g: [0]:ofdm_lowrate, [1]:ofdm_highrate, [2]:ofdm_midrate
+                             chan=	36-50	51-64	98-114	115-130	131-146	147-166
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                             [0] =
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                             [1] =
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+                             [2] =
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)		0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	rwnx_send_txpwr_ofst2x_req:Do not use txpwr_ofst2x
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_rf_calib_req()
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:enable       :0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:xtal_cap     :24
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGINFO)	get_userconfig_xtal_cap:xtal_cap_fine:31
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (106)MM_SET_RF_CALIB_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:38 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_get_macaddr_req()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (116)MM_GET_MAC_ADDR_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	get macaddr: ec:1a:c3:07:72:9a
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_version_req()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (5)MM_VERSION_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_set_vers()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	DFS: radar st = 0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[Wed Sep 30 08:50:39 2026] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] rwnx_reg_notifier Enter
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	rwnx_reg_notifier
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	rwnx_radar_set_domain 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	getRegdomainFromRwnxDB set ccode:00 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	rwnx_get_countrycode_channels support channel:1 2 3 4 5 6 7 8 9 10 11 12 13 14 36 40 44 48 52 56 60 64 100 104 108 112 116 120 124 128 132 136 140 144 149 153 157 161 165 
+[Wed Sep 30 08:50:39 2026] ieee80211 phy0: 
+                           *******************************************************
+                           ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+                           *******************************************************
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICIRQ: irq=148 suspending=0 disabled=0
+[Wed Sep 30 08:50:39 2026] AICTASK: enter suspending=0 irq_disabled=1
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGTRACE)	>>> rwnx_dbgfs_register()
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	rwnx_interface_add: wlan%d, 2, 10
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	interface add:ec 1a c3 7 72 9a
+[Wed Sep 30 08:50:39 2026] get_txpwr_max:txpwr_max:18 
+[Wed Sep 30 08:50:39 2026] AICWFDBG(LOGINFO)	New interface create wlan0 
+[Wed Sep 30 08:50:39 2026] aic8800D80_fdrv 0000:05:00.0 wlp5s0: renamed from wlan0
+[Wed Sep 30 08:50:50 2026] NETCONSOLE_INFO_TEST
+[Wed Sep 30 08:50:50 2026] NETCONSOLE_EMERG_TEST
+[Wed Sep 30 08:53:46 2026] DEBUG43_STARTING_PM_TEST
+[Wed Sep 30 08:53:46 2026] PM: suspend entry (deep)
+[Wed Sep 30 08:53:46 2026] Filesystems sync: 0.013 seconds
+[Wed Sep 30 08:53:46 2026] Freezing user space processes
+[Wed Sep 30 08:53:46 2026] Freezing user space processes completed (elapsed 0.000 seconds)
+[Wed Sep 30 08:53:46 2026] OOM killer disabled.
+[Wed Sep 30 08:53:46 2026] Freezing remaining freezable tasks
+[Wed Sep 30 08:53:46 2026] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[Wed Sep 30 08:53:46 2026] GFP mask restricted
+[Wed Sep 30 08:53:46 2026] snd_hda_codec_intelhdmi hdaudioC0D2: PM: calling hda_codec_pm_suspend [snd_hda_codec] @ 140, parent: 0000:00:1f.3
+[Wed Sep 30 08:53:46 2026] rfkill rfkill2: PM: calling rfkill_suspend [rfkill] @ 1803, parent: phy0
+[Wed Sep 30 08:53:46 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend @ 142, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] skl_uncore 0000:00:00.0: PM: pci_pm_suspend returned 0 after 2 usecs
+[Wed Sep 30 08:53:46 2026] rfkill rfkill2: PM: rfkill_suspend [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] rfkill rfkill1: PM: calling rfkill_suspend [rfkill] @ 1803, parent: hci0
+[Wed Sep 30 08:53:46 2026] rfkill rfkill1: PM: rfkill_suspend [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input24: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] input input24: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] usb 1-12: PM: calling usb_dev_suspend @ 12, parent: usb1
+[Wed Sep 30 08:53:46 2026] input input23: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] input input23: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input22: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] input input22: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input21: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] usb usb4: PM: calling usb_dev_suspend @ 1829, parent: 0000:04:00.0
+[Wed Sep 30 08:53:46 2026] input input21: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input20: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] input input20: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input19: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] usb usb3: PM: calling usb_dev_suspend @ 1830, parent: 0000:04:00.0
+[Wed Sep 30 08:53:46 2026] input input19: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input18: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] usb 1-12: PM: usb_dev_suspend returned 0 after 286 usecs
+[Wed Sep 30 08:53:46 2026] usb usb2: PM: calling usb_dev_suspend @ 12, parent: 0000:00:14.0
+[Wed Sep 30 08:53:46 2026] usb usb3: PM: usb_dev_suspend returned 0 after 29 usecs
+[Wed Sep 30 08:53:46 2026] input input18: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input17: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] scsi host5: PM: calling scsi_bus_suspend @ 1831, parent: ata6
+[Wed Sep 30 08:53:46 2026] input input17: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] scsi host5: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input16: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] input input16: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input15: PM: calling input_dev_suspend @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] snd_hda_codec_intelhdmi hdaudioC0D2: PM: hda_codec_pm_suspend [snd_hda_codec] returned 0 after 815 usecs
+[Wed Sep 30 08:53:46 2026] input input15: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC0D8p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] scsi host4: PM: calling scsi_bus_suspend @ 1833, parent: ata5
+[Wed Sep 30 08:53:46 2026] scsi host4: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] scsi host3: PM: calling scsi_bus_suspend @ 140, parent: ata4
+[Wed Sep 30 08:53:46 2026] sound pcmC0D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] scsi host2: PM: calling scsi_bus_suspend @ 1834, parent: ata3
+[Wed Sep 30 08:53:46 2026] scsi host2: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] scsi host1: PM: calling scsi_bus_suspend @ 1834, parent: ata2
+[Wed Sep 30 08:53:46 2026] scsi host3: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] scsi host0: PM: calling scsi_bus_suspend @ 140, parent: ata1
+[Wed Sep 30 08:53:46 2026] scsi host0: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC0D7p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] scsi host1: PM: scsi_bus_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC0D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] ieee80211 phy0: PM: calling wiphy_suspend [cfg80211] @ 1838, parent: 0000:05:00.0
+[Wed Sep 30 08:53:46 2026] sound pcmC0D3p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] ieee80211 phy0: PM: wiphy_suspend [cfg80211] returned 0 after 2 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC0D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend @ 1827, parent: 0000:00:1c.7
+[Wed Sep 30 08:53:46 2026] sound pcmC0D2c: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] AICPM S01 ENTER
+[Wed Sep 30 08:53:46 2026] sound pcmC0D2c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] AICPM S04 vif loop done
+[Wed Sep 30 08:53:46 2026] sound pcmC0D1p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] AICPM S13 set pci_suspending
+[Wed Sep 30 08:53:46 2026] sound pcmC0D1p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] AICPM S14 before cb_lock
+[Wed Sep 30 08:53:46 2026] AICPM S15 cb_lock acquired
+[Wed Sep 30 08:53:46 2026] sound pcmC0D0c: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] AICPM S18 cb_lock released
+[Wed Sep 30 08:53:46 2026] sound pcmC0D0c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] AICPM S19 before pci_save_state
+[Wed Sep 30 08:53:46 2026] AICPM S20 pci_save_state ret=0
+[Wed Sep 30 08:53:46 2026] sound pcmC0D0p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card0
+[Wed Sep 30 08:53:46 2026] AICPM S21 before pci_disable_device
+[Wed Sep 30 08:53:46 2026] AICPM S22 after pci_disable_device
+[Wed Sep 30 08:53:46 2026] sound pcmC0D0p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] AICPM S23 before pci_set_power_state
+[Wed Sep 30 08:53:46 2026] input input14: PM: calling input_dev_suspend @ 1803, parent: acpi.video_bus.0
+[Wed Sep 30 08:53:46 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend @ 15, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] input input14: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend returned 0 after 1092 usecs
+[Wed Sep 30 08:53:46 2026] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] i915 0000:00:02.0: PM: calling pci_pm_suspend @ 136, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] platform coretemp.0: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] AICPM S24 EXIT ret=0
+[Wed Sep 30 08:53:46 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend returned 0 after 17548 usecs
+[Wed Sep 30 08:53:46 2026] platform coretemp.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] usb usb4: PM: usb_dev_suspend returned 0 after 21112 usecs
+[Wed Sep 30 08:53:46 2026] usb usb2: PM: usb_dev_suspend returned 0 after 21077 usecs
+[Wed Sep 30 08:53:46 2026] input input13: PM: calling input_dev_suspend @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend @ 1834, parent: 0000:00:1c.4
+[Wed Sep 30 08:53:46 2026] input input13: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input12: PM: calling input_dev_suspend @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend returned 0 after 426 usecs
+[Wed Sep 30 08:53:46 2026] input input12: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input11: PM: calling input_dev_suspend @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] input input11: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input10: PM: calling input_dev_suspend @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] input input10: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC1D9p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] sound pcmC1D9p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC1D8p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] sound pcmC1D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC1D7p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] sound pcmC1D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] sound pcmC1D3p: PM: calling do_pcm_suspend [snd_pcm] @ 1803, parent: card1
+[Wed Sep 30 08:53:46 2026] sound pcmC1D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input9: PM: calling input_dev_suspend @ 1803, parent: eeepc-wmi
+[Wed Sep 30 08:53:46 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend @ 139, parent: 0000:00:01.0
+[Wed Sep 30 08:53:46 2026] input input9: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend @ 1834, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] eeepc-wmi eeepc-wmi: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] e1000e: EEE TX LPI TIMER: 00000011
+[Wed Sep 30 08:53:46 2026] eeepc-wmi eeepc-wmi: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] iTCO_wdt iTCO_wdt: PM: calling platform_pm_suspend @ 1803, parent: 0000:00:1f.4
+[Wed Sep 30 08:53:46 2026] iTCO_wdt iTCO_wdt: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input8: PM: calling input_dev_suspend @ 1803, parent: pcspkr
+[Wed Sep 30 08:53:46 2026] input input8: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend @ 138, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] input input7: PM: calling input_dev_suspend @ 1803, parent: 0003:0C45:7667.0003
+[Wed Sep 30 08:53:46 2026] mei_me 0000:00:16.0: PM: calling pci_pm_suspend @ 137, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] input input7: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input6: PM: calling input_dev_suspend @ 1803, parent: 0003:0C45:7667.0003
+[Wed Sep 30 08:53:46 2026] input input6: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input5: PM: calling input_dev_suspend @ 1803, parent: 0003:0C45:7667.0003
+[Wed Sep 30 08:53:46 2026] input input5: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] leds input4::kana: PM: calling led_suspend @ 1803, parent: input4
+[Wed Sep 30 08:53:46 2026] nvme 0000:02:00.0: PM: calling pci_pm_suspend @ 15, parent: 0000:00:1b.0
+[Wed Sep 30 08:53:46 2026] leds input4::kana: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] leds input4::compose: PM: calling led_suspend @ 1803, parent: input4
+[Wed Sep 30 08:53:46 2026] leds input4::compose: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] leds input4::scrolllock: PM: calling led_suspend @ 1803, parent: input4
+[Wed Sep 30 08:53:46 2026] leds input4::scrolllock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] leds input4::capslock: PM: calling led_suspend @ 1803, parent: input4
+[Wed Sep 30 08:53:46 2026] leds input4::capslock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] leds input4::numlock: PM: calling led_suspend @ 1803, parent: input4
+[Wed Sep 30 08:53:46 2026] leds input4::numlock: PM: led_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend returned 0 after 93 usecs
+[Wed Sep 30 08:53:46 2026] input input4: PM: calling input_dev_suspend @ 1803, parent: 0003:0C45:7667.0002
+[Wed Sep 30 08:53:46 2026] input input4: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input3: PM: calling input_dev_suspend @ 1803, parent: 0003:093A:2510.0001
+[Wed Sep 30 08:53:46 2026] input input3: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_suspend @ 1803, parent: rtc0
+[Wed Sep 30 08:53:46 2026] alarmtimer alarmtimer.0.auto: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] rtc rtc0: PM: calling rtc_suspend @ 1803, parent: PNP0B00:00
+[Wed Sep 30 08:53:46 2026] rtc rtc0: PM: rtc_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] usb 1-10: PM: calling usb_dev_suspend @ 142, parent: usb1
+[Wed Sep 30 08:53:46 2026]  ata6: PM: calling ata_port_pm_suspend @ 1839, parent: 0000:00:17.0
+[Wed Sep 30 08:53:46 2026] usb 1-9: PM: calling usb_dev_suspend @ 135, parent: usb1
+[Wed Sep 30 08:53:46 2026]  ata3: PM: calling ata_port_pm_suspend @ 1841, parent: 0000:00:17.0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.31: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026]  ata2: PM: calling ata_port_pm_suspend @ 1844, parent: 0000:00:17.0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.31: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026]  ata5: PM: calling ata_port_pm_suspend @ 1840, parent: 0000:00:17.0
+[Wed Sep 30 08:53:46 2026]  ata1: PM: calling ata_port_pm_suspend @ 1843, parent: 0000:00:17.0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.30: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026]  ata4: PM: calling ata_port_pm_suspend @ 1842, parent: 0000:00:17.0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.30: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.29: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.29: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.28: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.28: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026]  ata3: PM: ata_port_pm_suspend returned 0 after 75 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.27: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.27: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.26: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.26: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] usb 1-9: PM: usb_dev_suspend returned 0 after 131 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.25: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.25: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.24: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.24: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.23: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.23: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.22: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.22: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026]  ata5: PM: ata_port_pm_suspend returned 0 after 139 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.21: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.21: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.20: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.20: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.19: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.19: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.18: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.18: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.17: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.17: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] mei_me 0000:00:16.0: PM: pci_pm_suspend returned 0 after 414 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.16: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.16: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.15: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.15: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.14: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.14: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.13: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.13: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.12: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.12: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.11: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.11: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.10: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.10: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.9: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.9: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.8: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.8: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.7: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.7: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.6: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.6: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.5: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.5: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.4: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.4: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.3: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.3: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.2: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.2: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port serial8250:0.1: PM: calling pm_runtime_force_suspend @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:46 2026] port serial8250:0.1: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] serial8250 serial8250: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] serial8250 serial8250: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] port 00:00:0.0: PM: calling pm_runtime_force_suspend @ 1803, parent: 00:00:0
+[Wed Sep 30 08:53:46 2026] port 00:00:0.0: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input2: PM: calling input_dev_suspend @ 1803, parent: LNXPWRBN:00
+[Wed Sep 30 08:53:46 2026] input input2: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input1: PM: calling input_dev_suspend @ 1803, parent: PNP0C0C:00
+[Wed Sep 30 08:53:46 2026] input input1: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] input input0: PM: calling input_dev_suspend @ 1803, parent: PNP0C0E:00
+[Wed Sep 30 08:53:46 2026] input input0: PM: input_dev_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] pcspkr pcspkr: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] pcspkr pcspkr: PM: platform_pm_suspend returned 0 after 191 usecs
+[Wed Sep 30 08:53:46 2026] serial 00:00: PM: calling pnp_bus_suspend @ 1803, parent: pnp0
+[Wed Sep 30 08:53:46 2026] serial 00:00: disabled
+[Wed Sep 30 08:53:46 2026] serial 00:00: PM: pnp_bus_suspend returned 0 after 334 usecs
+[Wed Sep 30 08:53:46 2026] platform efivars.0: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] platform efivars.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] platform rtc-efi.0: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] platform rtc-efi.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:04: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:04: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:03: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:03: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:02: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:02: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:01: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:01: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:00: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-fan PNP0C0B:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] platform INT340E:00: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] platform INT340E:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026]  ata6: PM: ata_port_pm_suspend returned 0 after 1137 usecs
+[Wed Sep 30 08:53:46 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026]  ata4: PM: ata_port_pm_suspend returned 0 after 1133 usecs
+[Wed Sep 30 08:53:46 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend @ 1803, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:46 2026]  ata1: PM: ata_port_pm_suspend returned 0 after 1192 usecs
+[Wed Sep 30 08:53:46 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:46 2026]  ata2: PM: ata_port_pm_suspend returned 0 after 1250 usecs
+[Wed Sep 30 08:53:46 2026] ahci 0000:00:17.0: PM: calling pci_pm_suspend @ 1841, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] ahci 0000:00:17.0: PM: pci_pm_suspend returned 0 after 8 usecs
+[Wed Sep 30 08:53:46 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend returned 0 after 143 usecs
+[Wed Sep 30 08:53:46 2026] platform PNP0C04:00: PM: calling platform_pm_suspend @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:46 2026] platform PNP0C04:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] platform PNP0103:00: PM: calling platform_pm_suspend @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:46 2026] platform PNP0103:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] platform INT0800:00: PM: calling platform_pm_suspend @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:46 2026] platform INT0800:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:46 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] platform acpi-cpufreq: PM: calling platform_pm_suspend @ 1803, parent: platform
+[Wed Sep 30 08:53:46 2026] platform acpi-cpufreq: PM: platform_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend @ 140, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pci 0000:00:1f.0: PM: calling pci_pm_suspend @ 1843, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1d.0: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend @ 1835, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend @ 1832, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend @ 1831, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pci 0000:00:1f.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] pci 0000:00:1f.2: PM: calling pci_pm_suspend @ 1844, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pci 0000:00:1f.2: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1c.0: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1c.4: PM: pci_pm_suspend returned 0 after 7 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1c.7: PM: pci_pm_suspend returned 0 after 7 usecs
+[Wed Sep 30 08:53:46 2026] regulator regulator.0: PM: calling regulator_suspend @ 1803, parent: reg-dummy
+[Wed Sep 30 08:53:46 2026] regulator regulator.0: PM: regulator_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] usb 1-10: PM: usb_dev_suspend returned 0 after 21900 usecs
+[Wed Sep 30 08:53:46 2026] usb usb1: PM: calling usb_dev_suspend @ 1830, parent: 0000:00:14.0
+[Wed Sep 30 08:53:46 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend returned 0 after 28152 usecs
+[Wed Sep 30 08:53:46 2026] pci 0000:01:00.0: PM: calling pci_pm_suspend @ 1841, parent: 0000:00:01.0
+[Wed Sep 30 08:53:46 2026] pci 0000:01:00.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:01.0: PM: calling pci_pm_suspend @ 1836, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:01.0: PM: pci_pm_suspend returned 0 after 1 usecs
+[Wed Sep 30 08:53:46 2026] usb usb1: PM: usb_dev_suspend returned 0 after 10250 usecs
+[Wed Sep 30 08:53:46 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend @ 12, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend returned 0 after 159 usecs
+[Wed Sep 30 08:53:46 2026] nvme 0000:02:00.0: PM: pci_pm_suspend returned 0 after 33132 usecs
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend @ 1833, parent: pci0000:00
+[Wed Sep 30 08:53:46 2026] pcieport 0000:00:1b.0: PM: pci_pm_suspend returned 0 after 3 usecs
+[Wed Sep 30 08:53:46 2026] e1000e 0000:00:1f.6: PM: pci_pm_suspend returned 0 after 49839 usecs
+[Wed Sep 30 08:53:46 2026] i915 0000:00:02.0: PM: pci_pm_suspend returned 0 after 120431 usecs
+[Wed Sep 30 08:53:46 2026] PM: suspend of devices complete after 140.080 msecs
+[Wed Sep 30 08:53:46 2026] PM: start suspend of devices complete after 159.079 msecs
+[Wed Sep 30 08:53:46 2026] PM: suspend debug: Waiting for 5 second(s).
+[Wed Sep 30 08:53:51 2026] skl_uncore 0000:00:00.0: PM: calling pci_pm_resume @ 1837, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:01.0: PM: calling pci_pm_resume @ 136, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] skl_uncore 0000:00:00.0: PM: pci_pm_resume returned 0 after 31 usecs
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:01.0: PM: pci_pm_resume returned 0 after 14 usecs
+[Wed Sep 30 08:53:51 2026] i915 0000:00:02.0: PM: calling pci_pm_resume @ 1834, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] xhci_hcd 0000:00:14.0: PM: calling pci_pm_resume @ 1837, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] mei_me 0000:00:16.0: PM: calling pci_pm_resume @ 1833, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] ahci 0000:00:17.0: PM: calling pci_pm_resume @ 136, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1b.0: PM: calling pci_pm_resume @ 15, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] regulator regulator.0: PM: calling regulator_resume @ 1803, parent: reg-dummy
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1c.0: PM: calling pci_pm_resume @ 12, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] regulator regulator.0: PM: regulator_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] ahci 0000:00:17.0: PM: pci_pm_resume returned 0 after 64 usecs
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1b.0: PM: pci_pm_resume returned 0 after 59 usecs
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1c.0: PM: pci_pm_resume returned 0 after 39 usecs
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1c.7: PM: calling pci_pm_resume @ 136, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1c.4: PM: calling pci_pm_resume @ 1830, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1d.0: PM: calling pci_pm_resume @ 1836, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pci 0000:00:1f.0: PM: calling pci_pm_resume @ 15, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pci 0000:00:1f.2: PM: calling pci_pm_resume @ 1841, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1c.7: PM: pci_pm_resume returned 0 after 40 usecs
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1d.0: PM: pci_pm_resume returned 0 after 27 usecs
+[Wed Sep 30 08:53:51 2026] pcieport 0000:00:1c.4: PM: pci_pm_resume returned 0 after 35 usecs
+[Wed Sep 30 08:53:51 2026] i801_smbus 0000:00:1f.4: PM: calling pci_pm_resume @ 1829, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] e1000e 0000:00:1f.6: PM: calling pci_pm_resume @ 139, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] pci 0000:01:00.0: PM: calling pci_pm_resume @ 142, parent: 0000:00:01.0
+[Wed Sep 30 08:53:51 2026] i801_smbus 0000:00:1f.4: PM: pci_pm_resume returned 0 after 9 usecs
+[Wed Sep 30 08:53:51 2026]  ata1: PM: calling ata_port_pm_resume @ 136, parent: 0000:00:17.0
+[Wed Sep 30 08:53:51 2026]  ata1: PM: ata_port_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 08:53:51 2026] xhci_hcd 0000:00:14.0: PM: pci_pm_resume returned 0 after 293 usecs
+[Wed Sep 30 08:53:51 2026]  ata4: PM: calling ata_port_pm_resume @ 1829, parent: 0000:00:17.0
+[Wed Sep 30 08:53:51 2026]  ata3: PM: calling ata_port_pm_resume @ 1830, parent: 0000:00:17.0
+[Wed Sep 30 08:53:51 2026]  ata2: PM: calling ata_port_pm_resume @ 1831, parent: 0000:00:17.0
+[Wed Sep 30 08:53:51 2026]  ata3: PM: ata_port_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 08:53:51 2026]  ata6: PM: calling ata_port_pm_resume @ 136, parent: 0000:00:17.0
+[Wed Sep 30 08:53:51 2026]  ata5: PM: calling ata_port_pm_resume @ 1835, parent: 0000:00:17.0
+[Wed Sep 30 08:53:51 2026] pci 0000:00:1f.2: PM: pci_pm_resume returned 0 after 120 usecs
+[Wed Sep 30 08:53:51 2026] pci 0000:00:1f.0: PM: pci_pm_resume returned 0 after 136 usecs
+[Wed Sep 30 08:53:51 2026]  ata4: PM: ata_port_pm_resume returned 0 after 2 usecs
+[Wed Sep 30 08:53:51 2026]  ata6: PM: ata_port_pm_resume returned 0 after 1 usecs
+[Wed Sep 30 08:53:51 2026]  ata5: PM: ata_port_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 08:53:51 2026]  ata2: PM: ata_port_pm_resume returned 0 after 4 usecs
+[Wed Sep 30 08:53:51 2026] nvme 0000:02:00.0: PM: calling pci_pm_resume @ 1837, parent: 0000:00:1b.0
+[Wed Sep 30 08:53:51 2026] nvme 0000:02:00.0: PM: pci_pm_resume returned 0 after 3 usecs
+[Wed Sep 30 08:53:51 2026] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_resume @ 1829, parent: 0000:00:1c.7
+[Wed Sep 30 08:53:51 2026] pci 0000:01:00.0: PM: pci_pm_resume returned 0 after 125 usecs
+[Wed Sep 30 08:53:51 2026] xhci_hcd 0000:04:00.0: PM: calling pci_pm_resume @ 1830, parent: 0000:00:1c.4
+[Wed Sep 30 08:53:51 2026] usb usb1: PM: calling usb_dev_resume @ 1831, parent: 0000:00:14.0
+[Wed Sep 30 08:53:51 2026] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_resume @ 1836, parent: 0000:00:01.0
+[Wed Sep 30 08:53:51 2026] usb usb2: PM: calling usb_dev_resume @ 1837, parent: 0000:00:14.0
+[Wed Sep 30 08:53:51 2026] scsi host0: PM: calling scsi_bus_resume @ 1835, parent: ata1
+[Wed Sep 30 08:53:51 2026] scsi host2: PM: calling scsi_bus_resume @ 1843, parent: ata3
+[Wed Sep 30 08:53:51 2026] scsi host2: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] scsi host0: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] scsi host3: PM: calling scsi_bus_resume @ 140, parent: ata4
+[Wed Sep 30 08:53:51 2026] scsi host4: PM: calling scsi_bus_resume @ 1835, parent: ata5
+[Wed Sep 30 08:53:51 2026] scsi host3: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] scsi host5: PM: calling scsi_bus_resume @ 1843, parent: ata6
+[Wed Sep 30 08:53:51 2026] scsi host5: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] scsi host1: PM: calling scsi_bus_resume @ 1839, parent: ata2
+[Wed Sep 30 08:53:51 2026] scsi host4: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] platform acpi-cpufreq: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] platform acpi-cpufreq: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] scsi host1: PM: scsi_bus_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-ec PNP0C09:00: PM: calling acpi_subsys_resume @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:51 2026] acpi-ec PNP0C09:00: PM: acpi_subsys_resume returned 0 after 15 usecs
+[Wed Sep 30 08:53:51 2026] platform INT0800:00: PM: calling platform_pm_resume @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:51 2026] platform INT0800:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] platform PNP0103:00: PM: calling platform_pm_resume @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:51 2026] platform PNP0103:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] platform PNP0C04:00: PM: calling platform_pm_resume @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:51 2026] platform PNP0C04:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_resume @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:51 2026] rtc_cmos PNP0B00:00: PM: acpi_subsys_resume returned 0 after 1 usecs
+[Wed Sep 30 08:53:51 2026] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_resume @ 1803, parent: 0000:00:1f.0
+[Wed Sep 30 08:53:51 2026] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_resume @ 1803, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] acpi-wmi PNP0C14:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] processor_aggregator ACPI000C:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-button PNP0C0E:00: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-button PNP0C0E:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-wmi PNP0C14:01: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] intel_pmc_core INT33A1:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-button PNP0C0C:00: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-button PNP0C0C:00: PM: acpi_subsys_resume returned 0 after 18 usecs
+[Wed Sep 30 08:53:51 2026] platform INT340E:00: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] platform INT340E:00: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:00: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:00: PM: platform_pm_resume returned 0 after 2 usecs
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:01: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:01: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:02: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:02: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:03: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:03: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:04: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-fan PNP0C0B:04: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-thermal LNXTHERM:00: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-thermal LNXTHERM:01: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-wmi PNP0C14:02: PM: acpi_subsys_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] acpi-button LNXPWRBN:00: PM: acpi_subsys_resume returned 0 after 6 usecs
+[Wed Sep 30 08:53:51 2026] platform rtc-efi.0: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] platform rtc-efi.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] platform efivars.0: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] platform efivars.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] serial 00:00: PM: calling pnp_bus_resume @ 1803, parent: pnp0
+[Wed Sep 30 08:53:51 2026] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io,decodes=io:owns=io+mem
+[Wed Sep 30 08:53:51 2026] snd_hda_intel 0000:01:00.1: PM: pci_pm_resume returned 0 after 2598 usecs
+[Wed Sep 30 08:53:51 2026] xhci_hcd 0000:04:00.0: PM: pci_pm_resume returned 0 after 6009 usecs
+[Wed Sep 30 08:53:51 2026] usb usb3: PM: calling usb_dev_resume @ 1830, parent: 0000:04:00.0
+[Wed Sep 30 08:53:51 2026] usb usb4: PM: calling usb_dev_resume @ 15, parent: 0000:04:00.0
+[Wed Sep 30 08:53:51 2026] serial 00:00: activated
+[Wed Sep 30 08:53:51 2026] serial 00:00: PM: pnp_bus_resume returned 0 after 2124 usecs
+[Wed Sep 30 08:53:51 2026] usb usb3: PM: usb_dev_resume returned 0 after 47 usecs
+[Wed Sep 30 08:53:51 2026] pcspkr pcspkr: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] pcspkr pcspkr: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input0: PM: calling input_dev_resume @ 1803, parent: PNP0C0E:00
+[Wed Sep 30 08:53:51 2026] input input0: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input1: PM: calling input_dev_resume @ 1803, parent: PNP0C0C:00
+[Wed Sep 30 08:53:51 2026] input input1: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input2: PM: calling input_dev_resume @ 1803, parent: LNXPWRBN:00
+[Wed Sep 30 08:53:51 2026] input input2: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port 00:00:0.0: PM: calling pm_runtime_force_resume @ 1803, parent: 00:00:0
+[Wed Sep 30 08:53:51 2026] port 00:00:0.0: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] serial8250 serial8250: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] serial8250 serial8250: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.1: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.1: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.2: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.2: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.3: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.3: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.4: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.4: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.5: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.5: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.6: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.6: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.7: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.7: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.8: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.8: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.9: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.9: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.10: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.10: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.11: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.11: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.12: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.12: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.13: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.13: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.14: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.14: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.15: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.15: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.16: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.16: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.17: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.17: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.18: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.18: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.19: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.19: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.20: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.20: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.21: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.21: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.22: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.22: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.23: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.23: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.24: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.24: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.25: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.25: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.26: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.26: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.27: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.27: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.28: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.28: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.29: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.29: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.30: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.30: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] port serial8250:0.31: PM: calling pm_runtime_force_resume @ 1803, parent: serial8250:0
+[Wed Sep 30 08:53:51 2026] port serial8250:0.31: PM: pm_runtime_force_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] rtc rtc0: PM: calling rtc_resume @ 1803, parent: PNP0B00:00
+[Wed Sep 30 08:53:51 2026] rtc rtc0: PM: rtc_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_resume @ 1803, parent: rtc0
+[Wed Sep 30 08:53:51 2026] alarmtimer alarmtimer.0.auto: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] mei_me 0000:00:16.0: PM: pci_pm_resume returned 0 after 12139 usecs
+[Wed Sep 30 08:53:51 2026] AICPM DEBUG43: resume enter
+[Wed Sep 30 08:53:51 2026] AICPM DEBUG43: before aicwf_resume_access
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	aic_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_patch_table_8800d80_u02.bin  
+[Wed Sep 30 08:53:51 2026] ### Upload fw_patch_table_8800d80_u02.bin fw_patch_table, size=1384
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack head_t->len:6 base_len:4 
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack memcpy_len:5 
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack adid_addrinf:1e7e9c addr_adid:201940 
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGDEBUG)	aicbt_patch_info_unpack id:0 addr:20b43c 
+[Wed Sep 30 08:53:51 2026] addr_adid 0x201940, addr_patch 0x1e0000
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	### Upload fw_adid_8800d80_u02.bin firmware, @ = 201940
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	### Load file fw_adid_8800d80_u02.bin
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_adid_8800d80_u02.bin  
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	file md5:f546881a81b960d89a672578eb45a809
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	size=1708, dst[0]=ee5fd, 0
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 830f8000 -> 00201940, size = 6ac
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 0 -> 1(1)
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	### Upload fw_patch_8800d80_u02.bin firmware, @ = 1e0000
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	### Load file fw_patch_8800d80_u02.bin
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_patch_8800d80_u02.bin  
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	file md5:f5400db1d64e0150c3232eb53e7f78b6
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	size=32700, dst[0]=4770, f8802301
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 830f8800 -> 40100020, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 1 -> 2(2)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 830f9000 -> 001e0000, size = 7fbc
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 2 -> 3(3)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83101000 -> 001e7e9c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 3 -> 4(4)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83101800 -> 001e7ea0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 4 -> 5(5)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83102000 -> 40500150, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 5 -> 6(6)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83102800 -> 40500150, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 6 -> 7(7)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83103000 -> 0020f600, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 7 -> 8(8)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83103800 -> 40690000, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 8 -> 9(9)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83104000 -> 0020f604, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 9 -> 10(10)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83104800 -> 40690004, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 10 -> 11(11)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83105000 -> 0020f608, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 11 -> 12(12)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83105800 -> 40690008, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 12 -> 13(13)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83106000 -> 0020f60c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 13 -> 14(14)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83106800 -> 4069000c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 14 -> 15(15)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83107000 -> 0020f620, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 10
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 15 -> 16(16)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83107800 -> 0020f624, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 11
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 16 -> 17(17)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83108000 -> 0020f628, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 12
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 17 -> 18(18)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83108800 -> 0020f62c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 13
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 18 -> 19(19)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83109000 -> 0020f610, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 14
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 19 -> 20(20)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83109800 -> 40690010, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 15
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 20 -> 21(21)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310a000 -> 0020f630, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 16
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 21 -> 22(22)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310a800 -> 0020f634, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 17
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 22 -> 23(23)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310b000 -> 0020f638, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 18
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 23 -> 24(24)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310b800 -> 0020f63c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 19
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 24 -> 25(25)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310c000 -> 0020f61c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 25 -> 26(26)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310c800 -> 4069001c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 26 -> 27(27)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310d000 -> 0020f614, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 27 -> 28(28)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310d800 -> 40690014, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 28 -> 29(29)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310e000 -> 0020f618, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 29 -> 30(30)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310e800 -> 40690018, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 1f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 30 -> 31(31)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310f000 -> 40690084, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 20
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 31 -> 32(32)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8310f800 -> 40690080, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 21
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 32 -> 33(33)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83110000 -> 40680000, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 22
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 33 -> 34(34)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83110800 -> 00201b38, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 23
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 34 -> 35(35)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83111000 -> 00201b3c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 24
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 35 -> 36(36)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83111800 -> 002019b0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 25
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 36 -> 37(37)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83112000 -> 00201b50, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 26
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 37 -> 38(38)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83112800 -> 00201ed0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 27
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 38 -> 39(39)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83113000 -> 00201b20, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 28
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 39 -> 40(40)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83113800 -> 00201fa8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 29
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 40 -> 41(41)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83114000 -> 00201d98, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 41 -> 42(42)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83114800 -> 00201964, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 42 -> 43(43)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83115000 -> 00201dc8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 43 -> 44(44)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83115800 -> 00201e60, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 44 -> 45(45)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83116000 -> 00201dc0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 45 -> 46(46)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83116800 -> 00201ddc, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 2f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 46 -> 47(47)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83117000 -> 00201da4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 30
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 47 -> 48(48)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83117800 -> 00201970, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 31
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 48 -> 49(49)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83118000 -> 00201950, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 32
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 49 -> 50(50)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83118800 -> 00201fb8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 33
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 50 -> 51(51)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83119000 -> 00201dd4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 34
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 51 -> 52(52)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83119800 -> 00201b30, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 35
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 52 -> 53(53)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311a000 -> 00201a54, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 36
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 53 -> 54(54)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311a800 -> 00201af8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 37
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 54 -> 55(55)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311b000 -> 00201afc, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 38
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 55 -> 56(56)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311b800 -> 00201a84, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 39
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 56 -> 57(57)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311c000 -> 00201eb8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 57 -> 58(58)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311c800 -> 00201ac8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 58 -> 59(59)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311d000 -> 00201958, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 59 -> 60(60)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311d800 -> 00201aec, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 60 -> 61(61)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311e000 -> 002019ac, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 61 -> 62(62)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311e800 -> 00201e88, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 3f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 62 -> 63(63)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311f000 -> 00201e80, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 40
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 63 -> 64(64)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8311f800 -> 002019a4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 41
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 64 -> 65(65)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83120000 -> 00201a04, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 42
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 65 -> 66(66)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83120800 -> 00201e90, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 43
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 66 -> 67(67)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83121000 -> 00201e68, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 44
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 67 -> 68(68)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83121800 -> 00201da0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 45
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 68 -> 69(69)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83122000 -> 00201e18, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 46
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 69 -> 70(70)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83122800 -> 00201de0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 47
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 70 -> 71(71)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83123000 -> 00201eb0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 48
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 71 -> 72(72)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83123800 -> 00201b28, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 49
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 72 -> 73(73)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83124000 -> 00201e10, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 73 -> 74(74)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83124800 -> 00201a88, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 74 -> 75(75)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83125000 -> 00201a80, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 75 -> 76(76)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83125800 -> 00201b0c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 76 -> 77(77)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83126000 -> 00201fb4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 77 -> 78(78)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83126800 -> 00201b5c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 4f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 78 -> 79(79)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83127000 -> 00201eb4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 50
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 79 -> 80(80)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83127800 -> 002019a8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 51
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 80 -> 81(81)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83128000 -> 002019c8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 52
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 81 -> 82(82)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83128800 -> 00201ac4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 53
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 82 -> 83(83)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83129000 -> 00201ec0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 54
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 83 -> 84(84)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83129800 -> 00201db8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 55
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 84 -> 85(85)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312a000 -> 00201a98, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 56
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 85 -> 86(86)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312a800 -> 00201dac, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 57
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 86 -> 87(87)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312b000 -> 00201fbc, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 58
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 87 -> 88(88)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312b800 -> 00201e98, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 59
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 88 -> 89(89)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312c000 -> 002019e4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 89 -> 90(90)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312c800 -> 00201af4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 90 -> 91(91)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312d000 -> 00201fd4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 91 -> 92(92)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312d800 -> 00201fd8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 92 -> 93(93)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312e000 -> 00201fd0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 93 -> 94(94)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312e800 -> 00201fc8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 5f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 94 -> 95(95)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312f000 -> 00201fc4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 60
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 95 -> 96(96)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8312f800 -> 00201fe8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 61
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 96 -> 97(97)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83130000 -> 00201fe4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 62
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 97 -> 98(98)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83130800 -> 00201fdc, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 63
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 98 -> 99(99)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83131000 -> 00201fe0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 64
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 99 -> 100(100)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83131800 -> 0020f1dc, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 65
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 100 -> 101(101)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83132000 -> 0020f1e0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 66
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 101 -> 102(102)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83132800 -> 0020f1e4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 67
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 102 -> 103(103)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83133000 -> 0020f1e8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 68
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 103 -> 104(104)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83133800 -> 0020f1ec, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 69
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 104 -> 105(105)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83134000 -> 0020f1f0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 105 -> 106(106)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83134800 -> 0020f1f4, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 106 -> 107(107)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83135000 -> 0020f1f8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 107 -> 108(108)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83135800 -> 0020f1fc, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 108 -> 109(109)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83136000 -> 40500128, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 109 -> 110(110)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83136800 -> 4050004c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 6f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 110 -> 111(111)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83137000 -> 4050012c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 70
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 111 -> 112(112)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83137800 -> 00200938, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 71
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 112 -> 113(113)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83138000 -> 00200928, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 72
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 113 -> 114(114)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83138800 -> 00200a68, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 73
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 114 -> 115(115)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83139000 -> 00200590, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 74
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 115 -> 116(116)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83139800 -> 002003f0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 75
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 116 -> 117(117)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313a000 -> 00200570, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 76
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 117 -> 118(118)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313a800 -> 00200578, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 77
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 118 -> 119(119)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313b000 -> 00200948, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 78
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 119 -> 120(120)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313b800 -> 00200a48, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 79
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 120 -> 121(121)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313c000 -> 002007f8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 121 -> 122(122)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313c800 -> 002008d8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 122 -> 123(123)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313d000 -> 002008e0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 123 -> 124(124)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313d800 -> 002008e8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 124 -> 125(125)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313e000 -> 00200798, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 125 -> 126(126)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313e800 -> 00201080, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 7f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 126 -> 127(127)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313f000 -> 002009e8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 80
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 127 -> 128(128)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8313f800 -> 00200a38, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 81
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 128 -> 129(129)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83140000 -> 00200fc0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 82
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 129 -> 130(130)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83140800 -> 00200fb0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 83
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 130 -> 131(131)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83141000 -> 00201010, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 84
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 131 -> 132(132)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83141800 -> 00201090, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 85
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 132 -> 133(133)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83142000 -> 00200f60, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 86
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 133 -> 134(134)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83142800 -> 00201058, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 87
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 134 -> 135(135)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83143000 -> 00200fa8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 88
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 135 -> 136(136)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83143800 -> 00200888, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 89
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 136 -> 137(137)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83144000 -> 00200858, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 137 -> 138(138)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83144800 -> 002007c8, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 138 -> 139(139)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83145000 -> 00201020, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 139 -> 140(140)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83145800 -> 00200478, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 140 -> 141(141)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83146000 -> 002008a0, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 141 -> 142(142)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83146800 -> 001e7f24, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 142 -> 143(143)
+[Wed Sep 30 08:53:51 2026] patch version - Aug 01 2025 11:05:26 - git a26f071
+[Wed Sep 30 08:53:51 2026] usb usb2: PM: usb_dev_resume returned 0 after 20622 usecs
+[Wed Sep 30 08:53:51 2026] usb usb4: PM: usb_dev_resume returned 0 after 20164 usecs
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	### Upload fmacfw_8800D80_pcie.bin firmware, @ = 120000
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	### Load file fmacfw_8800D80_pcie.bin
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fmacfw_8800D80_pcie.bin  
+[Wed Sep 30 08:53:51 2026] nvme nvme0: 8/0/0 default/read/poll queues
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	file md5:f8dd66affe92feaa4c7ff7051c0418f3
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	size=327224, dst[0]=1a2000, e7da6053
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83147000 -> 00120000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 8f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 143 -> 144(144)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8314f000 -> 00128000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 90
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 144 -> 145(145)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83157000 -> 00130000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 91
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 145 -> 146(146)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8315f000 -> 00138000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 92
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 146 -> 147(147)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83167000 -> 00140000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 93
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 147 -> 148(148)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8316f000 -> 00148000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 94
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 148 -> 149(149)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83178000 -> 00150000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 95
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 149 -> 150(150)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83180000 -> 00158000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 96
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 150 -> 151(151)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83188000 -> 00160000, size = 8000
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 97
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 151 -> 152(152)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 83190000 -> 00168000, size = 7e38
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 98
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 99
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 152 -> 153(153)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 00120198 -> 83198000, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9a
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 153 -> 154(154)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 001201a0 -> 83198800, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9b
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 154 -> 155(155)
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	patch_config: cfg_base:16fa58,patch_str_base:170400,adap_test=0
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 0012001c -> 83199000, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9c
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 155 -> 156(156)
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	rd_version_val=06090101
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 001201a4 -> 83199800, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9d
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 156 -> 157(157)
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	patch_config: patch_buff_base:175b18
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319a000 -> 00170400, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9e
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 157 -> 158(158)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319a800 -> 00170408, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = 9f
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 158 -> 159(159)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319b000 -> 00170404, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a0
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 159 -> 160(160)
+[Wed Sep 30 08:53:51 2026] usb usb1: PM: usb_dev_resume returned 0 after 51687 usecs
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319b800 -> 0017040c, size = 4
+[Wed Sep 30 08:53:51 2026] usb 1-10: PM: calling usb_dev_resume @ 1831, parent: usb1
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a1
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 160 -> 161(161)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319c000 -> 00175b18, size = 4
+[Wed Sep 30 08:53:51 2026] usb 1-9: PM: calling usb_dev_resume @ 1857, parent: usb1
+[Wed Sep 30 08:53:51 2026] usb 1-12: PM: calling usb_dev_resume @ 1856, parent: usb1
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a2
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 161 -> 162(162)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319c800 -> 00175b1c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a3
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 162 -> 163(163)
+[Wed Sep 30 08:53:51 2026] AICWFDBG(LOGINFO)	0x175b18: 0x16fbe0
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319d000 -> 00170430, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 163 -> 164(164)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319d800 -> 00170434, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a5
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 164 -> 165(165)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319e000 -> 00170438, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a6
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 165 -> 166(166)
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma set: 8319e800 -> 0017043c, size = 4
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma cnt = a7
+[Wed Sep 30 08:53:51 2026] aicpcie:     aic dma done, dma irq success, lli_cnt 166 -> 167(167)
+[Wed Sep 30 08:53:51 2026] usb 1-9: PM: usb_dev_resume returned 0 after 11193 usecs
+[Wed Sep 30 08:53:51 2026] input input3: PM: calling input_dev_resume @ 1803, parent: 0003:093A:2510.0001
+[Wed Sep 30 08:53:51 2026] input input3: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] usb 1-10: PM: usb_dev_resume returned 0 after 93192 usecs
+[Wed Sep 30 08:53:51 2026] input input4: PM: calling input_dev_resume @ 1803, parent: 0003:0C45:7667.0002
+[Wed Sep 30 08:53:51 2026] input input4: PM: input_dev_resume returned 0 after 6 usecs
+[Wed Sep 30 08:53:51 2026] leds input4::numlock: PM: calling led_resume @ 1803, parent: input4
+[Wed Sep 30 08:53:51 2026] leds input4::numlock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] leds input4::capslock: PM: calling led_resume @ 1803, parent: input4
+[Wed Sep 30 08:53:51 2026] leds input4::capslock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] leds input4::scrolllock: PM: calling led_resume @ 1803, parent: input4
+[Wed Sep 30 08:53:51 2026] leds input4::scrolllock: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] leds input4::compose: PM: calling led_resume @ 1803, parent: input4
+[Wed Sep 30 08:53:51 2026] leds input4::compose: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] leds input4::kana: PM: calling led_resume @ 1803, parent: input4
+[Wed Sep 30 08:53:51 2026] leds input4::kana: PM: led_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input5: PM: calling input_dev_resume @ 1803, parent: 0003:0C45:7667.0003
+[Wed Sep 30 08:53:51 2026] input input5: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input6: PM: calling input_dev_resume @ 1803, parent: 0003:0C45:7667.0003
+[Wed Sep 30 08:53:51 2026] input input6: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input7: PM: calling input_dev_resume @ 1803, parent: 0003:0C45:7667.0003
+[Wed Sep 30 08:53:51 2026] input input7: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input8: PM: calling input_dev_resume @ 1803, parent: pcspkr
+[Wed Sep 30 08:53:51 2026] input input8: PM: input_dev_resume returned 0 after 74 usecs
+[Wed Sep 30 08:53:51 2026] iTCO_wdt iTCO_wdt: PM: calling platform_pm_resume @ 1803, parent: 0000:00:1f.4
+[Wed Sep 30 08:53:51 2026] iTCO_wdt iTCO_wdt: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] eeepc-wmi eeepc-wmi: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] eeepc-wmi eeepc-wmi: PM: platform_pm_resume returned 0 after 80 usecs
+[Wed Sep 30 08:53:51 2026] input input9: PM: calling input_dev_resume @ 1803, parent: eeepc-wmi
+[Wed Sep 30 08:53:51 2026] input input9: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input10: PM: calling input_dev_resume @ 1803, parent: card1
+[Wed Sep 30 08:53:51 2026] input input10: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input11: PM: calling input_dev_resume @ 1803, parent: card1
+[Wed Sep 30 08:53:51 2026] input input11: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input12: PM: calling input_dev_resume @ 1803, parent: card1
+[Wed Sep 30 08:53:51 2026] input input12: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input13: PM: calling input_dev_resume @ 1803, parent: card1
+[Wed Sep 30 08:53:51 2026] input input13: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] platform coretemp.0: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] platform coretemp.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_resume @ 1803, parent: platform
+[Wed Sep 30 08:53:51 2026] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input14: PM: calling input_dev_resume @ 1803, parent: acpi.video_bus.0
+[Wed Sep 30 08:53:51 2026] input input14: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] i915 0000:00:02.0: PM: pci_pm_resume returned 0 after 210373 usecs
+[Wed Sep 30 08:53:51 2026] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_resume @ 12, parent: pci0000:00
+[Wed Sep 30 08:53:51 2026] snd_hda_intel 0000:00:1f.3: PM: pci_pm_resume returned 0 after 11166 usecs
+[Wed Sep 30 08:53:51 2026] input input15: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] snd_hda_codec_intelhdmi hdaudioC0D2: PM: calling hda_codec_pm_resume [snd_hda_codec] @ 1855, parent: 0000:00:1f.3
+[Wed Sep 30 08:53:51 2026] input input15: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input16: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input16: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input17: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input17: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input18: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input18: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input19: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] snd_hda_codec_intelhdmi hdaudioC0D2: PM: hda_codec_pm_resume [snd_hda_codec] returned 0 after 5793 usecs
+[Wed Sep 30 08:53:51 2026] input input19: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input20: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input20: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input21: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input21: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input22: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input22: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input23: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input23: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] input input24: PM: calling input_dev_resume @ 1803, parent: card0
+[Wed Sep 30 08:53:51 2026] input input24: PM: input_dev_resume returned 0 after 0 usecs
+[Wed Sep 30 08:53:51 2026] e1000e 0000:00:1f.6: PM: pci_pm_resume returned 0 after 242600 usecs
+[Wed Sep 30 08:53:51 2026] ata1: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 08:53:51 2026] ata4: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 08:53:51 2026] ata6: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 08:53:51 2026] ata2: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 08:53:51 2026] ata3: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 08:53:51 2026] ata5: SATA link down (SStatus 4 SControl 300)
+[Wed Sep 30 08:53:52 2026] AICWFDBG(LOGTRACE)	>>> rwnx_send_resume_restore()
+[Wed Sep 30 08:53:52 2026] AICWFDBG(LOGTRACE)	rwnx_send_msg (131)MM_SET_RESUME_RESTORE_CFM reqcfm:0 in_irq:0 in_softirq:0 in_atomic:0
+[Wed Sep 30 08:53:52 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:53:52 2026] pcie_host.c:90:ASSERT_ERR(round_up(len, 4) <= sizeof(env->shared->msg_a2e_buf.msg))
+[Wed Sep 30 08:53:52 2026] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000064cf3be2 
+[Wed Sep 30 08:53:52 2026] AICPM DEBUG43: after aicwf_resume_access ret=0
+[Wed Sep 30 08:53:52 2026] AICPM DEBUG43: resume exit
+[Wed Sep 30 08:53:52 2026] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_resume returned 0 after 760478 usecs
+[Wed Sep 30 08:53:52 2026] ieee80211 phy0: PM: calling wiphy_resume [cfg80211] @ 1829, parent: 0000:05:00.0
+[Wed Sep 30 08:53:52 2026] ieee80211 phy0: PM: wiphy_resume [cfg80211] returned 0 after 0 usecs
+[Wed Sep 30 08:53:53 2026] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx
+[Wed Sep 30 08:53:56 2026] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[Wed Sep 30 08:54:01 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:54:17 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:54:17 2026] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[Wed Sep 30 08:54:23 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:54:39 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:54:39 2026] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[Wed Sep 30 08:54:44 2026] xhci_hcd 0000:00:14.0: Timeout while waiting for setup device command
+[Wed Sep 30 08:54:45 2026] usb 1-12: Device not responding to setup address.
+[Wed Sep 30 08:54:45 2026] usb 1-12: device not accepting address 5, error -71
+[Wed Sep 30 08:54:45 2026] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[Wed Sep 30 08:54:50 2026] xhci_hcd 0000:00:14.0: Timeout while waiting for setup device command
+[Wed Sep 30 08:54:50 2026] usb 1-12: Device not responding to setup address.
+[Wed Sep 30 08:54:50 2026] usb 1-12: device not accepting address 5, error -71
+[Wed Sep 30 08:54:50 2026] usb 1-12: PM: usb_dev_resume returned 0 after 59308571 usecs
+[Wed Sep 30 08:54:50 2026] rfkill rfkill1: PM: calling rfkill_resume [rfkill] @ 1803, parent: hci0
+[Wed Sep 30 08:54:50 2026] rfkill rfkill1: PM: rfkill_resume [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 08:54:50 2026] rfkill rfkill2: PM: calling rfkill_resume [rfkill] @ 1803, parent: phy0
+[Wed Sep 30 08:54:50 2026] rfkill rfkill2: PM: rfkill_resume [rfkill] returned 0 after 0 usecs
+[Wed Sep 30 08:54:50 2026] PM: resume of devices complete after 59369.180 msecs
+[Wed Sep 30 08:54:50 2026] GFP mask restored
+[Wed Sep 30 08:54:50 2026] mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops i915_hdcp_ops [i915])
+[Wed Sep 30 08:54:50 2026] OOM killer enabled.
+[Wed Sep 30 08:54:50 2026] Restarting tasks: Starting
+[Wed Sep 30 08:54:50 2026] usb 1-12: USB disconnect, device number 5
+[Wed Sep 30 08:54:50 2026] Restarting tasks: Done
+[Wed Sep 30 08:54:50 2026] efivarfs: resyncing variable state
+[Wed Sep 30 08:54:50 2026] efivarfs: finished resyncing variable state
+[Wed Sep 30 08:54:50 2026] random: crng reseeded on system resumption
+[Wed Sep 30 08:54:50 2026] PM: suspend exit
+[Wed Sep 30 08:54:51 2026] usb 1-12: new high-speed USB device number 6 using xhci_hcd
+[Wed Sep 30 08:54:56 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:55:12 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:55:12 2026] usb 1-12: new high-speed USB device number 7 using xhci_hcd
+[Wed Sep 30 08:55:17 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:55:33 2026] usb 1-12: device descriptor read/64, error -110
+[Wed Sep 30 08:55:33 2026] usb usb1-port12: attempt power cycle
+[Wed Sep 30 08:55:33 2026] usb 1-12: new high-speed USB device number 8 using xhci_hcd
+[Wed Sep 30 08:55:39 2026] xhci_hcd 0000:00:14.0: Timeout while waiting for setup device command
+[Wed Sep 30 08:55:39 2026] usb 1-12: Device not responding to setup address.
+[Wed Sep 30 08:55:39 2026] usb 1-12: device not accepting address 8, error -71
+[Wed Sep 30 08:55:39 2026] usb 1-12: new high-speed USB device number 9 using xhci_hcd
+[Wed Sep 30 08:55:44 2026] xhci_hcd 0000:00:14.0: Timeout while waiting for setup device command
+[Wed Sep 30 08:55:44 2026] usb 1-12: Device not responding to setup address.
+[Wed Sep 30 08:55:45 2026] usb 1-12: device not accepting address 9, error -71
+[Wed Sep 30 08:55:45 2026] usb usb1-port12: unable to enumerate USB device

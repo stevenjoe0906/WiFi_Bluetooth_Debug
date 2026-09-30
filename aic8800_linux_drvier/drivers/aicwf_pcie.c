@@ -1165,30 +1165,68 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // }
 
 // Progressively step 1
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     int ret;
+// 
+//     pr_emerg("AICPM DEBUG39: resume enter\n");
+// 
+//     ret = pci_set_power_state(pdev, PCI_D0);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG39: pci_set_power_state failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     ret = pci_enable_device(pdev);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG39: pci_enable_device failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     pci_restore_state(pdev);
+// 
+//     /* Patch #10 */
+//     pci_set_master(pdev);
+// 
+//     pr_emerg("AICPM DEBUG39: PCI restore complete, skipping firmware resume\n");
+// 
+//     return 0;
+// }
+
+// Progressively step 2
 static int aicwf_pcie_resume(struct pci_dev *pdev)
 {
+    bool fw_started;
     int ret;
 
-    pr_emerg("AICPM DEBUG39: resume enter\n");
+    pr_emerg("AICPM DEBUG40: resume enter\n");
 
     ret = pci_set_power_state(pdev, PCI_D0);
     if (ret) {
-        pr_emerg("AICPM DEBUG39: pci_set_power_state failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG40: pci_set_power_state failed: %d\n", ret);
         return ret;
     }
 
     ret = pci_enable_device(pdev);
     if (ret) {
-        pr_emerg("AICPM DEBUG39: pci_enable_device failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG40: pci_enable_device failed: %d\n", ret);
         return ret;
     }
 
     pci_restore_state(pdev);
-
-    /* Patch #10 */
     pci_set_master(pdev);
 
-    pr_emerg("AICPM DEBUG39: PCI restore complete, skipping firmware resume\n");
+    pr_emerg("AICPM DEBUG40: before BAR0 firmware-state read\n");
+
+    fw_started =
+        *(volatile u32 *)
+        (g_rwnx_plat->pcidev->pci_bar0_vaddr + 0x120000)
+        == 0x1a2000;
+
+    pr_emerg("AICPM DEBUG40: BAR0 read complete, fw_started=%d\n",
+             fw_started);
+
+    pr_emerg("AICPM DEBUG40: skipping firmware resume\n");
 
     return 0;
 }

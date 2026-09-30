@@ -1314,37 +1314,77 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // }
 
 // Progressively step 5
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     int ret;
+// 
+//     pr_emerg("AICPM DEBUG43: resume enter\n");
+// 
+//     ret = pci_set_power_state(pdev, PCI_D0);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG43: pci_set_power_state failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     ret = pci_enable_device(pdev);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG43: pci_enable_device failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     pci_restore_state(pdev);
+//     pci_set_master(pdev);
+// 
+//     pr_emerg("AICPM DEBUG43: before aicwf_resume_access\n");
+// 
+//     ret = aicwf_resume_access();
+// 
+//     pr_emerg("AICPM DEBUG43: after aicwf_resume_access ret=%d\n", ret);
+// 
+//     if (ret)
+//         return ret;
+// 
+//     pr_emerg("AICPM DEBUG43: resume exit\n");
+//     return 0;
+// }
+
+// Progressively step 6
 static int aicwf_pcie_resume(struct pci_dev *pdev)
 {
+    struct rwnx_hw *rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
     int ret;
 
-    pr_emerg("AICPM DEBUG43: resume enter\n");
+    pr_emerg("AICPM DEBUG44: resume enter\n");
 
     ret = pci_set_power_state(pdev, PCI_D0);
     if (ret) {
-        pr_emerg("AICPM DEBUG43: pci_set_power_state failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG44: pci_set_power_state failed: %d\n", ret);
         return ret;
     }
 
     ret = pci_enable_device(pdev);
     if (ret) {
-        pr_emerg("AICPM DEBUG43: pci_enable_device failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG44: pci_enable_device failed: %d\n", ret);
         return ret;
     }
 
     pci_restore_state(pdev);
     pci_set_master(pdev);
 
-    pr_emerg("AICPM DEBUG43: before aicwf_resume_access\n");
+    pr_emerg("AICPM DEBUG44: PCI restore complete\n");
 
-    ret = aicwf_resume_access();
+    /*
+     * Do NOT:
+     *   - read BAR0 + 0x120000
+     *   - call aicwf_resume_access()
+     *
+     * Assume firmware survived this pm_test=devices cycle.
+     */
+    rwnx_hw->pci_suspending = 0;
 
-    pr_emerg("AICPM DEBUG43: after aicwf_resume_access ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG44: pci_suspending cleared\n");
+    pr_emerg("AICPM DEBUG44: resume exit\n");
 
-    if (ret)
-        return ret;
-
-    pr_emerg("AICPM DEBUG43: resume exit\n");
     return 0;
 }
 

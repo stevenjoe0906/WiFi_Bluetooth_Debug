@@ -1,0 +1,50 @@
+147:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+148:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x00058000-0x00058fff]
+149:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+150:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x8fc18000-0x8fc52fff]
+151:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x90007000-0x90008fff]
+152:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x94b34000-0x94b79fff]
+153:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x95c69000-0x95c69fff]
+154:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x97ba4000-0x9afa1fff]
+155:Sep 30 14:23:39 archlinux kernel: PM: hibernation: Registered nosave memory: [mem 0x9b000000-0xffffffff]
+289:Sep 30 14:23:39 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x90007000-0x90007fff] (4096 bytes)
+290:Sep 30 14:23:39 archlinux kernel: ACPI: PM: Registering ACPI NVS region [mem 0x994c1000-0x998b2fff] (4136960 bytes)
+294:Sep 30 14:23:39 archlinux kernel: PM: RTC time: 12:23:38, date: 2026-09-30
+343:Sep 30 14:23:39 archlinux kernel: ACPI: PM: (supports S0 S3 S4 S5)
+359:Sep 30 14:23:39 archlinux kernel: acpi PNP0A08:00: _OSC: OS now controls [AER PCIeCapability LTR DPC]
+633:Sep 30 14:23:39 archlinux kernel: pcieport 0000:00:1b.0: AER: enabled with IRQ 121
+634:Sep 30 14:23:39 archlinux kernel: pcieport 0000:00:1c.4: AER: enabled with IRQ 123
+635:Sep 30 14:23:39 archlinux kernel: pcieport 0000:00:1c.7: AER: enabled with IRQ 124
+753:Sep 30 14:23:39 archlinux kernel: PM:   Magic number: 10:369:381
+756:Sep 30 14:23:39 archlinux kernel: PM: genpd: Disabling unused power domains
+797:Sep 30 14:23:39 archlinux kernel: usb 1-12: new high-speed USB device number 4 using xhci_hcd
+833:Sep 30 14:23:39 archlinux kernel: usb 1-12: New USB device found, idVendor=a69c, idProduct=8d84, bcdDevice= 1.00
+834:Sep 30 14:23:39 archlinux kernel: usb 1-12: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+835:Sep 30 14:23:39 archlinux kernel: usb 1-12: Product: AIC Wlan
+836:Sep 30 14:23:39 archlinux kernel: usb 1-12: Manufacturer: aicsemi
+837:Sep 30 14:23:39 archlinux kernel: usb 1-12: SerialNumber: 20220103
+1109:Sep 30 14:24:07 archlinux kernel: aic8800D80_fdrv 0000:05:00.0: enabling device (0140 -> 0142)
+1144:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGINFO)        aic_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_patch_table_8800d80_u02.bin  
+1146:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        aicbt_patch_info_unpack head_t->len:6 base_len:4 
+1147:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        aicbt_patch_info_unpack memcpy_len:5 
+1148:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        aicbt_patch_info_unpack adid_addrinf:1e7e9c addr_adid:201940 
+1149:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        aicbt_patch_info_unpack id:0 addr:20b43c 
+1153:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGINFO)        rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_adid_8800d80_u02.bin  
+1162:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGINFO)        rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_patch_8800d80_u02.bin  
+1172:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        [0x40480000]: 0x00040220
+1173:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        aicbt_ext_patch_data_load addr:0x40580000 data:0x40220 
+1177:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGDEBUG)        aicbt_ext_patch_data_load ext_patch_file_name:fw_patch_8800d80_u02_ext0.bin ext_patch_id:0 ext_patch_addr:20b43c 
+1180:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGINFO)        rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fw_patch_8800d80_u02_ext0.bin  
+1610:Sep 30 14:24:07 archlinux kernel: AICWFDBG(LOGINFO)        rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/fmacfwbt_8800D80_pcie.bin  
+1703:Sep 30 14:24:08 archlinux kernel: usb 1-12: USB disconnect, device number 4
+1704:Sep 30 14:24:08 archlinux kernel: usb 1-12: new high-speed USB device number 5 using xhci_hcd
+1705:Sep 30 14:24:08 archlinux kernel: usb 1-12: New USB device found, idVendor=a69c, idProduct=8d85, bcdDevice= 1.00
+1706:Sep 30 14:24:08 archlinux kernel: usb 1-12: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+1707:Sep 30 14:24:08 archlinux kernel: usb 1-12: Product: AIC 8800D80
+1708:Sep 30 14:24:08 archlinux kernel: usb 1-12: Manufacturer: AICSemi
+1709:Sep 30 14:24:08 archlinux kernel: usb 1-12: SerialNumber: 20220103
+1719:Sep 30 14:24:08 archlinux kernel: AICWFDBG(LOGINFO)        rwnx_load_firmware :firmware path = /lib/firmware/aic8800D80/aic_userconfig_8800d80.txt  
+1930:Sep 30 14:24:08 archlinux kernel: AICWFDBG(LOGDEBUG)        get_userconfig_txpwr_loss:loss_enable_2g4: 0, val_2g4: 2, loss_enable_5g: 0, val_5g: 5
+2129:Sep 30 14:24:09 archlinux kernel: aic8800D80_fdrv 0000:05:00.0 wlp5s0: renamed from wlan0
+2132:Sep 30 14:30:26 archlinux unknown: DEBUG50_REAL_S3_RETRY
+2133:Sep 30 14:30:36 archlinux kernel: PM: suspend entry (deep)

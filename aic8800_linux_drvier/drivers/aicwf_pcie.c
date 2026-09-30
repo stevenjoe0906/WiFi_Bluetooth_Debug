@@ -503,7 +503,6 @@ static int aicwf_resume_access(void)
 
 	patch_config(rwnx_hw);
 	pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
-  aicwf_resume_fw_only();
 
 	aicwf_sw_resume();
 
@@ -1711,7 +1710,7 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
     rwnx_hw->pci_suspending = 0;
 
-    pr_emerg("AICPM DEBUG52: resume_early exit -- FW STILL ALIVE\n");
+    pr_emerg("AICPM DEBUG52: resume_early exit\n");
 
     return 0;
 }

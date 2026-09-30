@@ -1,1 +1,0 @@
-savedcmd_aic8800D80_fdrv.ko := ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /usr/lib/modules/7.2.6-arch2-1/build/scripts/module.lds -o aic8800D80_fdrv.ko aic8800D80_fdrv.o aic8800D80_fdrv.mod.o .module-common.o

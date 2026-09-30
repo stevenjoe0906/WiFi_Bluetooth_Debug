@@ -1280,36 +1280,71 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // }
 
 // Progressively step 4
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
+//     u32 val;
+//     int ret;
+// 
+//     pr_emerg("AICPM DEBUG42: resume enter\n");
+// 
+//     ret = pci_set_power_state(pdev, PCI_D0);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG42: pci_set_power_state failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     ret = pci_enable_device(pdev);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG42: pci_enable_device failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     pci_restore_state(pdev);
+//     pci_set_master(pdev);
+// 
+//     pr_emerg("AICPM DEBUG42: before valid SHRM MMIO read\n");
+// 
+//     val = readl(pcidev->emb_shrm);
+// 
+//     pr_emerg("AICPM DEBUG42: SHRM[0]=%08x\n", val);
+//     pr_emerg("AICPM DEBUG42: resume exit\n");
+// 
+//     return 0;
+// }
+
+// Progressively step 5
 static int aicwf_pcie_resume(struct pci_dev *pdev)
 {
-    struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
-    u32 val;
     int ret;
 
-    pr_emerg("AICPM DEBUG42: resume enter\n");
+    pr_emerg("AICPM DEBUG43: resume enter\n");
 
     ret = pci_set_power_state(pdev, PCI_D0);
     if (ret) {
-        pr_emerg("AICPM DEBUG42: pci_set_power_state failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG43: pci_set_power_state failed: %d\n", ret);
         return ret;
     }
 
     ret = pci_enable_device(pdev);
     if (ret) {
-        pr_emerg("AICPM DEBUG42: pci_enable_device failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG43: pci_enable_device failed: %d\n", ret);
         return ret;
     }
 
     pci_restore_state(pdev);
     pci_set_master(pdev);
 
-    pr_emerg("AICPM DEBUG42: before valid SHRM MMIO read\n");
+    pr_emerg("AICPM DEBUG43: before aicwf_resume_access\n");
 
-    val = readl(pcidev->emb_shrm);
+    ret = aicwf_resume_access();
 
-    pr_emerg("AICPM DEBUG42: SHRM[0]=%08x\n", val);
-    pr_emerg("AICPM DEBUG42: resume exit\n");
+    pr_emerg("AICPM DEBUG43: after aicwf_resume_access ret=%d\n", ret);
 
+    if (ret)
+        return ret;
+
+    pr_emerg("AICPM DEBUG43: resume exit\n");
     return 0;
 }
 

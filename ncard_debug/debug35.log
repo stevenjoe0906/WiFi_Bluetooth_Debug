@@ -1,0 +1,22 @@
+# steven @ archlinux in ~ [6:32:51] C:1
+$ cat /sys/power/pm_print_times
+0
+
+# steven @ archlinux in ~ [6:33:00] 
+$ echo 1 | sudo tee /sys/power/pm_print_times 
+1
+
+# steven @ archlinux in ~ [6:33:19] 
+$ ls -l /sys/power/pm_print_times 
+-rw-r--r-- 1 root root 4096 Sep 30 06:33 /sys/power/pm_print_times
+
+# steven @ archlinux in ~ [6:33:36] 
+$ ls -l /sys/power/pm_debug_messages 2>/dev/null
+-rw-r--r-- 1 root root 4096 Sep 30 06:33 /sys/power/pm_debug_messages
+
+# steven @ archlinux in ~ [6:33:49] 
+$ echo 1 | sudo tee /sys/power/pm_debug_messages 
+1
+
+# steven @ archlinux in ~ [6:34:10] 
+$ 

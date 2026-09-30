@@ -1101,6 +1101,15 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 
 	return ret;
 }
+
+static int aicwf_pcie_pm_suspend(struct device *dev)
+{
+    struct pci_dev *pdev = to_pci_dev(dev);
+
+    pr_emerg("AICPM DEBUG49: dev_pm suspend wrapper\n");
+
+    return aicwf_pcie_suspend(pdev, PMSG_SUSPEND);
+}
  
 // static int aicwf_pcie_resume(struct pci_dev *pdev)
 // {
@@ -1455,107 +1464,176 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // }
 
 // Progressively step 8
-static int aicwf_pcie_resume(struct pci_dev *pdev)
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
+//     struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
+//     u32 probe;
+//     int ret;
+// 
+//     pr_emerg("AICPM DEBUG47: resume enter\n");
+// 
+//     ret = pci_set_power_state(pdev, PCI_D0);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG47: pci_set_power_state failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     ret = pci_enable_device(pdev);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG47: pci_enable_device failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     pci_restore_state(pdev);
+//     pci_set_master(pdev);
+// 
+//     /*
+//      * D80 has only one 64 KiB BAR.
+//      *
+//      * Do NOT use:
+//      *
+//      *     pci_bar0_vaddr + RAM_FMAC_FW_ADDR
+//      *
+//      * RAM_FMAC_FW_ADDR (0x00120000) is an embedded address, not a
+//      * BAR offset on the one-BAR D80.
+//      *
+//      * Probe a register through an existing translated BAR window.
+//      * Debug46 showed:
+//      *
+//      *   firmware alive: MBOX+0x20c = 0000003f
+//      *   firmware lost : MBOX+0x20c = ffffffff
+//      */
+//     probe = readl(pcidev->emb_mbox + 0x20c);
+// 
+//     pr_emerg("AICPM DEBUG47: firmware probe=%08x\n", probe);
+// 
+//     // Debug 47
+//     // if (probe == 0xffffffff) {
+//     //     pr_emerg("AICPM DEBUG47: firmware inaccessible, reloading\n");
+// 
+//     //     ret = aicwf_resume_access();
+// 
+//     //     pr_emerg("AICPM DEBUG47: firmware reload returned %d\n", ret);
+// 
+//     //     if (ret)
+//     //         return ret;
+// 
+//     //     pr_emerg("AICPM DEBUG47: resume exit -- FW RELOADED\n");
+//     //     return 0;
+//     // }
+// 
+//     // Debug 48
+//     if (probe == 0xffffffff) {
+//         u32 probe_after_cfg;
+//     
+//         pr_emerg("AICPM DEBUG48: firmware inaccessible\n");
+//         pr_emerg("AICPM DEBUG48: reprogramming PCIe translation windows\n");
+//     
+//         /*
+//          * Deep S3 appears to lose the AIC device-side PCIe translation
+//          * table. Restore the same five mappings programmed during cold
+//          * initialization.
+//          */
+//         aicwf_pcie_cfg(pcidev);
+//     
+//         probe_after_cfg = readl(pcidev->emb_mbox + 0x20c);
+//     
+//         pr_emerg("AICPM DEBUG48: probe after pcie_cfg=%08x\n",
+//                  probe_after_cfg);
+//     
+//         pr_emerg("AICPM DEBUG48: starting firmware reload\n");
+//     
+//         ret = aicwf_resume_access();
+//     
+//         pr_emerg("AICPM DEBUG48: firmware reload returned %d\n", ret);
+//     
+//         if (ret)
+//             return ret;
+//     
+//         pr_emerg("AICPM DEBUG48: resume exit -- FW RELOADED\n");
+//         return 0;
+//     }
+// 
+//     /*
+//      * Firmware survived the suspend cycle.
+//      * Do not overwrite/reset a running firmware image.
+//      */
+//     rwnx_hw->pci_suspending = 0;
+// 
+//     pr_emerg("AICPM DEBUG47: resume exit -- FW STILL ALIVE\n");
+// 
+//     return 0;
+// }
+
+// Progressively step 9
+static int aicwf_pcie_resume_early(struct device *dev)
 {
+    struct pci_dev *pdev = to_pci_dev(dev);
     struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
     struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
     u32 probe;
     int ret;
 
-    pr_emerg("AICPM DEBUG47: resume enter\n");
+    pr_emerg("AICPM DEBUG49: resume_early enter\n");
 
+    /*
+     * PCI core should already have restored standard PCI state before
+     * the early phase. Keep these for Debug49 so behavior remains as
+     * close to our proven Debug48 path as possible.
+     */
     ret = pci_set_power_state(pdev, PCI_D0);
-    if (ret) {
-        pr_emerg("AICPM DEBUG47: pci_set_power_state failed: %d\n", ret);
+    if (ret)
         return ret;
-    }
 
     ret = pci_enable_device(pdev);
-    if (ret) {
-        pr_emerg("AICPM DEBUG47: pci_enable_device failed: %d\n", ret);
+    if (ret)
         return ret;
-    }
 
     pci_restore_state(pdev);
     pci_set_master(pdev);
 
-    /*
-     * D80 has only one 64 KiB BAR.
-     *
-     * Do NOT use:
-     *
-     *     pci_bar0_vaddr + RAM_FMAC_FW_ADDR
-     *
-     * RAM_FMAC_FW_ADDR (0x00120000) is an embedded address, not a
-     * BAR offset on the one-BAR D80.
-     *
-     * Probe a register through an existing translated BAR window.
-     * Debug46 showed:
-     *
-     *   firmware alive: MBOX+0x20c = 0000003f
-     *   firmware lost : MBOX+0x20c = ffffffff
-     */
     probe = readl(pcidev->emb_mbox + 0x20c);
 
-    pr_emerg("AICPM DEBUG47: firmware probe=%08x\n", probe);
+    pr_emerg("AICPM DEBUG49: firmware probe=%08x\n", probe);
 
-    // Debug 47
-    // if (probe == 0xffffffff) {
-    //     pr_emerg("AICPM DEBUG47: firmware inaccessible, reloading\n");
-
-    //     ret = aicwf_resume_access();
-
-    //     pr_emerg("AICPM DEBUG47: firmware reload returned %d\n", ret);
-
-    //     if (ret)
-    //         return ret;
-
-    //     pr_emerg("AICPM DEBUG47: resume exit -- FW RELOADED\n");
-    //     return 0;
-    // }
-
-    // Debug 48
     if (probe == 0xffffffff) {
         u32 probe_after_cfg;
-    
-        pr_emerg("AICPM DEBUG48: firmware inaccessible\n");
-        pr_emerg("AICPM DEBUG48: reprogramming PCIe translation windows\n");
-    
-        /*
-         * Deep S3 appears to lose the AIC device-side PCIe translation
-         * table. Restore the same five mappings programmed during cold
-         * initialization.
-         */
+
+        pr_emerg("AICPM DEBUG49: firmware inaccessible\n");
+        pr_emerg("AICPM DEBUG49: reprogramming PCIe translation windows\n");
+
         aicwf_pcie_cfg(pcidev);
-    
+
         probe_after_cfg = readl(pcidev->emb_mbox + 0x20c);
-    
-        pr_emerg("AICPM DEBUG48: probe after pcie_cfg=%08x\n",
+
+        pr_emerg("AICPM DEBUG49: probe after pcie_cfg=%08x\n",
                  probe_after_cfg);
-    
-        pr_emerg("AICPM DEBUG48: starting firmware reload\n");
-    
+
+        pr_emerg("AICPM DEBUG49: starting firmware reload\n");
+
         ret = aicwf_resume_access();
-    
-        pr_emerg("AICPM DEBUG48: firmware reload returned %d\n", ret);
-    
+
+        pr_emerg("AICPM DEBUG49: firmware reload returned %d\n", ret);
+
         if (ret)
             return ret;
-    
-        pr_emerg("AICPM DEBUG48: resume exit -- FW RELOADED\n");
+
+        pr_emerg("AICPM DEBUG49: resume_early exit -- FW RELOADED\n");
         return 0;
     }
 
-    /*
-     * Firmware survived the suspend cycle.
-     * Do not overwrite/reset a running firmware image.
-     */
     rwnx_hw->pci_suspending = 0;
 
-    pr_emerg("AICPM DEBUG47: resume exit -- FW STILL ALIVE\n");
+    pr_emerg("AICPM DEBUG49: resume_early exit -- FW STILL ALIVE\n");
 
     return 0;
 }
+
+static const struct dev_pm_ops aicwf_pcie_pm_ops = {
+    .suspend      = aicwf_pcie_pm_suspend,
+    .resume_early = aicwf_pcie_resume_early,
+};
 
 // static int aicwf_pcie_resume(struct pci_dev *pdev)
 // {
@@ -1659,8 +1737,13 @@ static struct pci_driver aicwf_pci_driver = {
 	.id_table  = aic8820_pci_ids,
 	.probe 	   = aicwf_pcie_probe,
 	.remove    = aicwf_pcie_remove,
-	.suspend   = aicwf_pcie_suspend,
-	.resume    = aicwf_pcie_resume,
+  
+  .driver = {
+    .pm = &aicwf_pcie_pm_ops,
+  },
+
+	// .suspend   = aicwf_pcie_suspend,
+	// .resume    = aicwf_pcie_resume,
 };
 
 int aicwf_pcie_register_drv(void)

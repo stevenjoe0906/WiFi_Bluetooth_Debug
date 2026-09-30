@@ -1,0 +1,15 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi [7:33:04] 
+$ ./check.sh 
+aic8800D80_fdrv       860160  0
+05:00.0 Network controller [0280]: AIC Semiconductor (Shanghai) CO., Ltd. Device [a69c:8d80]
+	Subsystem: Device [0002:0001]
+	Kernel driver in use: aic8800D80_fdrv
+5: wlp5s0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether ec:1a:c3:07:72:9a brd ff:ff:ff:ff:ff:ff
+    altname wlxec1ac307729a
+N
+none core processors platform [devices] freezer
+1
+1
+<6>NETCONSOLE_INFO_TEST
+<0>NETCONSOLE_EMERG_TEST

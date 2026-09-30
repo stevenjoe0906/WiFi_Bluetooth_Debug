@@ -1,0 +1,60 @@
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:13:29] 
+$ sudo dmesg | grep 'AICPM DEBUG47'
+[  332.141446] AICPM DEBUG47: resume enter
+[  332.141565] AICPM DEBUG47: firmware probe=0000003f
+[  332.141578] AICPM DEBUG47: resume exit -- FW STILL ALIVE
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:16:23] 
+$ lsusb | grep -i -E 'aic|a69c'
+Bus 001 Device 005: ID a69c:8d85 AICSemi AIC 8800D80
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:16:39] 
+$ echo none | sudo tee /sys/power/pm_test
+none
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:16:56] 
+$ 
+Broadcast message from root@archlinux on pts/1 (Wed 2026-09-30 10:17:29 CEST):
+
+The system will suspend now!
+
+
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:18:10] 
+$ sudo dmesg | grep -E 'AICPM DEBUG47|aic dma|resume.*fail|AER|Unsupported Request|usb 1-12|error -110|error -71'
+[  332.141446] AICPM DEBUG47: resume enter
+[  332.141565] AICPM DEBUG47: firmware probe=0000003f
+[  332.141578] AICPM DEBUG47: resume exit -- FW STILL ALIVE
+[  332.180753] usb 1-12: PM: calling usb_dev_resume @ 1835, parent: usb1
+[  332.191730] usb 1-12: PM: usb_dev_resume returned 0 after 10969 usecs
+[  488.946499] usb 1-12: PM: calling usb_dev_suspend @ 1835, parent: usb1
+[  488.946794] usb 1-12: PM: usb_dev_suspend returned 0 after 288 usecs
+[  490.526766] AICPM DEBUG47: resume enter
+[  490.527656] AICPM DEBUG47: firmware probe=ffffffff
+[  490.527662] AICPM DEBUG47: firmware inaccessible, reloading
+[  490.527805] aicpcie:     aic dma set: 84cf8000 -> 00201940, size = 6ac
+[  490.527829] aicpcie:     aic dma cnt = ffffffff
+[  490.527830] aicpcie:     aic dma done, dma irq failed!, lli_cnt 65535 -> -1(0)
+[  490.527839] aicwf_resume_access load patch fail 1
+[  490.527842] AICPM DEBUG47: firmware reload returned -1
+[  490.680548] usb 1-12: PM: calling usb_dev_resume @ 1849, parent: usb1
+[  490.803655] usb 1-12: reset high-speed USB device number 5 using xhci_hcd
+[  490.927686] usb 1-12: device firmware changed
+[  490.930569] usb 1-12: PM: usb_dev_resume returned 0 after 250043 usecs
+[  490.943404] usb 1-12: USB disconnect, device number 5
+[  491.063469] usb 1-12: new high-speed USB device number 6 using xhci_hcd
+[  491.186605] usb 1-12: New USB device found, idVendor=a69c, idProduct=8d84, bcdDevice= 1.00
+[  491.187123] usb 1-12: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[  491.187145] usb 1-12: Product: AIC Wlan
+[  491.187156] usb 1-12: Manufacturer: aicsemi
+[  491.187168] usb 1-12: SerialNumber: 20220103
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:18:49] 
+$ lsusb | grep -i -E 'aic|a69c'
+Bus 001 Device 006: ID a69c:8d84 aicsemi AIC Wlan
+
+# steven @ archlinux in ~/temp/ax900_driver/WiFi/aic8800_linux_drvier/drivers [10:18:59] 
+$ ip link show wlp5s0
+5: wlp5s0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether ec:1a:c3:07:72:9a brd ff:ff:ff:ff:ff:ff
+    altname wlxec1ac307729a

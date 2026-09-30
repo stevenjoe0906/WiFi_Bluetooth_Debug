@@ -1232,49 +1232,83 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 // }
 
 // Progressively step 3
+// static int aicwf_pcie_resume(struct pci_dev *pdev)
+// {
+//     u32 r900 = 0, r904 = 0, r908 = 0;
+//     u32 r90c = 0, r910 = 0, r914 = 0;
+//     u32 r918 = 0, r91c = 0;
+//     int ret;
+// 
+//     pr_emerg("AICPM DEBUG41: resume enter\n");
+// 
+//     ret = pci_set_power_state(pdev, PCI_D0);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG41: pci_set_power_state failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     ret = pci_enable_device(pdev);
+//     if (ret) {
+//         pr_emerg("AICPM DEBUG41: pci_enable_device failed: %d\n", ret);
+//         return ret;
+//     }
+// 
+//     pci_restore_state(pdev);
+//     pci_set_master(pdev);
+// 
+//     pr_emerg("AICPM DEBUG41: PCI restore complete\n");
+// 
+//     pci_read_config_dword(pdev, 0x900, &r900);
+//     pci_read_config_dword(pdev, 0x904, &r904);
+//     pci_read_config_dword(pdev, 0x908, &r908);
+//     pci_read_config_dword(pdev, 0x90c, &r90c);
+//     pci_read_config_dword(pdev, 0x910, &r910);
+//     pci_read_config_dword(pdev, 0x914, &r914);
+//     pci_read_config_dword(pdev, 0x918, &r918);
+//     pci_read_config_dword(pdev, 0x91c, &r91c);
+// 
+//     pr_emerg("AICPM DEBUG41: cfg 900=%08x 904=%08x 908=%08x\n",
+//              r900, r904, r908);
+//     pr_emerg("AICPM DEBUG41: cfg 90c=%08x 910=%08x 914=%08x\n",
+//              r90c, r910, r914);
+//     pr_emerg("AICPM DEBUG41: cfg 918=%08x 91c=%08x\n",
+//              r918, r91c);
+// 
+//     pr_emerg("AICPM DEBUG41: resume exit -- NO BAR MMIO\n");
+// 
+//     return 0;
+// }
+
+// Progressively step 4
 static int aicwf_pcie_resume(struct pci_dev *pdev)
 {
-    u32 r900 = 0, r904 = 0, r908 = 0;
-    u32 r90c = 0, r910 = 0, r914 = 0;
-    u32 r918 = 0, r91c = 0;
+    struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
+    u32 val;
     int ret;
 
-    pr_emerg("AICPM DEBUG41: resume enter\n");
+    pr_emerg("AICPM DEBUG42: resume enter\n");
 
     ret = pci_set_power_state(pdev, PCI_D0);
     if (ret) {
-        pr_emerg("AICPM DEBUG41: pci_set_power_state failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG42: pci_set_power_state failed: %d\n", ret);
         return ret;
     }
 
     ret = pci_enable_device(pdev);
     if (ret) {
-        pr_emerg("AICPM DEBUG41: pci_enable_device failed: %d\n", ret);
+        pr_emerg("AICPM DEBUG42: pci_enable_device failed: %d\n", ret);
         return ret;
     }
 
     pci_restore_state(pdev);
     pci_set_master(pdev);
 
-    pr_emerg("AICPM DEBUG41: PCI restore complete\n");
+    pr_emerg("AICPM DEBUG42: before valid SHRM MMIO read\n");
 
-    pci_read_config_dword(pdev, 0x900, &r900);
-    pci_read_config_dword(pdev, 0x904, &r904);
-    pci_read_config_dword(pdev, 0x908, &r908);
-    pci_read_config_dword(pdev, 0x90c, &r90c);
-    pci_read_config_dword(pdev, 0x910, &r910);
-    pci_read_config_dword(pdev, 0x914, &r914);
-    pci_read_config_dword(pdev, 0x918, &r918);
-    pci_read_config_dword(pdev, 0x91c, &r91c);
+    val = readl(pcidev->emb_shrm);
 
-    pr_emerg("AICPM DEBUG41: cfg 900=%08x 904=%08x 908=%08x\n",
-             r900, r904, r908);
-    pr_emerg("AICPM DEBUG41: cfg 90c=%08x 910=%08x 914=%08x\n",
-             r90c, r910, r914);
-    pr_emerg("AICPM DEBUG41: cfg 918=%08x 91c=%08x\n",
-             r918, r91c);
-
-    pr_emerg("AICPM DEBUG41: resume exit -- NO BAR MMIO\n");
+    pr_emerg("AICPM DEBUG42: SHRM[0]=%08x\n", val);
+    pr_emerg("AICPM DEBUG42: resume exit\n");
 
     return 0;
 }

@@ -11,8 +11,8 @@ if [[ -z "${NETCONSOLE_REMOTE_IP:-}" ]]; then
 fi
 
 if [[ -z "${NETCONSOLE_LOCAL_IP:-}" ]]; then
-    echo "ERROR: NETCONSOLE_REMOTE_IP is not set." >&2
-    echo "Run: export NETCONSOLE_REMOTE_IP=<server-ip>" >&2
+    echo "ERROR: NETCONSOLE_LOCAL_IP is not set." >&2
+    echo "Run: export NETCONSOLE_LOCAL_IP=<local-ip>" >&2
     exit 1
 fi
 

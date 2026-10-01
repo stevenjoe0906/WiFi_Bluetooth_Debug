@@ -305,7 +305,7 @@ endif
 # VERSION is supplied by Kbuild, but is unset when this Makefile is invoked
 # directly (for example, "make clean"). Only evaluate the comparison when set.
 ifneq ($(strip $(VERSION)),)
-ifeq ($(shell test "$(VERSION)" -lt 4 -a "$(CONFIG_VENDOR_RWNX)" = y; echo $?),0)
+ifeq ($(shell test "$(VERSION)" -lt 4 -a "$(CONFIG_VENDOR_RWNX)" = y; echo $$?),0)
 ccflags-y += -DCONFIG_VENDOR_RWNX_VHT_NO80
 endif
 endif

@@ -1659,58 +1659,8 @@ static int aicwf_pcie_pm_suspend(struct device *dev)
 // Progressively step 9
 static int aicwf_pcie_resume_early(struct device *dev)
 {
-    struct pci_dev *pdev = to_pci_dev(dev);
-    struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
-    struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
-    u32 probe;
-    int ret;
-
-    pr_emerg("AICPM DEBUG52: resume_early enter\n");
-
-    /*
-     * PCI core should already have restored standard PCI state before
-     * the early phase. Keep these for DEBUG52 so behavior remains as
-     * close to our proven Debug48 path as possible.
-     */
-    ret = pci_set_power_state(pdev, PCI_D0);
-    if (ret)
-        return ret;
-
-    ret = pci_enable_device(pdev);
-    if (ret)
-        return ret;
-
-    pci_restore_state(pdev);
-    pci_set_master(pdev);
-
-    probe = readl(pcidev->emb_mbox + 0x20c);
-
-    pr_emerg("AICPM DEBUG52: firmware probe=%08x\n", probe);
-    
-    if (probe == 0xffffffff) {
-        pr_emerg("AICPM DEBUG52: firmware inaccessible\n");
-    
-        aicwf_pcie_cfg(pcidev);
-    
-        probe = readl(pcidev->emb_mbox + 0x20c);
-        pr_emerg("AICPM DEBUG52: probe after pcie_cfg=%08x\n", probe);
-    
-        pr_emerg("AICPM DEBUG52: starting firmware-only recovery\n");
-    
-        ret = aicwf_resume_fw_only();
-    
-        pr_emerg("AICPM DEBUG52: firmware-only recovery returned %d\n",
-                 ret);
-    
-        if (ret)
-            return ret;
-    } else {
-        pr_emerg("AICPM DEBUG52: firmware still alive\n");
-    }
-
-    rwnx_hw->pci_suspending = 0;
-
-    pr_emerg("AICPM DEBUG52: resume_early exit\n");
+    pr_emerg("AICPM DEBUG53: resume_early ENTER\n");
+    pr_emerg("AICPM DEBUG53: resume_early EXIT\n");
 
     return 0;
 }

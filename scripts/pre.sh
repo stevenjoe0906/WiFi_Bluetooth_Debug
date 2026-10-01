@@ -9,5 +9,6 @@ systemctl is-active NetworkManager
 sudo modprobe -r nvidia_drm nvidia_uvm nvidia_modeset nvidia
 
 # 3. Make sure Bluetooth AIC driver isn't loaded
-lsmod | grep -E '^(aic8800D80_fdrv|aic_btusb|nvidia)'
+lsmod | grep '^aic8800D80_fdrv'
+lsmod | grep -E '^(aic_btusb|nvidia)' || true
 # expected: no output

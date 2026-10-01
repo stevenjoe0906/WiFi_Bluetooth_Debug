@@ -1,0 +1,19 @@
+# Kernel module build artifacts
+*.o
+*.ko
+*.o.*
+*.mod.*
+*.mod
+
+modules.*
+Module.*
+
+.a*
+.o*
+.*.o.*
+
+.tmp*
+.cache.mk
+
+.vimrc
+.swp

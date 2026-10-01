@@ -1,6 +1,9 @@
-# Set kernel parameters for debugging suspend/resume issues 
+#!/usr/bin/env bash
+set -e
 
-echo none | sudo tee /sys/power/pm_test
-echo 1 | sudo tee /sys/power/pm_debug_messages
-echo 1 | sudo tee /sys/power/pm_print_times
-echo 1 | sudo tee /proc/sys/kernel/sysrq
+# Set kernel parameters for debugging suspend/resume issues.
+
+echo none | sudo tee /sys/power/pm_test >/dev/null
+echo 1 | sudo tee /sys/power/pm_debug_messages >/dev/null
+echo 1 | sudo tee /sys/power/pm_print_times >/dev/null
+echo 1 | sudo tee /proc/sys/kernel/sysrq >/dev/null

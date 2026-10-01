@@ -302,8 +302,12 @@ ccflags-y += -DNX_TXQ_CNT=4
 endif
 
 # For old kernel (<=3.19)
-ifeq ($(shell test $(VERSION) -lt 4 -a "$(CONFIG_VENDOR_RWNX)" = y ; echo $$?),0)
+# VERSION is supplied by Kbuild, but is unset when this Makefile is invoked
+# directly (for example, "make clean"). Only evaluate the comparison when set.
+ifneq ($(strip $(VERSION)),)
+ifeq ($(shell test "$(VERSION)" -lt 4 -a "$(CONFIG_VENDOR_RWNX)" = y; echo $?),0)
 ccflags-y += -DCONFIG_VENDOR_RWNX_VHT_NO80
+endif
 endif
 
 ccflags-$(CONFIG_RX_REORDER) += -DAICWF_RX_REORDER

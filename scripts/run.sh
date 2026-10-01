@@ -12,14 +12,16 @@ bash "${SCRIPT_DIR}/pre.sh"
 bash "${SCRIPT_DIR}/kernel.sh"
 bash "${SCRIPT_DIR}/netconsole.sh"
 
-sudo modprobe cfg80211
-
-# Do not accidentally test a previously loaded copy of the driver.
+# Always test the exact locally built module.
 if lsmod | grep -q '^aic8800D80_fdrv'; then
-    echo "ERROR: aic8800D80_fdrv is already loaded. Refusing to test a potentially stale module." >&2
-    exit 1
+    sudo modprobe -r aic8800D80_fdrv
 fi
 
+sudo modprobe cfg80211
 sudo insmod "${DRIVER_DIR}/aic8800D80_fdrv.ko"
+
+# Keep NetworkManager running for wired netconsole, but isolate the AIC WiFi interface.
+sudo nmcli device disconnect wlp5s0 >/dev/null
+sudo nmcli device set wlp5s0 managed no
 
 bash "${SCRIPT_DIR}/check.sh"

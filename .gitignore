@@ -1,9 +1,18 @@
 # Kernel module build artifacts
 *.o
 *.ko
+*.order
+*.symvers
+*.o.d
+*.o.cmd
+*.ko.cmd
+*.mod
+*.mod.c
+*.mod.cmd
+*.symvers.cmd
+*.order.cmd
 *.o.*
 *.mod.*
-*.mod
 
 modules.*
 Module.*

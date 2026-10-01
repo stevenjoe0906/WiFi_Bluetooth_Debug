@@ -13,5 +13,4 @@ cat /sys/power/pm_print_times
 cat /proc/sys/kernel/sysrq
 
 echo '<6>NETCONSOLE_INFO_TEST' | sudo tee /dev/kmsg
-
 echo '<0>NETCONSOLE_EMERG_TEST' | sudo tee /dev/kmsg

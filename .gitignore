@@ -26,3 +26,5 @@ Module.*
 
 .vimrc
 .swp
+
+.env.local

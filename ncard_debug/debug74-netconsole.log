@@ -1,0 +1,647 @@
+[   82.922567] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_disconnect()
+[   82.922589] AICWFDBG(LOGINFO)	rwnx_cfg80211_disconnect drv_vif_index:0 disconnect reason:3 
+[   82.922609] AICWFDBG(LOGTRACE)	>>> rwnx_send_sm_disconnect_req()
+[   82.922649] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.923044] AICWFDBG(LOGTRACE)	>>> rwnx_rx_me_tx_credits_update_ind()
+[   82.922625] AICWFDBG(LOGTRACE)	rwnx_send_msg (6148)SM_DISCONNECT_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.923450] AICWFDBG(LOGTRACE)	>>> rwnx_rx_sm_disconnect_ind()
+[   82.923490] reord_mac:ec,1a,c3,7,72,9a
+[   82.923479] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.923474] deinit:macaddr:ec,1a,c3,7,72,9a
+[   82.923522] aic8800D80_fdrv 0000:05:00.0: TXQ[65535]: 30 skb still pushed to the FW
+[   82.923522] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[   82.923637] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.923525] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[   82.923606] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.923714] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.923749] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[   82.923735] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[   82.923762] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.923784] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.923862] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.923885] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[   82.923900] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[   82.923913] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.923935] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.923974] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.923992] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[   82.924006] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[   82.924041] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.924019] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.924178] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[   82.924158] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.924192] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[   82.924206] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.924228] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.924325] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.924359] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[   82.924373] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.924395] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.924488] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.924556] get_txpwr_max:txpwr_max:18 
+[   82.924346] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[   82.924623] AICWFDBG(LOGTRACE)	>>> rwnx_send_cfg_rssi_req()
+[   82.924639] AICWFDBG(LOGTRACE)	rwnx_send_msg (134)MM_CFG_RSSI_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.924682] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.924886] get_txpwr_max:txpwr_max:18 
+[   82.924763] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.925055] get_txpwr_max:txpwr_max:18 
+[   82.925128] get_txpwr_max:txpwr_max:18 
+[   82.925377] get_txpwr_max:txpwr_max:18 
+[   82.925179] get_txpwr_max:txpwr_max:18 
+[   82.925563] aic8800D80_fdrv 0000:05:00.0 wlp5s0: CLOSE
+[   82.925534] AICWFDBG(LOGTRACE)	>>> rwnx_close()
+[   82.925578] AICWFDBG(LOGTRACE)	>>> rwnx_send_remove_if()
+[   82.925605] AICWFDBG(LOGTRACE)	rwnx_send_msg (9)MM_REMOVE_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.925717] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.925656] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.927211] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.927890] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.926465] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[   82.929168] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.929855] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[   82.930582] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[   82.931988] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.931304] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.932848] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.933574] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[   82.934290] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.934971] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.935776] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.936614] get_txpwr_max:txpwr_max:18 
+[   82.936806] AICWFDBG(LOGTRACE)	rwnx_set_mac_address enter 
+[   82.938021] AICWFDBG(LOGINFO)	rwnx_set_mac_address set C2:EB:86:FE:FB:55
+[   82.938951] AICWFDBG(LOGTRACE)	>>> rwnx_open()
+[   82.939694] AICWFDBG(LOGTRACE)	>>> rwnx_send_start()
+[   82.940411] AICWFDBG(LOGTRACE)	rwnx_send_msg (3)MM_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.941114] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.942903] AICWFDBG(LOGTRACE)	>>> rwnx_send_coex_req()
+[   82.942235] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.943635] AICWFDBG(LOGTRACE)	rwnx_send_msg (102)MM_SET_COEX_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.944360] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.945135] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.945836] AICWFDBG(LOGTRACE)	>>> rwnx_send_add_if()
+[   82.946534] AICWFDBG(LOGTRACE)	rwnx_send_msg (7)MM_ADD_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.947251] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.947988] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.957014] AICWFDBG(LOGTRACE)	>>> rwnx_close()
+[   82.957817] aic8800D80_fdrv 0000:05:00.0 wlp5s0: CLOSE
+[   82.958588] AICWFDBG(LOGTRACE)	>>> rwnx_send_remove_if()
+[   82.959329] AICWFDBG(LOGTRACE)	rwnx_send_msg (9)MM_REMOVE_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.960027] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.960802] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.961497] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[   82.962259] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.962990] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.964236] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.964922] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[   82.965616] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[   82.966310] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.967022] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.967852] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.968558] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[   82.969260] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.969974] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.970782] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.971777] get_txpwr_max:txpwr_max:18 
+[   82.971894] AICWFDBG(LOGTRACE)	rwnx_set_mac_address enter 
+[   82.973196] AICWFDBG(LOGINFO)	rwnx_set_mac_address set EC:1A:C3:07:72:9A
+[   82.973983] AICWFDBG(LOGTRACE)	>>> rwnx_open()
+[   82.974691] AICWFDBG(LOGTRACE)	>>> rwnx_send_start()
+[   82.975387] AICWFDBG(LOGTRACE)	rwnx_send_msg (3)MM_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.976095] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.977246] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.977946] AICWFDBG(LOGTRACE)	>>> rwnx_send_coex_req()
+[   82.978653] AICWFDBG(LOGTRACE)	rwnx_send_msg (102)MM_SET_COEX_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.979381] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.980186] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.980924] AICWFDBG(LOGTRACE)	>>> rwnx_send_add_if()
+[   82.981663] AICWFDBG(LOGTRACE)	rwnx_send_msg (7)MM_ADD_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.983231] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.982411] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.984023] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+[   82.984795] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+[   82.985535] AICWFDBG(LOGTRACE)	rwnx_send_msg (4104)SCANU_VENDOR_IE_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.986284] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.987070] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.987843] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[   82.989455] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:0000000026140365 
+[   82.988621] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:0000000026140365 
+[   82.991543] get_txpwr_max:txpwr_max:18 
+[   82.990319] get_txpwr_max:txpwr_max:18 
+[   82.998231] get_txpwr_max:txpwr_max:18 
+[   82.998973] rwnx_cfgp2p_stop_p2p_device
+[   82.999702] Exit. P2P interface stopped
+[   83.000457] AICWFDBG(LOGINFO)	del_iface: 00000000a42d1c3c, 9b
+[   83.001179] get_txpwr_max:txpwr_max:18 
+[   83.001964] get_txpwr_max:txpwr_max:18 
+[   83.015454] PM: suspend entry (deep)
+[   83.016371] get_txpwr_max:txpwr_max:18 
+[   83.029869] Filesystems sync: 0.013 seconds
+[   83.031980] Freezing user space processes
+[   83.033090] Freezing user space processes completed (elapsed 0.001 seconds)
+[   83.033094] OOM killer disabled.
+[   83.033095] Freezing remaining freezable tasks
+[   83.034082] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[   83.151276] GFP mask restricted
+[   83.152085] snd_hda_codec_intelhdmi hdaudioC1D2: PM: calling hda_codec_pm_suspend [snd_hda_codec] @ 143, parent: 0000:00:1f.3
+[   83.152333] rfkill rfkill1: PM: calling rfkill_suspend [rfkill] @ 1465, parent: phy0
+[   83.152422] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend @ 138, parent: pci0000:00
+[   83.152486] rfkill rfkill1: PM: rfkill_suspend [rfkill] returned 0 after 0 usecs
+[   83.152606] skl_uncore 0000:00:00.0: PM: pci_pm_suspend returned 0 after 5 usecs
+[   83.152687] rfkill rfkill0: PM: calling rfkill_suspend [rfkill] @ 1465, parent: hci0
+[   83.152790] usb usb4: PM: calling usb_dev_suspend @ 141, parent: 0000:04:00.0
+[   83.153046] input input24: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.152855] rfkill rfkill0: PM: rfkill_suspend [rfkill] returned 0 after 0 usecs
+[   83.153085] usb 1-12: PM: calling usb_dev_suspend @ 140, parent: usb1
+[   83.153153] input input24: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.153154] snd_hda_codec_intelhdmi hdaudioC1D2: PM: hda_codec_pm_suspend [snd_hda_codec] returned 0 after 842 usecs
+[   83.153285] usb usb2: PM: calling usb_dev_suspend @ 1474, parent: 0000:00:14.0
+[   83.153314] input input23: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.153312] usb usb3: PM: calling usb_dev_suspend @ 138, parent: 0000:04:00.0
+[   83.153439] usb usb3: PM: usb_dev_suspend returned 0 after 100 usecs
+[   83.153516] input input23: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.153528] scsi host5: PM: calling scsi_bus_suspend @ 1476, parent: ata6
+[   83.153550] scsi host5: PM: scsi_bus_suspend returned 0 after 0 usecs
+[   83.153555] usb 1-12: PM: usb_dev_suspend returned 0 after 316 usecs
+[   83.153567] scsi host2: PM: calling scsi_bus_suspend @ 1476, parent: ata3
+[   83.153579] scsi host2: PM: scsi_bus_suspend returned 0 after 0 usecs
+[   83.153853] scsi host4: PM: calling scsi_bus_suspend @ 1478, parent: ata5
+[   83.153943] input input22: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.154105] input input22: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.154084] scsi host3: PM: calling scsi_bus_suspend @ 1479, parent: ata4
+[   83.154024] scsi host4: PM: scsi_bus_suspend returned 0 after 0 usecs
+[   83.154105] scsi host3: PM: scsi_bus_suspend returned 0 after 0 usecs
+[   83.154118] input input21: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.154128] input input21: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.154140] input input20: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.154149] input input20: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.154160] input input19: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.154170] input input19: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.154182] input input18: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.154198] scsi host1: PM: calling scsi_bus_suspend @ 1478, parent: ata2
+[   83.154192] input input18: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.154212] scsi host1: PM: scsi_bus_suspend returned 0 after 0 usecs
+[   83.154807] input input17: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.154225] scsi host0: PM: calling scsi_bus_suspend @ 1478, parent: ata1
+[   83.154235] scsi host0: PM: scsi_bus_suspend returned 0 after 0 usecs
+[   83.154282] ieee80211 phy0: PM: calling wiphy_suspend [cfg80211] @ 1479, parent: 0000:05:00.0
+[   83.154503] input input17: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.154587] ieee80211 phy0: PM: wiphy_suspend [cfg80211] returned 0 after 5 usecs
+[   83.154942] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend @ 139, parent: 0000:00:1c.7
+[   83.154969] input input16: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.155053] AICPM DEBUG52: dev_pm suspend wrapper
+[   83.155141] input input16: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.155381] AICPM S04 vif loop done
+[   83.155222] AICPM S01 ENTER
+[   83.155306] input input15: PM: calling input_dev_suspend @ 1465, parent: card1
+[   83.155459] input input15: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.155531] AICPM S13 set pci_suspending
+[   83.155613] sound pcmC1D8p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.155682] AICPM S14 before cb_lock
+[   83.155780] sound pcmC1D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 1 usecs
+[   83.156030] AICPM S16 before cfg80211_scan_done
+[   83.156049] sound pcmC1D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.155944] sound pcmC1D7p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.156067] AICPM S17 after cfg80211_scan_done
+[   83.155858] AICPM S15 cb_lock acquired
+[   83.156078] sound pcmC1D3p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.156093] AICPM S18 cb_lock released
+[   83.156101] sound pcmC1D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.156116] AICPM S19 before pci_save_state
+[   83.156176] AICPM S20 pci_save_state ret=0
+[   83.156126] sound pcmC1D2c: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.193956] port serial8250:0.16: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193974] port serial8250:0.16: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193982] port serial8250:0.15: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.156192] sound pcmC1D2c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.193986] port serial8250:0.14: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194013] port serial8250:0.13: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194005] port serial8250:0.14: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193978] port serial8250:0.15: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194009] port serial8250:0.13: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.156201] AICPM S21 before pci_disable_device
+[   83.194017] port serial8250:0.12: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194021] port serial8250:0.12: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194029] port serial8250:0.11: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.156219] sound pcmC1D1p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.194025] port serial8250:0.11: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194052] port serial8250:0.10: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.156231] AICPM S22 after pci_disable_device
+[   83.194034] port serial8250:0.10: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194056] port serial8250:0.9: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.156246] sound pcmC1D1p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.194079] port serial8250:0.9: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194088] port serial8250:0.8: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194092] port serial8250:0.7: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194084] port serial8250:0.8: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194096] port serial8250:0.7: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194113] port serial8250:0.6: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.157049] AICPM S23 before pci_set_power_state
+[   83.194125] port serial8250:0.5: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194117] port serial8250:0.6: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194121] port serial8250:0.5: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194129] port serial8250:0.4: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194133] port serial8250:0.4: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194138] port serial8250:0.3: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.157146] rwnx_task pci_suspending return
+[   83.194141] port serial8250:0.3: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194146] port serial8250:0.2: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.194149] port serial8250:0.2: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194154] port serial8250:0.1: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.157872] sound pcmC1D0c: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.194157] port serial8250:0.1: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.169288] sound pcmC1D0p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card1
+[   83.168480] sound pcmC1D0c: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.170097] sound pcmC1D0p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.170898] input input14: PM: calling input_dev_suspend @ 1465, parent: acpi.video_bus.0
+[   83.170831] AICPM S24 EXIT ret=0
+[   83.170927] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend @ 136, parent: pci0000:00
+[   83.172010] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend returned 0 after 1078 usecs
+[   83.171683] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend returned 0 after 16631 usecs
+[   83.172475] input input14: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.173378] usb usb4: PM: usb_dev_suspend returned 0 after 20440 usecs
+[   83.174071] intel_rapl_msr intel_rapl_msr.0: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.174127] i915 0000:00:02.0: PM: calling pci_pm_suspend @ 14, parent: pci0000:00
+[   83.175728] platform coretemp.0: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.174193] usb usb2: PM: usb_dev_suspend returned 0 after 20759 usecs
+[   83.175725] intel_rapl_msr intel_rapl_msr.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.176933] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend returned 0 after 398 usecs
+[   83.174949] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend @ 1479, parent: 0000:00:1c.4
+[   83.177354] platform coretemp.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.177358] input input13: PM: calling input_dev_suspend @ 1465, parent: card0
+[   83.184825] input input12: PM: calling input_dev_suspend @ 1465, parent: card0
+[   83.183988] input input13: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.185659] input input12: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.187329] input input11: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.189005] input input10: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.186495] input input11: PM: calling input_dev_suspend @ 1465, parent: card0
+[   83.188167] input input10: PM: calling input_dev_suspend @ 1465, parent: card0
+[   83.189843] sound pcmC0D9p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card0
+[   83.190690] sound pcmC0D9p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.191536] sound pcmC0D8p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card0
+[   83.192384] sound pcmC0D8p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.193249] sound pcmC0D7p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card0
+[   83.193265] sound pcmC0D3p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.193273] input input9: PM: calling input_dev_suspend @ 1465, parent: eeepc-wmi
+[   83.193260] sound pcmC0D3p: PM: calling do_pcm_suspend [snd_pcm] @ 1465, parent: card0
+[   83.193255] sound pcmC0D7p: PM: do_pcm_suspend [snd_pcm] returned 0 after 0 usecs
+[   83.193276] input input9: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193279] eeepc-wmi eeepc-wmi: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.193278] eeepc-wmi eeepc-wmi: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.193283] iTCO_wdt iTCO_wdt: PM: calling platform_pm_suspend @ 1465, parent: 0000:00:1f.4
+[   83.193310] iTCO_wdt iTCO_wdt: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.193320] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend @ 1479, parent: pci0000:00
+[   83.193316] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend @ 97, parent: 0000:00:01.0
+[   83.193324] input input8: PM: calling input_dev_suspend @ 1465, parent: pcspkr
+[   83.193332] e1000e: EEE TX LPI TIMER: 00000011
+[   83.193336] input input8: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193345] mei_me 0000:00:16.0: PM: calling pci_pm_suspend @ 142, parent: pci0000:00
+[   83.193349] input input7: PM: calling input_dev_suspend @ 1465, parent: 0003:0C45:7667.0003
+[   83.193355] input input7: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193364] input input6: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193370] input input5: PM: calling input_dev_suspend @ 1465, parent: 0003:0C45:7667.0003
+[   83.193360] input input6: PM: calling input_dev_suspend @ 1465, parent: 0003:0C45:7667.0003
+[   83.193362] nvme 0000:02:00.0: PM: calling pci_pm_suspend @ 1471, parent: 0000:00:1b.0
+[   83.193375] input input5: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193381] leds input4::kana: PM: calling led_suspend @ 1465, parent: input4
+[   83.193386] leds input4::kana: PM: led_suspend returned 0 after 0 usecs
+[   83.194168] serial8250 serial8250: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194163] serial8250 serial8250: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.193390] leds input4::compose: PM: calling led_suspend @ 1465, parent: input4
+[   83.194171] port 00:00:0.0: PM: calling pm_runtime_force_suspend @ 1465, parent: 00:00:0
+[   83.194175] port 00:00:0.0: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194187] input input2: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.194183] input input2: PM: calling input_dev_suspend @ 1465, parent: LNXPWRBN:00
+[   83.193401] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend @ 141, parent: pci0000:00
+[   83.194202] input input0: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.194199] input input0: PM: calling input_dev_suspend @ 1465, parent: PNP0C0E:00
+[   83.194211] pcspkr pcspkr: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194195] input input1: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.194191] input input1: PM: calling input_dev_suspend @ 1465, parent: PNP0C0C:00
+[   83.193395] leds input4::compose: PM: led_suspend returned 0 after 0 usecs
+[   83.194250] serial 00:00: PM: calling pnp_bus_suspend @ 1465, parent: pnp0
+[   83.194228] pcspkr pcspkr: PM: platform_pm_suspend returned 0 after 13 usecs
+[   83.194536] serial 00:00: disabled
+[   83.194539] serial 00:00: PM: pnp_bus_suspend returned 0 after 284 usecs
+[   83.193418] leds input4::scrolllock: PM: calling led_suspend @ 1465, parent: input4
+[   83.194543] platform efivars.0: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194547] platform efivars.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194551] platform rtc-efi.0: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194554] platform rtc-efi.0: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.193424] leds input4::scrolllock: PM: led_suspend returned 0 after 0 usecs
+[   83.194558] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194563] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194570] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194574] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.193449] leds input4::capslock: PM: calling led_suspend @ 1465, parent: input4
+[   83.194586] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194578] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194582] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194590] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194594] acpi-fan PNP0C0B:04: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.193453] leds input4::capslock: PM: led_suspend returned 0 after 0 usecs
+[   83.194597] acpi-fan PNP0C0B:04: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194601] acpi-fan PNP0C0B:03: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194604] acpi-fan PNP0C0B:03: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194608] acpi-fan PNP0C0B:02: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.193457] leds input4::numlock: PM: calling led_suspend @ 1465, parent: input4
+[   83.193462] leds input4::numlock: PM: led_suspend returned 0 after 0 usecs
+[   83.193466] input input4: PM: calling input_dev_suspend @ 1465, parent: 0003:0C45:7667.0002
+[   83.193472] input input4: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193505] input input3: PM: input_dev_suspend returned 0 after 0 usecs
+[   83.193532] alarmtimer alarmtimer.0.auto: PM: calling platform_pm_suspend @ 1465, parent: rtc0
+[   83.193499] input input3: PM: calling input_dev_suspend @ 1465, parent: 0003:093A:2510.0001
+[   83.193552] alarmtimer alarmtimer.0.auto: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.193575] rtc rtc0: PM: calling rtc_suspend @ 1465, parent: PNP0B00:00
+[   83.193580] rtc rtc0: PM: rtc_suspend returned 0 after 0 usecs
+[   83.193531] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend returned 0 after 111 usecs
+[   83.193612] port serial8250:0.31: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193642] usb 1-9: PM: calling usb_dev_suspend @ 137, parent: usb1
+[   83.193638] port serial8250:0.31: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193644] port serial8250:0.30: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193642]  ata4: PM: calling ata_port_pm_suspend @ 1487, parent: 0000:00:17.0
+[   83.193642] usb 1-10: PM: calling usb_dev_suspend @ 12, parent: usb1
+[   83.193642]  ata5: PM: calling ata_port_pm_suspend @ 1484, parent: 0000:00:17.0
+[   83.193642]  ata6: PM: calling ata_port_pm_suspend @ 1482, parent: 0000:00:17.0
+[   83.193665] port serial8250:0.30: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193669] port serial8250:0.29: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193669]  ata2: PM: calling ata_port_pm_suspend @ 1485, parent: 0000:00:17.0
+[   83.193670]  ata3: PM: calling ata_port_pm_suspend @ 1483, parent: 0000:00:17.0
+[   83.193670]  ata1: PM: calling ata_port_pm_suspend @ 1486, parent: 0000:00:17.0
+[   83.193672] port serial8250:0.29: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193704] port serial8250:0.28: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193728] port serial8250:0.27: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193710] port serial8250:0.27: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193675] port serial8250:0.28: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193747] port serial8250:0.26: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193752] port serial8250:0.26: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193758] port serial8250:0.25: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193763] port serial8250:0.25: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193768] port serial8250:0.24: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193790] port serial8250:0.24: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193796] port serial8250:0.23: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193817] port serial8250:0.22: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193795] usb 1-9: PM: usb_dev_suspend returned 0 after 126 usecs
+[   83.193877] port serial8250:0.21: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193822] port serial8250:0.22: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193810] port serial8250:0.23: PM: pm_runtime_force_suspend returned 0 after 3 usecs
+[   83.193881] port serial8250:0.21: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193877]  ata4: PM: ata_port_pm_suspend returned 0 after 211 usecs
+[   83.193904] port serial8250:0.20: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193925] port serial8250:0.20: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193930] port serial8250:0.19: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193931]  ata6: PM: ata_port_pm_suspend returned 0 after 250 usecs
+[   83.193933] mei_me 0000:00:16.0: PM: pci_pm_suspend returned 0 after 581 usecs
+[   83.193935]  ata5: PM: ata_port_pm_suspend returned 0 after 268 usecs
+[   83.193939] port serial8250:0.18: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193947]  ata1: PM: ata_port_pm_suspend returned 0 after 271 usecs
+[   83.193936] port serial8250:0.19: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193952] port serial8250:0.17: PM: calling pm_runtime_force_suspend @ 1465, parent: serial8250:0
+[   83.193947] port serial8250:0.18: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.193954] port serial8250:0.17: PM: pm_runtime_force_suspend returned 0 after 0 usecs
+[   83.194611] acpi-fan PNP0C0B:02: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194615] acpi-fan PNP0C0B:01: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194618] acpi-fan PNP0C0B:01: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194621] acpi-fan PNP0C0B:00: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194625] acpi-fan PNP0C0B:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194635] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194628] platform INT340E:00: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194632] platform INT340E:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194639] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194648] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194643] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194652] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194660] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194664] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194656] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194668] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend @ 1465, parent: platform
+[   83.194684] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend @ 1465, parent: 0000:00:1f.0
+[   83.194688] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194672] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194676] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend @ 1465, parent: pci0000:00
+[   83.194680] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194693] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend @ 1465, parent: 0000:00:1f.0
+[   83.194835] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend returned 0 after 121 usecs
+[   83.194843] platform PNP0C04:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194839] platform PNP0C04:00: PM: calling platform_pm_suspend @ 1465, parent: 0000:00:1f.0
+[   83.194857] platform INT0800:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194853] platform INT0800:00: PM: calling platform_pm_suspend @ 1465, parent: 0000:00:1f.0
+[   83.194850] platform PNP0103:00: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194846] platform PNP0103:00: PM: calling platform_pm_suspend @ 1465, parent: 0000:00:1f.0
+[   83.194888] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend @ 1476, parent: pci0000:00
+[   83.194865] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend returned 0 after 0 usecs
+[   83.194860] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend @ 1465, parent: 0000:00:1f.0
+[   83.194889] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend @ 140, parent: pci0000:00
+[   83.194891] platform acpi-cpufreq: PM: calling platform_pm_suspend @ 1465, parent: platform
+[   83.194892] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend @ 1478, parent: pci0000:00
+[   83.194891] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend @ 138, parent: pci0000:00
+[   83.194894] platform acpi-cpufreq: PM: platform_pm_suspend returned 0 after 0 usecs
+[   83.194893] pci 0000:00:1f.2: PM: calling pci_pm_suspend @ 1484, parent: pci0000:00
+[   83.194895] pci 0000:00:1f.0: PM: calling pci_pm_suspend @ 1486, parent: pci0000:00
+[   83.194896] pci 0000:00:1f.2: PM: pci_pm_suspend returned 0 after 0 usecs
+[   83.194902] pcieport 0000:00:1c.0: PM: pci_pm_suspend returned 0 after 7 usecs
+[   83.194903] pcieport 0000:00:1d.0: PM: pci_pm_suspend returned 0 after 5 usecs
+[   83.194905] pcieport 0000:00:1c.7: PM: pci_pm_suspend returned 0 after 10 usecs
+[   83.194902] pci 0000:00:1f.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[   83.194905] pcieport 0000:00:1c.4: PM: pci_pm_suspend returned 0 after 10 usecs
+[   83.194965]  ata2: PM: ata_port_pm_suspend returned 0 after 1285 usecs
+[   83.194969] regulator regulator.0: PM: calling regulator_suspend @ 1465, parent: reg-dummy
+[   83.194974] regulator regulator.0: PM: regulator_suspend returned 0 after 0 usecs
+[   83.195068] ahci 0000:00:17.0: PM: pci_pm_suspend returned 0 after 2 usecs
+[   83.216134] usb 1-10: PM: usb_dev_suspend returned 0 after 22467 usecs
+[   83.195024]  ata3: PM: ata_port_pm_suspend returned 0 after 1349 usecs
+[   83.195056] ahci 0000:00:17.0: PM: calling pci_pm_suspend @ 1487, parent: pci0000:00
+[   83.216162] usb usb1: PM: calling usb_dev_suspend @ 1475, parent: 0000:00:14.0
+[   83.221132] pci 0000:01:00.0: PM: calling pci_pm_suspend @ 142, parent: 0000:00:01.0
+[   83.221093] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend returned 0 after 27773 usecs
+[   83.221139] pci 0000:01:00.0: PM: pci_pm_suspend returned 0 after 0 usecs
+[   83.221148] pcieport 0000:00:01.0: PM: calling pci_pm_suspend @ 1480, parent: pci0000:00
+[   83.222249] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend @ 1477, parent: pci0000:00
+[   83.222212] nvme 0000:02:00.0: PM: pci_pm_suspend returned 0 after 28844 usecs
+[   83.221156] pcieport 0000:00:01.0: PM: pci_pm_suspend returned 0 after 1 usecs
+[   83.222258] pcieport 0000:00:1b.0: PM: pci_pm_suspend returned 0 after 3 usecs
+[   83.226355] usb usb1: PM: usb_dev_suspend returned 0 after 10186 usecs
+[   83.226393] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend @ 1474, parent: pci0000:00
+[   83.226529] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend returned 0 after 130 usecs
+[   83.244068] e1000e 0000:00:1f.6: PM: pci_pm_suspend returned 0 after 50741 usecs
+[   83.295150] i915 0000:00:02.0: PM: pci_pm_suspend returned 0 after 121021 usecs
+[   83.295199] PM: suspend of devices complete after 143.871 msecs
+[   83.295206] PM: start suspend of devices complete after 155.292 msecs
+[   83.295380] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend_late @ 1475, parent: pci0000:00
+[   83.295390] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend_late @ 1481, parent: 0000:00:1c.7
+[   83.295392] skl_uncore 0000:00:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295404] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend_late returned 0 after 5 usecs
+[   83.295398] AICPM DEBUG52: suspend_late
+[   83.295449] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend_late @ 1471, parent: pci0000:00
+[   83.295461] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend_late @ 1479, parent: 0000:00:01.0
+[   83.295458] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295472] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295494] i915 0000:00:02.0: PM: calling pci_pm_suspend_late @ 14, parent: pci0000:00
+[   83.295495] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295500] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295517] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295512] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295532] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295527] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295522] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295537] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295544] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295554] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295549] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295562] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend_late returned 0 after 3 usecs
+[   83.295572] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295567] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295582] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295577] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295584] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend_late @ 1486, parent: pci0000:00
+[   83.295586] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: platform
+[   83.295589] e1000e 0000:00:1f.6: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295595] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295602] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: pci0000:00
+[   83.295607] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295610] mei_me 0000:00:16.0: PM: calling pci_pm_suspend_late @ 1476, parent: pci0000:00
+[   83.295614] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295612] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: 0000:00:1f.0
+[   83.295626] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: 0000:00:1f.0
+[   83.295620] mei_me 0000:00:16.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295630] nvme 0000:02:00.0: PM: calling pci_pm_suspend_late @ 1476, parent: 0000:00:1b.0
+[   83.295636] nvme 0000:02:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295632] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295641] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend_late @ 1465, parent: 0000:00:1f.0
+[   83.295635] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend_late @ 1486, parent: pci0000:00
+[   83.295642] pci 0000:01:00.0: PM: calling pci_pm_suspend_late @ 1476, parent: 0000:00:01.0
+[   83.295645] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend_late returned 0 after 0 usecs
+[   83.295649] pci 0000:01:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295645] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend_late @ 142, parent: 0000:00:1c.4
+[   83.295646] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295649] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295650] ahci 0000:00:17.0: PM: calling pci_pm_suspend_late @ 1480, parent: pci0000:00
+[   83.295659] pci 0000:00:1f.0: PM: calling pci_pm_suspend_late @ 140, parent: pci0000:00
+[   83.295661] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend_late @ 1487, parent: pci0000:00
+[   83.295665] pcieport 0000:00:1d.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295662] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend_late @ 1475, parent: pci0000:00
+[   83.295665] pcieport 0000:00:01.0: PM: calling pci_pm_suspend_late @ 12, parent: pci0000:00
+[   83.295664] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend_late @ 1483, parent: pci0000:00
+[   83.295664] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend_late @ 1479, parent: pci0000:00
+[   83.295666] pcieport 0000:00:1c.4: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295668] pcieport 0000:00:01.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295665] ahci 0000:00:17.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295669] pci 0000:00:1f.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295669] pci 0000:00:1f.2: PM: calling pci_pm_suspend_late @ 1476, parent: pci0000:00
+[   83.295671] pcieport 0000:00:1c.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295672] pci 0000:00:1f.2: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295671] pcieport 0000:00:1c.7: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295690] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend_late @ 1477, parent: pci0000:00
+[   83.295679] pcieport 0000:00:1b.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.295672] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend_late @ 1485, parent: pci0000:00
+[   83.295727] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend_late returned 0 after 0 usecs
+[   83.296364] PM: late suspend of devices complete after 1.152 msecs
+[   83.296317] i915 0000:00:02.0: PM: pci_pm_suspend_late returned 0 after 813 usecs
+[   83.296624] skl_uncore 0000:00:00.0: PM: calling pci_pm_suspend_noirq @ 1483, parent: pci0000:00
+[   83.296644] aic8800D80_fdrv 0000:05:00.0: PM: calling pci_pm_suspend_noirq @ 1477, parent: 0000:00:1c.7
+[   83.296644] skl_uncore 0000:00:00.0: PM: pci_pm_suspend_noirq returned 0 after 8 usecs
+[   83.296649] snd_hda_intel 0000:00:1f.3: PM: calling pci_pm_suspend_noirq @ 97, parent: pci0000:00
+[   83.296657] aic8800D80_fdrv 0000:05:00.0: PM: pci_pm_suspend_noirq returned 0 after 0 usecs
+[   83.296665] snd_hda_intel 0000:01:00.1: PM: calling pci_pm_suspend_noirq @ 14, parent: 0000:00:01.0
+[   83.296669] iTCO_wdt iTCO_wdt: PM: calling iTCO_wdt_suspend_noirq [iTCO_wdt] @ 1465, parent: 0000:00:1f.4
+[   83.296679] iTCO_wdt iTCO_wdt: PM: iTCO_wdt_suspend_noirq [iTCO_wdt] returned 0 after 0 usecs
+[   83.296685] xhci_hcd 0000:04:00.0: PM: calling pci_pm_suspend_noirq @ 1486, parent: 0000:00:1c.4
+[   83.296752] acpi-button LNXPWRBN:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296760] acpi-button LNXPWRBN:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296762] e1000e 0000:00:1f.6: PM: calling pci_pm_suspend_noirq @ 1478, parent: pci0000:00
+[   83.296768] acpi-wmi PNP0C14:02: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296787] acpi-thermal LNXTHERM:01: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296793] acpi-thermal LNXTHERM:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296793] mei_me 0000:00:16.0: PM: calling pci_pm_suspend_noirq @ 1473, parent: pci0000:00
+[   83.296775] acpi-wmi PNP0C14:02: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296781] acpi-thermal LNXTHERM:01: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296796] acpi-thermal LNXTHERM:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296798] nvme 0000:02:00.0: PM: calling pci_pm_suspend_noirq @ 141, parent: 0000:00:1b.0
+[   83.296801] acpi-button PNP0C0C:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296804] acpi-button PNP0C0C:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296807] i801_smbus 0000:00:1f.4: PM: calling pci_pm_suspend_noirq @ 1482, parent: pci0000:00
+[   83.296811] ahci 0000:00:17.0: PM: calling pci_pm_suspend_noirq @ 1481, parent: pci0000:00
+[   83.296830] intel_pmc_core INT33A1:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296834] acpi-wmi PNP0C14:01: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296824] intel_pmc_core INT33A1:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296843] acpi-wmi PNP0C14:01: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296829] xhci_hcd 0000:00:14.0: PM: calling pci_pm_suspend_noirq @ 1484, parent: pci0000:00
+[   83.296849] acpi-button PNP0C0E:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296855] acpi-button PNP0C0E:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296861] processor_aggregator ACPI000C:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: platform
+[   83.296867] processor_aggregator ACPI000C:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296873] acpi-wmi PNP0C14:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: pci0000:00
+[   83.296879] acpi-wmi PNP0C14:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296885] intel_oc_wdt INT3F0D:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: 0000:00:1f.0
+[   83.296891] intel_oc_wdt INT3F0D:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296898] rtc_cmos PNP0B00:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: 0000:00:1f.0
+[   83.296917] ACPI: EC: interrupt blocked
+[   83.296904] rtc_cmos PNP0B00:00: PM: acpi_subsys_suspend_noirq returned 0 after 0 usecs
+[   83.296931] pci 0000:00:1f.0: PM: calling pci_pm_suspend_noirq @ 1479, parent: pci0000:00
+[   83.296911] acpi-ec PNP0C09:00: PM: calling acpi_subsys_suspend_noirq @ 1465, parent: 0000:00:1f.0
+[   83.296931] pcieport 0000:00:1c.7: PM: calling pci_pm_suspend_noirq @ 140, parent: pci0000:00
+[   83.296920] acpi-ec PNP0C09:00: PM: acpi_subsys_suspend_noirq returned 0 after 2 usecs
+[   83.296951] pcieport 0000:00:1d.0: PM: calling pci_pm_suspend_noirq @ 12, parent: pci0000:00
+[   83.296935] pcieport 0000:00:1c.0: PM: calling pci_pm_suspend_noirq @ 142, parent: pci0000:00
+[   83.296962] i801_smbus 0000:00:1f.4: PM: pci_pm_suspend_noirq returned 0 after 152 usecs
+[   83.297075] pci 0000:00:1f.2: PM: calling pci_pm_suspend_noirq @ 1487, parent: pci0000:00
+[   83.297180] pci 0000:00:1f.0: PM: pci_pm_suspend_noirq returned 0 after 245 usecs
+[   83.297263] pcieport 0000:00:1c.0: PM: pci_pm_suspend_noirq returned 0 after 318 usecs
+[   83.297265] pcieport 0000:00:1d.0: PM: pci_pm_suspend_noirq returned 0 after 305 usecs
+[   83.297253] pci 0000:00:1f.2: PM: pci_pm_suspend_noirq returned 0 after 168 usecs
+[   83.308201] xhci_hcd 0000:04:00.0: PM: pci_pm_suspend_noirq returned 0 after 11508 usecs
+[   83.308209] mei_me 0000:00:16.0: PM: pci_pm_suspend_noirq returned 0 after 11402 usecs
+[   83.308258] pcieport 0000:00:1c.4: PM: calling pci_pm_suspend_noirq @ 1477, parent: pci0000:00
+[   83.308259] e1000e 0000:00:1f.6: PM: pci_pm_suspend_noirq returned 0 after 11486 usecs
+[   83.308531] snd_hda_intel 0000:00:1f.3: PM: pci_pm_suspend_noirq returned 0 after 11873 usecs
+[   83.308577] i915 0000:00:02.0: PM: calling pci_pm_suspend_noirq @ 1485, parent: pci0000:00
+[   83.309133] ahci 0000:00:17.0: PM: pci_pm_suspend_noirq returned 0 after 12314 usecs
+[   83.309223] pcieport 0000:00:1b.0: PM: calling pci_pm_suspend_noirq @ 1475, parent: pci0000:00
+[   83.309483] pcieport 0000:00:1c.7: PM: pci_pm_suspend_noirq returned 0 after 12542 usecs
+[   83.310194] xhci_hcd 0000:00:14.0: PM: pci_pm_suspend_noirq returned 0 after 13355 usecs
+[   83.309173] nvme 0000:02:00.0: PM: pci_pm_suspend_noirq returned 0 after 12362 usecs
+[   83.320805] snd_hda_intel 0000:01:00.1: PM: pci_pm_suspend_noirq returned 0 after 24131 usecs
+[   83.320649] i915 0000:00:02.0: PM: pci_pm_suspend_noirq returned 0 after 12057 usecs
+[   83.320555] pcieport 0000:00:1c.4: PM: pci_pm_suspend_noirq returned 0 after 12278 usecs
+[   83.320863] pci 0000:01:00.0: PM: calling pci_pm_suspend_noirq @ 1482, parent: 0000:00:01.0
+[   83.320927] pci 0000:01:00.0: PM: pci_pm_suspend_noirq returned 0 after 45 usecs
+[   83.320974] pcieport 0000:00:01.0: PM: calling pci_pm_suspend_noirq @ 1483, parent: pci0000:00
+[  150.455802] efivarfs: finished resyncing variable state
+[  150.456640] random: crng reseeded on system resumption
+[  150.479963] usb 1-12: new high-speed USB device number 6 using xhci_hcd
+[  150.531930] PM: suspend exit
+[  150.868718] get_txpwr_max:txpwr_max:18 
+[  150.873832] get_txpwr_max:txpwr_max:18 
+[  150.877209] get_txpwr_max:txpwr_max:18 
+[  150.880445] get_txpwr_max:txpwr_max:18 
+[  150.883973] get_txpwr_max:txpwr_max:18 
+[  150.891105] get_txpwr_max:txpwr_max:18 
+[  150.887128] get_txpwr_max:txpwr_max:18 
+[  150.894410] get_txpwr_max:txpwr_max:18 
+[  150.909442] rwnx_virtual_interface_add: 10, p2p-dev-wlp5s0
+[  150.912447] rwnx_virtual_interface_add, ifname=p2p-dev-wlp5s0, wdev=00000000ebac9d27, vif_idx=1
+[  150.915485] p2p dev addr=ec 1a c3 7 72 9b
+[  150.918497] get_txpwr_max:txpwr_max:18 
+[  150.921501] get_txpwr_max:txpwr_max:18 
+[  150.932090] get_txpwr_max:txpwr_max:18 
+[  150.932755] get_txpwr_max:txpwr_max:18 
+[  150.933431] get_txpwr_max:txpwr_max:18 
+[  150.934097] get_txpwr_max:txpwr_max:18 
+[  150.934857] get_txpwr_max:txpwr_max:18 
+[  150.935446] get_txpwr_max:txpwr_max:18 
+[  150.936072] get_txpwr_max:txpwr_max:18 
+[  150.936650] P2P interface started
+[  150.940042] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+[  150.940658] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+[  150.941218] AICWFDBG(LOGTRACE)	rwnx_send_msg (4104)SCANU_VENDOR_IE_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  150.941787] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+[  150.942352] pcie_err:<rwnx_send_msg,346>: bus is down
+[  150.942913] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  150.943528] AICWFDBG(LOGTRACE)	>>> rwnx_msg_free()
+[  150.944095] pcie_err:<rwnx_send_msg,346>: bus is down
+[  152.363228] e1000e 0000:00:1f.6 enp0s31f6: NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx
+[  155.866043] usb 1-12: device descriptor read/64, error -110
+[  171.737955] usb 1-12: device descriptor read/64, error -110
+[  171.953924] usb 1-12: new high-speed USB device number 7 using xhci_hcd
+[  177.370056] usb 1-12: device descriptor read/64, error -110

@@ -1694,14 +1694,28 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
 static int aicwf_pcie_pm_resume(struct device *dev)
 {
-    struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
-    u32 val;
+    struct pci_dev *pdev = to_pci_dev(dev);
+    u16 vendor = 0xffff;
+    u16 device = 0xffff;
+    u16 command = 0xffff;
+    u32 bar0 = 0xffffffff;
+    int ret_vendor;
+    int ret_device;
+    int ret_command;
+    int ret_bar0;
 
-    pr_emerg("AICPM DEBUG60: resume ENTER\n");
-    pr_emerg("AICPM DEBUG60: before valid SHRM MMIO read\n");
-    val = readl(pcidev->emb_shrm);
-    pr_emerg("AICPM DEBUG60: after valid SHRM MMIO read val=%08x\n", val);
-    pr_emerg("AICPM DEBUG60: resume EXIT\n");
+    pr_emerg("AICPM DEBUG61: resume ENTER -- config space only\n");
+
+    ret_vendor = pci_read_config_word(pdev, PCI_VENDOR_ID, &vendor);
+    ret_device = pci_read_config_word(pdev, PCI_DEVICE_ID, &device);
+    ret_command = pci_read_config_word(pdev, PCI_COMMAND, &command);
+    ret_bar0 = pci_read_config_dword(pdev, PCI_BASE_ADDRESS_0, &bar0);
+
+    pr_emerg("AICPM DEBUG61: cfg ret vendor=%d device=%d command=%d bar0=%d\n",
+   ret_vendor, ret_device, ret_command, ret_bar0);
+    pr_emerg("AICPM DEBUG61: cfg vendor=%04x device=%04x command=%04x bar0=%08x\n",
+   vendor, device, command, bar0);
+    pr_emerg("AICPM DEBUG61: resume EXIT -- NO MMIO\n");
 
     return 0;
 }

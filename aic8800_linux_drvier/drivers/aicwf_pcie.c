@@ -1699,23 +1699,29 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     u32 val;
     int ret;
 
-    pr_emerg("AICPM DEBUG71: resume ENTER\n");
+    pr_emerg("AICPM DEBUG72: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG71: before aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG72: before aicwf_pcie_cfg\n");
     aicwf_pcie_cfg(pcidev);
-    pr_emerg("AICPM DEBUG71: after aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG72: after aicwf_pcie_cfg\n");
 
-    pr_emerg("AICPM DEBUG71: before firmware bootstrap\n");
+    pr_emerg("AICPM DEBUG72: before firmware bootstrap\n");
     ret = aicwf_resume_fw_only();
-    pr_emerg("AICPM DEBUG71: after firmware bootstrap ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG72: after firmware bootstrap ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG71: before MBOX+0x20c MMIO read\n");
-    val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG71: after MBOX+0x20c MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG72: before aicwf_sw_resume\n");
+    ret = aicwf_sw_resume();
+    pr_emerg("AICPM DEBUG72: after aicwf_sw_resume ret=%d\n", ret);
+    if (ret)
+        return ret;
 
-    pr_emerg("AICPM DEBUG71: resume EXIT\n");
+    pr_emerg("AICPM DEBUG72: before MBOX+0x20c MMIO read\n");
+    val = readl(pcidev->emb_mbox + 0x20c);
+    pr_emerg("AICPM DEBUG72: after MBOX+0x20c MMIO read val=%08x\n", val);
+
+    pr_emerg("AICPM DEBUG72: resume EXIT\n");
 
     return 0;
 }

@@ -91,15 +91,24 @@ struct aic_pci_dev {
 
 };
 
-/* Debug57: add only pci_set_master() immediately after restore. */
-static inline void aicpm_debug57_pci_restore_state(struct pci_dev *pdev)
+/* Debug58: keep Debug57 and add only the first BAR0 firmware-state read. */
+static inline void aicpm_debug58_pci_restore_state(struct pci_dev *pdev)
 {
+	struct aicwf_bus *bus_if = dev_get_drvdata(&pdev->dev);
+	struct aic_pci_dev *pciedev = bus_if->bus_priv.pci;
+	bool fw_started;
+
 	pci_restore_state(pdev);
 	pr_emerg("AICPM DEBUG57: before pci_set_master\n");
 	pci_set_master(pdev);
 	pr_emerg("AICPM DEBUG57: after pci_set_master\n");
+
+	pr_emerg("AICPM DEBUG58: before BAR0 firmware-state read\n");
+	fw_started = *(volatile u32 *)(pciedev->pci_bar0_vaddr + 0x120000) == 0x1a2000;
+	pr_emerg("AICPM DEBUG58: after BAR0 firmware-state read fw_started=%d\n",
+		 fw_started);
 }
-#define pci_restore_state(pdev) aicpm_debug57_pci_restore_state(pdev)
+#define pci_restore_state(pdev) aicpm_debug58_pci_restore_state(pdev)
 
 #ifdef CONFIG_TEMP_CONTROL
 void aicwf_netif_worker(struct work_struct *work);

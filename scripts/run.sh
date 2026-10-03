@@ -8,6 +8,12 @@ DRIVER_DIR="${REPO_ROOT}/aic8800_linux_drvier/drivers"
 # Authenticate sudo once for the complete setup.
 sudo -v
 
+# If an older debug build is already loaded, stop its console spam before the
+# source cleanup/rebuild below.
+if lsmod | grep -q '^aic8800D80_fdrv'; then
+    sudo modprobe -r aic8800D80_fdrv
+fi
+
 # Remove the two temporary high-frequency traces before Debug53. They are useful
 # for IRQ debugging, but with ignore_loglevel enabled they continuously flood the
 # physical TTY. Keep all AICPM suspend/resume markers unchanged.
@@ -55,10 +61,6 @@ bash "${SCRIPT_DIR}/kernel.sh"
 bash "${SCRIPT_DIR}/netconsole.sh"
 
 # Always test the exact locally built module.
-if lsmod | grep -q '^aic8800D80_fdrv'; then
-    sudo modprobe -r aic8800D80_fdrv
-fi
-
 sudo modprobe cfg80211
 sudo insmod "${DRIVER_DIR}/aic8800D80_fdrv.ko"
 

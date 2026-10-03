@@ -1,0 +1,144 @@
+[  124.512203] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_disconnect()
+[  124.512240] AICWFDBG(LOGINFO)	rwnx_cfg80211_disconnect drv_vif_index:0 disconnect reason:3 
+[  124.512276] AICWFDBG(LOGTRACE)	>>> rwnx_send_sm_disconnect_req()
+[  124.512291] AICWFDBG(LOGTRACE)	rwnx_send_msg (6148)SM_DISCONNECT_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.512355] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.512774] AICWFDBG(LOGTRACE)	>>> rwnx_rx_me_tx_credits_update_ind()
+[  124.513190] AICWFDBG(LOGTRACE)	>>> rwnx_rx_sm_disconnect_ind()
+[  124.513212] deinit:macaddr:ec,1a,c3,7,72,9a
+[  124.513250] reord_mac:ec,1a,c3,7,72,9a
+[  124.513220] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.513308] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[  124.513315] aic8800D80_fdrv 0000:05:00.0: TXQ[65535]: 31 skb still pushed to the FW
+[  124.513329] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[  124.513371] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.513597] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.513425] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.513528] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.513707] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.513632] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.513557] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[  124.513578] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[  124.513736] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[  124.513771] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[  124.513815] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.513851] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.513924] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.513990] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[  124.513967] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[  124.514051] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.514013] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.514131] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.514161] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[  124.514183] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[  124.514272] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.514231] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.514205] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.514290] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_del_key()
+[  124.514311] AICWFDBG(LOGTRACE)	>>> rwnx_send_key_del()
+[  124.514325] AICWFDBG(LOGTRACE)	rwnx_send_msg (39)MM_KEY_DEL_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.514349] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.514416] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.514472] get_txpwr_max:txpwr_max:18 
+[  124.514536] AICWFDBG(LOGTRACE)	>>> rwnx_send_cfg_rssi_req()
+[  124.514578] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.514554] AICWFDBG(LOGTRACE)	rwnx_send_msg (134)MM_CFG_RSSI_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.514678] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.514941] get_txpwr_max:txpwr_max:18 
+[  124.514770] get_txpwr_max:txpwr_max:18 
+[  124.515401] aic8800D80_fdrv 0000:05:00.0 wlp5s0: CLOSE
+[  124.514914] get_txpwr_max:txpwr_max:18 
+[  124.515316] get_txpwr_max:txpwr_max:18 
+[  124.515383] AICWFDBG(LOGTRACE)	>>> rwnx_close()
+[  124.515417] AICWFDBG(LOGTRACE)	>>> rwnx_send_remove_if()
+[  124.515432] AICWFDBG(LOGTRACE)	rwnx_send_msg (9)MM_REMOVE_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.515456] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.515538] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.515568] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[  124.515589] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.516180] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[  124.516161] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.515628] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.516951] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.516195] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[  124.518564] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.517701] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.519350] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[  124.520137] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.520934] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.521781] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.522635] get_txpwr_max:txpwr_max:18 
+[  124.522838] AICWFDBG(LOGTRACE)	rwnx_set_mac_address enter 
+[  124.524175] AICWFDBG(LOGINFO)	rwnx_set_mac_address set C2:A2:D5:9D:01:A8
+[  124.525219] AICWFDBG(LOGTRACE)	>>> rwnx_open()
+[  124.525930] AICWFDBG(LOGTRACE)	>>> rwnx_send_start()
+[  124.526710] AICWFDBG(LOGTRACE)	rwnx_send_msg (3)MM_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.527505] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.528711] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.529436] AICWFDBG(LOGTRACE)	>>> rwnx_send_coex_req()
+[  124.530145] AICWFDBG(LOGTRACE)	rwnx_send_msg (102)MM_SET_COEX_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.530925] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.531714] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.532421] AICWFDBG(LOGTRACE)	>>> rwnx_send_add_if()
+[  124.533145] AICWFDBG(LOGTRACE)	rwnx_send_msg (7)MM_ADD_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.533911] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.534717] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.542485] AICWFDBG(LOGTRACE)	>>> rwnx_close()
+[  124.543193] aic8800D80_fdrv 0000:05:00.0 wlp5s0: CLOSE
+[  124.543962] AICWFDBG(LOGTRACE)	>>> rwnx_send_remove_if()
+[  124.544708] AICWFDBG(LOGTRACE)	rwnx_send_msg (9)MM_REMOVE_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.545488] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.547064] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[  124.546228] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.547801] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.548576] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.549938] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.550622] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[  124.551367] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[  124.552087] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.552873] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.553746] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.554472] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[  124.555221] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.555989] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.557872] get_txpwr_max:txpwr_max:18 
+[  124.556792] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.558045] AICWFDBG(LOGTRACE)	rwnx_set_mac_address enter 
+[  124.559502] AICWFDBG(LOGINFO)	rwnx_set_mac_address set EC:1A:C3:07:72:9A
+[  124.560404] AICWFDBG(LOGTRACE)	>>> rwnx_open()
+[  124.561287] AICWFDBG(LOGTRACE)	>>> rwnx_send_start()
+[  124.562027] AICWFDBG(LOGTRACE)	rwnx_send_msg (3)MM_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.562813] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.564068] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.564787] AICWFDBG(LOGTRACE)	>>> rwnx_send_coex_req()
+[  124.565570] AICWFDBG(LOGTRACE)	rwnx_send_msg (102)MM_SET_COEX_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.566323] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.567136] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.567910] AICWFDBG(LOGTRACE)	>>> rwnx_send_add_if()
+[  124.568703] AICWFDBG(LOGTRACE)	rwnx_send_msg (7)MM_ADD_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.570349] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.569510] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.572101] AICWFDBG(LOGTRACE)	>>> rwnx_send_scanu_req()
+[  124.572903] AICWFDBG(LOGTRACE)	rwnx_send_msg (4104)SCANU_VENDOR_IE_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.571135] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_scan()
+[  124.573741] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.574606] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.575428] AICWFDBG(LOGTRACE)	rwnx_send_msg (4105)SCANU_START_CFM_ADDTIONAL reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[  124.576187] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:000000000d761422 
+[  124.577853] get_txpwr_max:txpwr_max:18 
+[  124.577018] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:000000000d761422 
+[  124.579203] get_txpwr_max:txpwr_max:18 
+[  124.590356] get_txpwr_max:txpwr_max:18 
+[  124.591093] rwnx_cfgp2p_stop_p2p_device
+[  124.591820] Exit. P2P interface stopped
+[  124.592553] AICWFDBG(LOGINFO)	del_iface: 00000000cebc47c5, 9b
+[  124.593274] get_txpwr_max:txpwr_max:18 
+[  124.594083] get_txpwr_max:txpwr_max:18 
+[  124.603508] PM: suspend entry (deep)
+[  124.614595] get_txpwr_max:txpwr_max:18 
+[  124.616217] Filesystems sync: 0.011 seconds
+[  124.721606] Freezing user space processes
+[  124.722323] Freezing user space processes completed (elapsed 0.000 seconds)
+[  124.722344] OOM killer disabled.
+[  124.722367] Freezing remaining freezable tasks
+[  124.723315] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)

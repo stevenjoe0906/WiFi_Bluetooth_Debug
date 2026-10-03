@@ -1695,17 +1695,17 @@ static int aicwf_pcie_resume_early(struct device *dev)
 static int aicwf_pcie_pm_resume(struct device *dev)
 {
     struct pci_dev *pdev = to_pci_dev(dev);
-    u16 vendor = 0xffff;
+    u16 command = 0xffff;
     int ret;
 
-    pr_emerg("AICPM DEBUG64: resume ENTER\n");
+    pr_emerg("AICPM DEBUG65: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG64: before PCI_VENDOR_ID read\n");
-    ret = pci_read_config_word(pdev, PCI_VENDOR_ID, &vendor);
-    pr_emerg("AICPM DEBUG64: after PCI_VENDOR_ID read ret=%d vendor=%04x\n",
-             ret, vendor);
+    pr_emerg("AICPM DEBUG65: before PCI_COMMAND read\n");
+    ret = pci_read_config_word(pdev, PCI_COMMAND, &command);
+    pr_emerg("AICPM DEBUG65: after PCI_COMMAND read ret=%d command=%04x\n",
+             ret, command);
 
-    pr_emerg("AICPM DEBUG64: resume EXIT\n");
+    pr_emerg("AICPM DEBUG65: resume EXIT\n");
 
     return 0;
 }

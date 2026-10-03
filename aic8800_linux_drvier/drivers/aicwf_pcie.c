@@ -1696,32 +1696,48 @@ static int aicwf_pcie_pm_resume(struct device *dev)
 {
     struct aicwf_bus *bus_if = dev_get_drvdata(dev);
     struct aic_pci_dev *pcidev = bus_if->bus_priv.pci;
+    struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
+    struct rwnx_cmd *cur = NULL;
+    struct rwnx_cmd *nxt = NULL;
     u32 val;
     int ret;
 
-    pr_emerg("AICPM DEBUG72: resume ENTER\n");
+    pr_emerg("AICPM DEBUG73: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG72: before aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG73: before aicwf_pcie_cfg\n");
     aicwf_pcie_cfg(pcidev);
-    pr_emerg("AICPM DEBUG72: after aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG73: after aicwf_pcie_cfg\n");
 
-    pr_emerg("AICPM DEBUG72: before firmware bootstrap\n");
+    pr_emerg("AICPM DEBUG73: before firmware bootstrap\n");
     ret = aicwf_resume_fw_only();
-    pr_emerg("AICPM DEBUG72: after firmware bootstrap ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG73: after firmware bootstrap ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG72: before aicwf_sw_resume\n");
+    pr_emerg("AICPM DEBUG73: before aicwf_sw_resume\n");
     ret = aicwf_sw_resume();
-    pr_emerg("AICPM DEBUG72: after aicwf_sw_resume ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG73: after aicwf_sw_resume ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG72: before MBOX+0x20c MMIO read\n");
-    val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG72: after MBOX+0x20c MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG73: before command-manager recovery\n");
+    spin_lock_bh(&rwnx_hw->cmd_mgr->lock);
+    list_for_each_entry_safe(cur, nxt, &rwnx_hw->cmd_mgr->cmds, list) {
+        list_del(&cur->list);
+        rwnx_hw->cmd_mgr->queue_sz--;
+        if (!(cur->flags & RWNX_CMD_FLAG_NONBLOCK))
+            complete(&cur->complete);
+    }
+    if (rwnx_hw->pcidev->cmd_mgr.state == RWNX_CMD_MGR_STATE_CRASHED)
+        rwnx_hw->pcidev->cmd_mgr.state = RWNX_CMD_MGR_STATE_INITED;
+    spin_unlock_bh(&rwnx_hw->cmd_mgr->lock);
+    pr_emerg("AICPM DEBUG73: after command-manager recovery\n");
 
-    pr_emerg("AICPM DEBUG72: resume EXIT\n");
+    pr_emerg("AICPM DEBUG73: before MBOX+0x20c MMIO read\n");
+    val = readl(pcidev->emb_mbox + 0x20c);
+    pr_emerg("AICPM DEBUG73: after MBOX+0x20c MMIO read val=%08x\n", val);
+
+    pr_emerg("AICPM DEBUG73: resume EXIT\n");
 
     return 0;
 }

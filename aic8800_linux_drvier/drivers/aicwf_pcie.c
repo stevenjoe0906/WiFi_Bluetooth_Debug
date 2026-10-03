@@ -1699,28 +1699,30 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     struct rwnx_hw *rwnx_hw = pcidev->rwnx_hw;
     struct rwnx_cmd *cur = NULL;
     struct rwnx_cmd *nxt = NULL;
+    struct rwnx_vif *rwnx_vif;
+    struct rwnx_vif *rwnx_vif_param = NULL;
     u32 val;
     int ret;
 
-    pr_emerg("AICPM DEBUG73: resume ENTER\n");
+    pr_emerg("AICPM DEBUG74: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG73: before aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG74: before aicwf_pcie_cfg\n");
     aicwf_pcie_cfg(pcidev);
-    pr_emerg("AICPM DEBUG73: after aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG74: after aicwf_pcie_cfg\n");
 
-    pr_emerg("AICPM DEBUG73: before firmware bootstrap\n");
+    pr_emerg("AICPM DEBUG74: before firmware bootstrap\n");
     ret = aicwf_resume_fw_only();
-    pr_emerg("AICPM DEBUG73: after firmware bootstrap ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG74: after firmware bootstrap ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG73: before aicwf_sw_resume\n");
+    pr_emerg("AICPM DEBUG74: before aicwf_sw_resume\n");
     ret = aicwf_sw_resume();
-    pr_emerg("AICPM DEBUG73: after aicwf_sw_resume ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG74: after aicwf_sw_resume ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG73: before command-manager recovery\n");
+    pr_emerg("AICPM DEBUG74: before command-manager recovery\n");
     spin_lock_bh(&rwnx_hw->cmd_mgr->lock);
     list_for_each_entry_safe(cur, nxt, &rwnx_hw->cmd_mgr->cmds, list) {
         list_del(&cur->list);
@@ -1731,13 +1733,27 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     if (rwnx_hw->pcidev->cmd_mgr.state == RWNX_CMD_MGR_STATE_CRASHED)
         rwnx_hw->pcidev->cmd_mgr.state = RWNX_CMD_MGR_STATE_INITED;
     spin_unlock_bh(&rwnx_hw->cmd_mgr->lock);
-    pr_emerg("AICPM DEBUG73: after command-manager recovery\n");
+    pr_emerg("AICPM DEBUG74: after command-manager recovery\n");
 
-    pr_emerg("AICPM DEBUG73: before MBOX+0x20c MMIO read\n");
+
+    pr_emerg("AICPM DEBUG74: before VIF reconstruction\n");
+    list_for_each_entry(rwnx_vif, &rwnx_hw->vifs, list) {
+        if (rwnx_vif->up) {
+            rwnx_vif_param = rwnx_vif;
+            spin_lock_bh(&rwnx_hw->cb_lock);
+            rwnx_vif->vif_index = 0;
+            rwnx_hw->vif_table[0] = rwnx_vif;
+            spin_unlock_bh(&rwnx_hw->cb_lock);
+        }
+    }
+    pr_emerg("AICPM DEBUG74: after VIF reconstruction vif=%px\n",
+             rwnx_vif_param);
+
+    pr_emerg("AICPM DEBUG74: before MBOX+0x20c MMIO read\n");
     val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG73: after MBOX+0x20c MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG74: after MBOX+0x20c MMIO read val=%08x\n", val);
 
-    pr_emerg("AICPM DEBUG73: resume EXIT\n");
+    pr_emerg("AICPM DEBUG74: resume EXIT\n");
 
     return 0;
 }

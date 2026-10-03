@@ -91,6 +91,16 @@ struct aic_pci_dev {
 
 };
 
+/* Debug57: add only pci_set_master() immediately after restore. */
+static inline void aicpm_debug57_pci_restore_state(struct pci_dev *pdev)
+{
+	pci_restore_state(pdev);
+	pr_emerg("AICPM DEBUG57: before pci_set_master\n");
+	pci_set_master(pdev);
+	pr_emerg("AICPM DEBUG57: after pci_set_master\n");
+}
+#define pci_restore_state(pdev) aicpm_debug57_pci_restore_state(pdev)
+
 #ifdef CONFIG_TEMP_CONTROL
 void aicwf_netif_worker(struct work_struct *work);
 void aicwf_temp_ctrl_worker(struct work_struct *work);

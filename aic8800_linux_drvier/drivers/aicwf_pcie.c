@@ -1694,8 +1694,7 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
 static int aicwf_pcie_pm_resume(struct device *dev)
 {
-    struct pci_dev *pdev = to_pci_dev(dev);
-    struct aicwf_bus *bus_if = dev_get_drvdata(&pdev->dev);
+  struct aicwf_bus *bus_if = dev_get_drvdata(dev);
     struct aic_pci_dev *pcidev = bus_if->bus_priv.pci;
     u32 val;
 

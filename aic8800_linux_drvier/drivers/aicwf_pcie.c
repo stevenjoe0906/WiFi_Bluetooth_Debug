@@ -259,10 +259,10 @@ irqreturn_t aicwf_pcie_irq_hdlr(int irq, void *dev_id)
 {
     struct aic_pci_dev *pciedev = (struct aic_pci_dev *)dev_id;
 
-    pr_info_ratelimited("AICIRQ: irq=%d suspending=%d disabled=%d\n",
-        irq,
-        pciedev->rwnx_hw ? pciedev->rwnx_hw->pci_suspending : -1,
-        pciedev->rwnx_hw ? pciedev->rwnx_hw->is_irq_disable : -1);
+    // pr_info_ratelimited("AICIRQ: irq=%d suspending=%d disabled=%d\n",
+    //     irq,
+    //     pciedev->rwnx_hw ? pciedev->rwnx_hw->pci_suspending : -1,
+    //     pciedev->rwnx_hw ? pciedev->rwnx_hw->is_irq_disable : -1);
 
     if (pciedev->rwnx_hw) {
         disable_irq_nosync(irq);

@@ -50,10 +50,10 @@ void rwnx_task(unsigned long data)
     struct rwnx_hw *rwnx_hw = (struct rwnx_hw *)data;
     struct aic_pci_dev *adev = rwnx_hw->pcidev;
 
-    pr_info_ratelimited(
-        "AICTASK: enter suspending=%d irq_disabled=%d\n",
-        rwnx_hw->pci_suspending,
-        rwnx_hw->is_irq_disable);
+    // pr_info_ratelimited(
+    //     "AICTASK: enter suspending=%d irq_disabled=%d\n",
+    //     rwnx_hw->pci_suspending,
+    //     rwnx_hw->is_irq_disable);
 
 #ifdef AICWF_PCIE_SUPPORT
     //struct rwnx_plat *rwnx_plat = rwnx_hw->plat;

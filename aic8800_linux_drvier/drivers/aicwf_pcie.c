@@ -1701,7 +1701,7 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     pr_emerg("AICPM DEBUG67: resume ENTER\n");
 
     pr_emerg("AICPM DEBUG67: before SHRM MMIO read\n");
-    val = readl(pcidev->emb_shrm);
+    val = readl(pcidev->emb_mbox + 0x20c);
     pr_emerg("AICPM DEBUG67: after SHRM MMIO read val=%08x\n", val);
 
     pr_emerg("AICPM DEBUG67: resume EXIT\n");

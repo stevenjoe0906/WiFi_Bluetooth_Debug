@@ -1696,19 +1696,21 @@ static int aicwf_pcie_pm_resume(struct device *dev)
 {
     struct aicwf_bus *bus_if = dev_get_drvdata(dev);
     struct aic_pci_dev *pcidev = bus_if->bus_priv.pci;
-    u32 val;
+    int ret;
 
-    pr_emerg("AICPM DEBUG69: resume ENTER\n");
+    pr_emerg("AICPM DEBUG70: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG69: before aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG70: before aicwf_pcie_cfg\n");
     aicwf_pcie_cfg(pcidev);
-    pr_emerg("AICPM DEBUG69: after aicwf_pcie_cfg\n");
-    
-    pr_emerg("AICPM DEBUG69: before MBOX+0x20c MMIO read\n");
-    val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG69: after MBOX+0x20c MMIO read val=%08x\n", val);
-    
-    pr_emerg("AICPM DEBUG69: resume EXIT\n");
+    pr_emerg("AICPM DEBUG70: after aicwf_pcie_cfg\n");
+
+    pr_emerg("AICPM DEBUG70: before firmware bootstrap\n");
+    ret = aicwf_resume_fw_only();
+    pr_emerg("AICPM DEBUG70: after firmware bootstrap ret=%d\n", ret);
+    if (ret)
+        return ret;
+
+    pr_emerg("AICPM DEBUG70: resume EXIT\n");
 
     return 0;
 }

@@ -1656,13 +1656,21 @@ static int aicwf_pcie_pm_suspend(struct device *dev)
 //     return 0;
 // }
 
-// Progressively step 9
+// Progressively step 10
 static int aicwf_pcie_resume_early(struct device *dev)
 {
-    pr_emerg("AICPM DEBUG53: resume_early ENTER\n");
-    pr_emerg("AICPM DEBUG53: resume_early EXIT\n");
+    struct pci_dev *pdev = to_pci_dev(dev);
+    int ret;
 
-    return 0;
+    pr_emerg("AICPM DEBUG54: resume_early ENTER\n");
+    pr_emerg("AICPM DEBUG54: before pci_set_power_state D0\n");
+
+    ret = pci_set_power_state(pdev, PCI_D0);
+
+    pr_emerg("AICPM DEBUG54: after pci_set_power_state D0 ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG54: resume_early EXIT\n");
+
+    return ret;
 }
 
 static int aicwf_pcie_suspend_late(struct device *dev)

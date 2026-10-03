@@ -1694,17 +1694,18 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
 static int aicwf_pcie_pm_resume(struct device *dev)
 {
-    struct aicwf_bus *bus_if = dev_get_drvdata(dev);
+    struct pci_dev *pdev = to_pci_dev(dev);
+    struct aicwf_bus *bus_if = dev_get_drvdata(&pdev->dev);
     struct aic_pci_dev *pcidev = bus_if->bus_priv.pci;
     u32 val;
 
-    pr_emerg("AICPM DEBUG67: resume ENTER\n");
+    pr_emerg("AICPM DEBUG68: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG67: before SHRM MMIO read\n");
+    pr_emerg("AICPM DEBUG68: before MBOX+0x20c MMIO read\n");
     val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG67: after SHRM MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG68: after MBOX+0x20c MMIO read val=%08x\n", val);
 
-    pr_emerg("AICPM DEBUG67: resume EXIT\n");
+    pr_emerg("AICPM DEBUG68: resume EXIT\n");
 
     return 0;
 }

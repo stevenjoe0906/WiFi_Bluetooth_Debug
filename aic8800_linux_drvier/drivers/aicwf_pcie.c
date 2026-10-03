@@ -1660,8 +1660,6 @@ static int aicwf_pcie_pm_suspend(struct device *dev)
 static int aicwf_pcie_resume_early(struct device *dev)
 {
     struct pci_dev *pdev = to_pci_dev(dev);
-    struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
-    u32 val;
     int ret;
 
     pr_emerg("AICPM DEBUG55: resume_early ENTER\n");
@@ -1689,11 +1687,21 @@ static int aicwf_pcie_resume_early(struct device *dev)
     pci_set_master(pdev);
     pr_emerg("AICPM DEBUG57: after pci_set_master\n");
 
-    pr_emerg("AICPM DEBUG59: before valid SHRM MMIO read\n");
-    val = readl(pcidev->emb_shrm);
-    pr_emerg("AICPM DEBUG59: after valid SHRM MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG60: resume_early EXIT\n");
 
-    pr_emerg("AICPM DEBUG59: resume_early EXIT\n");
+    return 0;
+}
+
+static int aicwf_pcie_pm_resume(struct device *dev)
+{
+    struct aic_pci_dev *pcidev = g_rwnx_plat->pcidev;
+    u32 val;
+
+    pr_emerg("AICPM DEBUG60: resume ENTER\n");
+    pr_emerg("AICPM DEBUG60: before valid SHRM MMIO read\n");
+    val = readl(pcidev->emb_shrm);
+    pr_emerg("AICPM DEBUG60: after valid SHRM MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG60: resume EXIT\n");
 
     return 0;
 }
@@ -1708,6 +1716,7 @@ static const struct dev_pm_ops aicwf_pcie_pm_ops = {
     .suspend      = aicwf_pcie_pm_suspend,
     .suspend_late = aicwf_pcie_suspend_late,
     .resume_early = aicwf_pcie_resume_early,
+    .resume       = aicwf_pcie_pm_resume,
 };
 
 // static int aicwf_pcie_resume(struct pci_dev *pdev)

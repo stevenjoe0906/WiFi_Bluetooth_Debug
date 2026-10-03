@@ -1679,6 +1679,10 @@ static int aicwf_pcie_resume_early(struct device *dev)
     if (ret)
         return ret;
 
+    pr_emerg("AICPM DEBUG56: before pci_restore_state\n");
+    pci_restore_state(pdev);
+    pr_emerg("AICPM DEBUG56: after pci_restore_state\n");
+
     pr_emerg("AICPM DEBUG55: resume_early EXIT\n");
 
     return 0;

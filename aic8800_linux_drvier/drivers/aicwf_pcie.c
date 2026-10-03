@@ -972,17 +972,17 @@ static int aicwf_pcie_probe(struct pci_dev *pci_dev, const struct pci_device_id 
 
 static void aicwf_pcie_remove(struct pci_dev *pci_dev)
 {
-    struct aicwf_bus *bus_if = dev_get_drvdata(&pci_dev->dev);
+  struct aicwf_bus *bus_if = dev_get_drvdata(&pci_dev->dev);
 	struct aic_pci_dev *pci = bus_if->bus_priv.pci;
 
 	printk("%s\n", __func__);
 
-    bus_if->state = BUS_DOWN_ST;
-    rwnx_cmd_mgr_deinit(&bus_if->bus_priv.pci->cmd_mgr);
+  bus_if->state = BUS_DOWN_ST;
+  rwnx_cmd_mgr_deinit(&bus_if->bus_priv.pci->cmd_mgr);
 
 #if (defined(CONFIG_NO_FIRMWARE_RELOAD) || defined(CONFIG_LOWPOWER))
-    if(testmode == 1)
-        writel(0, pci->pci_bar1_vaddr + 0x500010);
+  if(testmode == 1)
+    writel(0, pci->pci_bar1_vaddr + 0x500010);
 #endif
 #ifdef CONFIG_LOWPOWER
     struct ipc_shared_env_tag *shared = (struct ipc_shared_env_tag *)(pci->pci_bar0_vaddr + 0x1DC000);
@@ -1694,17 +1694,21 @@ static int aicwf_pcie_resume_early(struct device *dev)
 
 static int aicwf_pcie_pm_resume(struct device *dev)
 {
-  struct aicwf_bus *bus_if = dev_get_drvdata(dev);
+    struct aicwf_bus *bus_if = dev_get_drvdata(dev);
     struct aic_pci_dev *pcidev = bus_if->bus_priv.pci;
     u32 val;
 
-    pr_emerg("AICPM DEBUG68: resume ENTER\n");
+    pr_emerg("AICPM DEBUG69: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG68: before MBOX+0x20c MMIO read\n");
+    pr_emerg("AICPM DEBUG69: before aicwf_pcie_cfg\n");
+    aicwf_pcie_cfg(pcidev);
+    pr_emerg("AICPM DEBUG69: after aicwf_pcie_cfg\n");
+    
+    pr_emerg("AICPM DEBUG69: before MBOX+0x20c MMIO read\n");
     val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG68: after MBOX+0x20c MMIO read val=%08x\n", val);
-
-    pr_emerg("AICPM DEBUG68: resume EXIT\n");
+    pr_emerg("AICPM DEBUG69: after MBOX+0x20c MMIO read val=%08x\n", val);
+    
+    pr_emerg("AICPM DEBUG69: resume EXIT\n");
 
     return 0;
 }

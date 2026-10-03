@@ -1704,25 +1704,25 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     u32 val;
     int ret;
 
-    pr_emerg("AICPM DEBUG76: resume ENTER\n");
+    pr_emerg("AICPM DEBUG77: resume ENTER\n");
 
-    pr_emerg("AICPM DEBUG76: before aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG77: before aicwf_pcie_cfg\n");
     aicwf_pcie_cfg(pcidev);
-    pr_emerg("AICPM DEBUG76: after aicwf_pcie_cfg\n");
+    pr_emerg("AICPM DEBUG77: after aicwf_pcie_cfg\n");
 
-    pr_emerg("AICPM DEBUG76: before firmware bootstrap\n");
+    pr_emerg("AICPM DEBUG77: before firmware bootstrap\n");
     ret = aicwf_resume_fw_only();
-    pr_emerg("AICPM DEBUG76: after firmware bootstrap ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG77: after firmware bootstrap ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG76: before aicwf_sw_resume\n");
+    pr_emerg("AICPM DEBUG77: before aicwf_sw_resume\n");
     ret = aicwf_sw_resume();
-    pr_emerg("AICPM DEBUG76: after aicwf_sw_resume ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG77: after aicwf_sw_resume ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG76: before command-manager recovery\n");
+    pr_emerg("AICPM DEBUG77: before command-manager recovery\n");
     spin_lock_bh(&rwnx_hw->cmd_mgr->lock);
     list_for_each_entry_safe(cur, nxt, &rwnx_hw->cmd_mgr->cmds, list) {
         list_del(&cur->list);
@@ -1733,10 +1733,10 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     if (rwnx_hw->pcidev->cmd_mgr.state == RWNX_CMD_MGR_STATE_CRASHED)
         rwnx_hw->pcidev->cmd_mgr.state = RWNX_CMD_MGR_STATE_INITED;
     spin_unlock_bh(&rwnx_hw->cmd_mgr->lock);
-    pr_emerg("AICPM DEBUG76: after command-manager recovery\n");
+    pr_emerg("AICPM DEBUG77: after command-manager recovery\n");
 
 
-    pr_emerg("AICPM DEBUG76: before VIF reconstruction\n");
+    pr_emerg("AICPM DEBUG77: before VIF reconstruction\n");
     list_for_each_entry(rwnx_vif, &rwnx_hw->vifs, list) {
         if (rwnx_vif->up) {
             rwnx_vif_param = rwnx_vif;
@@ -1746,10 +1746,10 @@ static int aicwf_pcie_pm_resume(struct device *dev)
             spin_unlock_bh(&rwnx_hw->cb_lock);
         }
     }
-    pr_emerg("AICPM DEBUG76: after VIF reconstruction vif=%px\n",
+    pr_emerg("AICPM DEBUG77: after VIF reconstruction vif=%px\n",
              rwnx_vif_param);
 
-    pr_emerg("AICPM DEBUG76: before rwnx_send_resume_restore\n");
+    pr_emerg("AICPM DEBUG77: before rwnx_send_resume_restore\n");
 #ifdef USE_5G
     ret = rwnx_send_resume_restore(rwnx_hw, 1, 0, CO_BIT(5), 0,
                                    rwnx_vif_param);
@@ -1757,19 +1757,24 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     ret = rwnx_send_resume_restore(rwnx_hw, 1, feature.hwinfo < 0,
                                    feature.hwinfo, 0, rwnx_vif_param);
 #endif
-    pr_emerg("AICPM DEBUG76: after rwnx_send_resume_restore ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG77: after rwnx_send_resume_restore ret=%d\n", ret);
     if (ret)
         return ret;
 
-    pr_emerg("AICPM DEBUG76: before mdelay(200)\n");
+    pr_emerg("AICPM DEBUG77: before mdelay(200)\n");
     mdelay(200);
-    pr_emerg("AICPM DEBUG76: after mdelay(200)\n");
+    pr_emerg("AICPM DEBUG77: after mdelay(200)\n");
 
-    pr_emerg("AICPM DEBUG76: before MBOX+0x20c MMIO read\n");
+    pr_emerg("AICPM DEBUG77: before clearing pci_suspending value=%d\n",
+             rwnx_hw->pci_suspending);
+    rwnx_hw->pci_suspending = 0;
+    pr_emerg("AICPM DEBUG77: after clearing pci_suspending value=%d\n",
+             rwnx_hw->pci_suspending);
+    pr_emerg("AICPM DEBUG77: before MBOX+0x20c MMIO read\n");
     val = readl(pcidev->emb_mbox + 0x20c);
-    pr_emerg("AICPM DEBUG76: after MBOX+0x20c MMIO read val=%08x\n", val);
+    pr_emerg("AICPM DEBUG77: after MBOX+0x20c MMIO read val=%08x\n", val);
 
-    pr_emerg("AICPM DEBUG76: resume EXIT\n");
+    pr_emerg("AICPM DEBUG77: resume EXIT\n");
 
     return 0;
 }

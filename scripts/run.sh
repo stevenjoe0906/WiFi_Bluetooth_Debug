@@ -8,7 +8,7 @@ DRIVER_DIR="${REPO_ROOT}/aic8800_linux_drvier/drivers"
 # Authenticate sudo once for the complete setup.
 sudo -v
 
-bash "${SCRIPT_DIR}/pre.sh"
+# bash "${SCRIPT_DIR}/pre.sh"
 bash "${SCRIPT_DIR}/kernel.sh"
 bash "${SCRIPT_DIR}/netconsole.sh"
 

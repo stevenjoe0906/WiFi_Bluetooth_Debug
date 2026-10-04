@@ -3,7 +3,8 @@
 # Print and verify the final Debug53 suspend/resume test state.
 
 echo '=== Modules ==='
-lsmod | grep -E '^(aic8800D80_fdrv|aic_btusb|nvidia|netconsole)' || true
+# lsmod | grep -E '^(aic8800D80_fdrv|aic_btusb|nvidia|netconsole)' || true
+lsmod | grep -E '^(aic8800D80_fdrv|aic_btusb|netconsole)' || true
 
 echo
 echo '=== AIC8800 PCI device ==='

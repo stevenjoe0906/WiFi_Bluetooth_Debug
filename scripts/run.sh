@@ -21,7 +21,7 @@ sudo modprobe cfg80211
 sudo insmod "${DRIVER_DIR}/aic8800D80_fdrv.ko"
 
 # Keep NetworkManager running for wired netconsole, but isolate the AIC WiFi interface.
-sudo nmcli device disconnect wlp5s0 >/dev/null
+sudo nmcli device disconnect wlp5s0 >/dev/null 2>&1 || true
 sudo nmcli device set wlp5s0 managed no
 
 bash "${SCRIPT_DIR}/check.sh"

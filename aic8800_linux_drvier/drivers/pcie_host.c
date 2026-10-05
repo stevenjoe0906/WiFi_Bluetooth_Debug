@@ -4,6 +4,7 @@
 #include "pcie_host.h"
 #include "ipc_shared.h"
 #include "rwnx_defs.h"
+#include <linux/errno.h>
 
 void aicwf_pcie_host_init(struct ipc_host_env_tag *env, void *cb,  struct ipc_shared_env_tag *shared_env_ptr, void *pthis)
 {
@@ -87,7 +88,11 @@ int pcie_host_msg_push(struct ipc_host_env_tag *env, void *msg_buf, uint16_t len
     volatile uint32_t *src, *dst;
 
     //ASSERT_ERR(!env->msga2e_hostid);
-    ASSERT_ERR(round_up(len, 4) <= sizeof(env->shared->msg_a2e_buf.msg));
+    if (round_up((unsigned int)len, 4) > sizeof(env->shared->msg_a2e_buf.msg)) {
+        pr_err("AICPM DEBUG90: rejecting oversized PCIe message len=%u capacity=%zu\n",
+               len, sizeof(env->shared->msg_a2e_buf.msg));
+        return -EMSGSIZE;
+    }
 
     // Copy the message into the IPC MSG buffer
     //src = (uint32_t*)((struct rwnx_cmd *)msg_buf)->a2e_msg;

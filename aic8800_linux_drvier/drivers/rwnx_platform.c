@@ -3795,15 +3795,10 @@ void rwnx_platform_off(struct rwnx_hw *rwnx_hw, void **config)
 #if defined(AICWF_USB_SUPPORT) || defined(AICWF_SDIO_SUPPORT)  || defined(AICWF_PCIE_SUPPORT)
 	rwnx_hw->plat->enabled = false;
 #ifdef AICWF_PCIE_SUPPORT
-    /* Keep IRQ delivery stopped after tasklets balance their own disable.
-     * free_irq()/pci_disable_msi() run later, after rwnx_hw is freed.
-     */
-    disable_irq(rwnx_hw->pcidev->pci_dev->irq);
-#endif
-	tasklet_kill(&rwnx_hw->task);
-	tasklet_kill(&rwnx_hw->task_txrestart);
-#ifdef AICWF_PCIE_SUPPORT
-    pr_emerg("AICPM DEBUG85: teardown IRQ and tasklets quiesced\n");
+    aicwf_debug90_quiesce(rwnx_hw);
+#else
+    tasklet_kill(&rwnx_hw->task);
+    tasklet_kill(&rwnx_hw->task_txrestart);
 #endif
 	return ;
 #endif

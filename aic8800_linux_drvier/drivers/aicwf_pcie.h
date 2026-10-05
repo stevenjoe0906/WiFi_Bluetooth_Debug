@@ -34,6 +34,9 @@ enum AICWF_IC{
 struct rwnx_hw;
 
 struct aic_pci_dev {
+    bool debug90_stopping;
+    bool debug90_irq_registered;
+    bool debug90_cmd_quiesced;
     bool debug85_reset_ready;
     bool debug85_fw_ready;
 #ifdef CONFIG_USB_BT
@@ -114,6 +117,7 @@ int rwnx_plat_bin_fw_upload_2(struct rwnx_hw *rwnx_hw, u32 fw_addr, char *filena
 int patch_config(struct rwnx_hw *rwnx_hw);
 int pcie_reset_firmware(struct rwnx_hw *rwnx_hw, u32 fw_addr);
 void aicwf_debug85_remove_attr(struct rwnx_hw *rwnx_hw);
+void aicwf_debug90_quiesce(struct rwnx_hw *rwnx_hw);
 int pcie_rxbuf_rep_thread(void *data);
 
 #ifdef CONFIG_WS
@@ -124,4 +128,3 @@ void rwnx_pm_relax_pc(struct rwnx_hw *rwnx_hw);
 #endif
 
 #endif /* __AICWF_PCIE_H */
-

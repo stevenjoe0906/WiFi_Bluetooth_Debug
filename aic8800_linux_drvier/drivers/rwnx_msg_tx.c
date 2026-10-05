@@ -22,6 +22,9 @@
 #include "rwnx_strs.h"
 #include "rwnx_main.h"
 #include "aicwf_debug.h"
+#ifdef AICWF_PCIE_SUPPORT
+#include "pcie_host.h"
+#endif
 const struct mac_addr mac_addr_bcst = {{0xFFFF, 0xFFFF, 0xFFFF}};
 
 /* Default MAC Rx filters that can be changed by mac80211
@@ -344,11 +347,24 @@ static int rwnx_send_msg(struct rwnx_hw *rwnx_hw, const void *msg_params,
 	if((rwnx_hw->pcidev->bus_if->state == BUS_DOWN_ST) || (rwnx_hw->pci_suspending && reqid != MM_SET_RESUME_RESTORE_CFM)) {
 		rwnx_msg_free(rwnx_hw, msg_params);
 		pcie_err("bus is down\n");
-		return 0;
+		return -EHOSTDOWN;
 	}
 #endif
 
 	msg = container_of((void *)msg_params, struct lmac_msg, param);
+
+#ifdef AICWF_PCIE_SUPPORT
+    /* Reject before queuing: the vendor command transport drops TX errors. */
+    if (round_up(sizeof(*msg) + (size_t)msg->param_len + 8, 4) >
+        sizeof(rwnx_hw->ipc_env->shared->msg_a2e_buf.msg) ||
+        sizeof(*msg) + (size_t)msg->param_len + 8 > CMD_BUF_MAX) {
+        pr_err("AICPM DEBUG90: rejecting request id=%u len=%zu capacity=%zu\n",
+               msg->id, sizeof(*msg) + (size_t)msg->param_len + 8,
+               sizeof(rwnx_hw->ipc_env->shared->msg_a2e_buf.msg));
+        kfree(msg);
+        return -EMSGSIZE;
+    }
+#endif
 
 	#if 0
 	if (!test_bit(RWNX_DEV_STARTED, &rwnx_hw->drv_flags) &&
@@ -4348,4 +4364,3 @@ bool rwnx_rfkill_check(struct rwnx_hw *rwnx_hw, u8 *valid)
 	return ret;
 }
 #endif
-

@@ -36,6 +36,8 @@ irqreturn_t rwnx_irq_hdlr(int irq, void *dev_id)
 {
     struct rwnx_hw *rwnx_hw = (struct rwnx_hw *)dev_id;
     disable_irq_nosync(irq);
+    if (READ_ONCE(rwnx_hw->pcidev->debug90_stopping))
+        return IRQ_HANDLED;
     tasklet_schedule(&rwnx_hw->task);
     return IRQ_HANDLED;
 }
@@ -65,9 +67,12 @@ void rwnx_task(unsigned long data)
     uint32_t txdata_successive_cnt = 0;
 	int copy_len = 0;
 
+    if (READ_ONCE(adev->debug90_stopping))
+        return;
+
     if(rwnx_hw->pci_suspending) {
         printk("%s pci_suspending return\n", __func__);
-        if(rwnx_hw->is_irq_disable) {
+        if(rwnx_hw->is_irq_disable && !READ_ONCE(adev->debug90_stopping)) {
             rwnx_hw->is_irq_disable = 0;
             enable_irq(rwnx_hw->pcidev->pci_dev->irq);
         }
@@ -404,7 +409,7 @@ void rwnx_task(unsigned long data)
     //if(debug_print)
        // printk("exit\n");
 
-    if(rwnx_hw->is_irq_disable) {
+    if(rwnx_hw->is_irq_disable && !READ_ONCE(adev->debug90_stopping)) {
         //printk("en\n");
         rwnx_hw->is_irq_disable = 0;
         enable_irq(rwnx_hw->pcidev->pci_dev->irq);

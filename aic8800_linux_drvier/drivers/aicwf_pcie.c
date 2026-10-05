@@ -67,7 +67,7 @@ static int aicwf_debug88_find_usb(struct usb_device *udev, void *data)
     return 0;
 }
 
-static int aicwf_debug89_wifi_restore(struct aic_pci_dev *pci);
+static int aicwf_debug90_wifi_restore(struct aic_pci_dev *pci);
 
 static void aicwf_debug88_reset_worker(struct work_struct *work)
 {
@@ -108,8 +108,8 @@ static void aicwf_debug88_reset_worker(struct work_struct *work)
         ret = pcie_reset_firmware(pci->rwnx_hw, RAM_FMAC_FW_ADDR);
         pr_emerg("AICPM DEBUG88: automatic firmware reset EXIT ret=%d\n", ret);
         if (!ret) {
-            ret = aicwf_debug89_wifi_restore(pci);
-            pr_emerg("AICPM DEBUG89: deferred WiFi restore EXIT ret=%d\n", ret);
+            ret = aicwf_debug90_wifi_restore(pci);
+            pr_emerg("AICPM DEBUG90: deferred WiFi restore EXIT ret=%d\n", ret);
         }
         goto out;
     }
@@ -175,6 +175,32 @@ void aicwf_debug85_remove_attr(struct rwnx_hw *rwnx_hw)
     /* Drain active sysfs stores before freeing rwnx_hw or BAR mappings. */
     device_remove_file(&rwnx_hw->pcidev->pci_dev->dev,
                        &dev_attr_debug85_reset);
+}
+
+void aicwf_debug90_quiesce(struct rwnx_hw *hw)
+{
+    struct aic_pci_dev *pci = hw->pcidev;
+
+    /* Stop producers while hw, tasklets, IPC and IRQ resources are alive. */
+    WRITE_ONCE(pci->debug90_stopping, true);
+    WRITE_ONCE(pci->bus_if->state, BUS_DOWN_ST);
+    if (pci->debug90_irq_registered)
+        disable_irq(pci->pci_dev->irq);
+    tasklet_kill(&hw->task);
+    tasklet_kill(&hw->task_txrestart);
+    if (pci->debug90_irq_registered) {
+        free_irq(pci->pci_dev->irq, pci);
+        pci->debug90_irq_registered = false;
+    }
+    if (pci->bus_if->busrx_thread) {
+        complete_all(&pci->bus_if->busrx_trgg);
+        kthread_stop(pci->bus_if->busrx_thread);
+        pci->bus_if->busrx_thread = NULL;
+    }
+    rwnx_cmd_mgr_deinit(&pci->cmd_mgr);
+    pci->debug90_cmd_quiesced = true;
+    WRITE_ONCE(pci->rwnx_hw, NULL);
+    pr_emerg("AICPM DEBUG90: teardown IRQ freed, tasklets drained, RX and command workers stopped\n");
 }
 
 #ifdef CONFIG_WS
@@ -413,7 +439,7 @@ irqreturn_t aicwf_pcie_irq_hdlr(int irq, void *dev_id)
     //     pciedev->rwnx_hw ? pciedev->rwnx_hw->pci_suspending : -1,
     //     pciedev->rwnx_hw ? pciedev->rwnx_hw->is_irq_disable : -1);
 
-    if (pciedev->rwnx_hw) {
+    if (!READ_ONCE(pciedev->debug90_stopping) && pciedev->rwnx_hw) {
         disable_irq_nosync(irq);
         pciedev->rwnx_hw->is_irq_disable = 1;
         tasklet_schedule(&pciedev->rwnx_hw->task);
@@ -500,24 +526,28 @@ static int aicwf_sw_resume(void)
 }
 
 #ifdef CONFIG_USB_BT
-/* Debug89 restores a DOWN interface only. Active VIF recovery is a later test. */
-static int aicwf_debug89_wifi_restore(struct aic_pci_dev *pci)
+/* Debug90 restores a DOWN interface only. rtnl blocks interface-up throughout. */
+static int aicwf_debug90_wifi_restore(struct aic_pci_dev *pci)
 {
     struct rwnx_hw *hw = pci->rwnx_hw;
     struct rwnx_vif *vif;
+    struct mm_set_stack_start_req stack = hw->all_restore_param.stack_start_req;
+    struct mm_set_stack_start_cfm cfm = {0};
+    struct mm_set_rf_calib_cfm rf_cfm = {0};
+    char ccode[3] = "00";
     int ret = 0;
 
-    pr_emerg("AICPM DEBUG89: deferred WiFi restore ENTER\n");
+    pr_emerg("AICPM DEBUG90: deferred WiFi restore ENTER\n");
     rtnl_lock();
     list_for_each_entry(vif, &hw->vifs, list) {
         if (vif->up) {
-            pr_emerg("AICPM DEBUG89: active VIF; bring WiFi down before suspend\n");
+            pr_emerg("AICPM DEBUG90: active VIF; bring WiFi down before suspend\n");
             ret = -EBUSY;
             goto out_rtnl;
         }
     }
     if (pci->bus_if->state == BUS_DOWN_ST || atomic_read(&hw->txdata_cnt)) {
-        pr_emerg("AICPM DEBUG89: bus down or TX still pending; restore skipped\n");
+        pr_emerg("AICPM DEBUG90: bus down or TX still pending; restore skipped\n");
         ret = -EBUSY;
         goto out_rtnl;
     }
@@ -530,7 +560,7 @@ static int aicwf_debug89_wifi_restore(struct aic_pci_dev *pci)
     }
     spin_unlock_bh(&hw->cmd_mgr->lock);
     if (ret) {
-        pr_emerg("AICPM DEBUG89: commands still pending; restore skipped\n");
+        pr_emerg("AICPM DEBUG90: commands still pending; restore skipped\n");
         goto out_rtnl;
     }
 
@@ -538,22 +568,66 @@ static int aicwf_debug89_wifi_restore(struct aic_pci_dev *pci)
     disable_irq(pci->pci_dev->irq);
     tasklet_kill(&hw->task);
     tasklet_kill(&hw->task_txrestart);
-    pr_emerg("AICPM DEBUG89: before aicwf_sw_resume\n");
+    pr_emerg("AICPM DEBUG90: before aicwf_sw_resume\n");
     ret = aicwf_sw_resume();
-    pr_emerg("AICPM DEBUG89: after aicwf_sw_resume ret=%d\n", ret);
+    pr_emerg("AICPM DEBUG90: after aicwf_sw_resume ret=%d\n", ret);
     if (ret)
         goto out_irq;
     wmb();
 
-    /* NULL avoids adding an already-up VIF to the freshly started firmware. */
-    pr_emerg("AICPM DEBUG89: before firmware restore request (no active VIF)\n");
-    ret = rwnx_send_resume_restore(hw, 1, 0, CO_BIT(5), 0, NULL);
-    pr_emerg("AICPM DEBUG89: firmware restore request submitted ret=%d\n", ret);
-    if (ret)
-        goto out_irq;
-    msleep(200);
+    /* Confirmed requests need normal IRQ/message processing. No VIF is up. */
     WRITE_ONCE(hw->pci_suspending, 0);
-    pr_emerg("AICPM DEBUG89: WiFi operations enabled; verify scan/connect\n");
+    enable_irq(pci->pci_dev->irq);
+    if (hw->wiphy->regd)
+        memcpy(ccode, hw->wiphy->regd->alpha2, 2);
+
+    pr_emerg("AICPM DEBUG90: before stack start\n");
+    ret = rwnx_send_set_stack_start_req(hw, 1, stack.efuse_valid,
+                                       stack.set_vendor_info,
+                                       stack.fwtrace_redir, &cfm);
+    pr_emerg("AICPM DEBUG90: stack start confirmation ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before TX power level\n");
+    ret = rwnx_send_txpwr_lvl_v3_req(hw);
+    pr_emerg("AICPM DEBUG90: TX power level setup ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before TX power adjustment\n");
+    ret = rwnx_send_txpwr_lvl_adj_req(hw);
+    pr_emerg("AICPM DEBUG90: TX power adjustment setup ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before TX power offset\n");
+    ret = rwnx_send_txpwr_ofst2x_req(hw);
+    pr_emerg("AICPM DEBUG90: TX power offset setup ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before RF calibration\n");
+    ret = rwnx_send_rf_calib_req(hw, &rf_cfm);
+    pr_emerg("AICPM DEBUG90: RF calibration confirmation ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before MM_RESET\n");
+    ret = rwnx_send_reset(hw);
+    pr_emerg("AICPM DEBUG90: MM_RESET confirmation ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before ME_CONFIG\n");
+    ret = rwnx_send_me_config_req(hw);
+    pr_emerg("AICPM DEBUG90: ME_CONFIG confirmation ret=%d\n", ret);
+    if (ret)
+        goto out_config;
+    pr_emerg("AICPM DEBUG90: before ME_CHAN_CONFIG country=%c%c\n",
+             ccode[0], ccode[1]);
+    ret = rwnx_send_me_chan_config_req(hw, ccode);
+    pr_emerg("AICPM DEBUG90: ME_CHAN_CONFIG confirmation ret=%d\n", ret);
+out_config:
+    if (ret)
+        WRITE_ONCE(hw->pci_suspending, 1);
+    else
+        pr_emerg("AICPM DEBUG90: confirmed configuration restored; verify scan/connect\n");
+    goto out_rtnl;
 out_irq:
     enable_irq(pci->pci_dev->irq);
 out_rtnl:
@@ -989,6 +1063,7 @@ static int aicwf_pcie_init(struct aic_pci_dev *pciedev)
 		printk("request irq fail:%d\n", ret);
 		goto out_irq;
 	}
+    pciedev->debug90_irq_registered = true;
 
 	if(pciedev->chip_id == PRODUCT_ID_AIC8800D80) {
 		//# by G: msg waitlock at L1
@@ -1165,6 +1240,7 @@ static int aicwf_pcie_probe(struct pci_dev *pci_dev, const struct pci_device_id 
            * probe.
            */
           free_irq(pci_dev->irq, pciedev);
+          pciedev->debug90_irq_registered = false;
   
           if (pciedev->pci_bar0_vaddr) {
               iounmap(pciedev->pci_bar0_vaddr);
@@ -1227,7 +1303,8 @@ static void aicwf_pcie_remove(struct pci_dev *pci_dev)
     cancel_delayed_work_sync(&pci->debug88_reset_work);
 #endif
     device_remove_file(&pci_dev->dev, &dev_attr_debug85_reset);
-  rwnx_cmd_mgr_deinit(&bus_if->bus_priv.pci->cmd_mgr);
+  if (!pci->debug90_cmd_quiesced)
+      rwnx_cmd_mgr_deinit(&pci->cmd_mgr);
 
 #if (defined(CONFIG_NO_FIRMWARE_RELOAD) || defined(CONFIG_LOWPOWER))
   if(testmode == 1)
@@ -1245,7 +1322,10 @@ static void aicwf_pcie_remove(struct pci_dev *pci_dev)
 #ifdef CONFIG_WS
 	unregister_ws();
 #endif
-	free_irq(pci_dev->irq, pci);
+    if (pci->debug90_irq_registered) {
+        free_irq(pci_dev->irq, pci);
+        pci->debug90_irq_registered = false;
+    }
 	pci_disable_device(pci_dev);
 	if (pci->pci_bar0_vaddr) {
 		iounmap(pci->pci_bar0_vaddr);
@@ -2277,12 +2357,15 @@ int pcie_rxbuf_rep_thread(void *data)
 			//bus_if = g_rwnx_plat->pcidev->bus_if;
 			//rwnx_hw = g_rwnx_plat->pcidev->rwnx_hw;
 
-			if (bus_if->state == BUS_DOWN_ST)
+			if (READ_ONCE(bus_if->state) == BUS_DOWN_ST)
 				continue;
 
 			printk("%s trigger \n",__func__);
 			printk("trigger rwnx_hw = %px \n",rwnx_hw);
 			for(;atomic_read(&rwnx_hw->rxbuf_cnt) < rwnx_hw->ipc_env->rxbuf_nb;){
+                if (kthread_should_stop() ||
+                    READ_ONCE(rx_priv->pciedev->debug90_stopping))
+                    break;
 				if(rwnx_ipc_rxbuf_alloc(rwnx_hw)){
 					printk("pcie_rxbuf_rep_thread rxbuf alloc fail,now rxbuf_cnt = %d \n",atomic_read(&rwnx_hw->rxbuf_cnt));
 					msleep(10);
@@ -2321,8 +2404,16 @@ static int aicwf_pcie_bus_txmsg(struct device *dev, u8 *msg, uint msglen)
 {
     struct aicwf_bus *bus_if = dev_get_drvdata(dev);
     struct rwnx_hw *rwnx_hw = bus_if->bus_priv.pci->rwnx_hw;
+    int ret;
 
-	pcie_host_msg_push(rwnx_hw->ipc_env, msg, msglen);
+    if (!rwnx_hw || READ_ONCE(bus_if->bus_priv.pci->debug90_stopping))
+        return -ENODEV;
+    if (round_up((size_t)msglen, 4) >
+        sizeof(rwnx_hw->ipc_env->shared->msg_a2e_buf.msg))
+        return -EMSGSIZE;
+    ret = pcie_host_msg_push(rwnx_hw->ipc_env, msg, msglen);
+    if (ret)
+        return ret;
 	aicwf_pcie_txmsg_db(bus_if->bus_priv.pci);
 
 	//rwnx_data_dump("msg", msg, msglen);
@@ -2390,5 +2481,3 @@ void aicwf_pcie_bus_init(struct aic_pci_dev *pciedev)
 }
 
 #endif
-
-

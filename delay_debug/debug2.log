@@ -1,0 +1,666 @@
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [10:31:22] 
+$ git push
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 296 bytes | 296.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To steven.github.com:stevenjoe0906/WiFi_Bluetooth_Debug.git
+   843390c..e5995fc  dev -> dev
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [10:31:26] 
+$ cd scripts 
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug/scripts on git:dev o [10:31:28] 
+$ ./bt_baseline.sh 
+[sudo] password for steven: 
+
+===== CHECKPOINT A: cold-boot state before PCIe WiFi initialization =====
+-- AIC USB devices --
+Bus 001 Device 004: ID a69c:8d84 aicsemi AIC Wlan
+-- USB topology --
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/16p, 480M
+    |__ Port 009: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 010: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 010: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 012: Dev 004, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/10p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M
+-- Bluetooth class --
+total 0
+drwxr-xr-x  2 root root 0 Oct  5 10:25 .
+drwxr-xr-x 72 root root 0 Oct  5 10:25 ..
+-- AIC/Bluetooth modules --
+aic_btusb              81920  0
+bluetooth            1216512  1 aic_btusb
+
+===== BUILD: normal CONFIG_USB_BT path =====
+For this baseline, the command-line CFLAGS override disables the current
+DEBUG78 per-object -UCONFIG_USB_BT flag without changing the source tree.
+rm -rf *.o *.ko *.o.* *.mod.* modules.* Module.* .a* .o* .*.o.* *.mod .tmp* .cache.mk
+make -C /lib/modules/7.2.6-arch2-1/build M=/home/steven/dev/WiFi_Bluetooth_Debug/aic8800_linux_drvier/drivers ARCH=x86_64 CROSS_COMPILE= modules
+make[1]: Entering directory '/usr/lib/modules/7.2.6-arch2-1/build'
+make[2]: Entering directory '/home/steven/dev/WiFi_Bluetooth_Debug/aic8800_linux_drvier/drivers'
+warning: pahole version differs from the one used to build the kernel
+  The kernel was built with: 131
+  You are using:             132
+  CC [M]  rwnx_gki.o
+  CC [M]  rwnx_msg_tx.o
+  CC [M]  rwnx_msg_rx.o
+  CC [M]  rwnx_utils.o
+  CC [M]  rwnx_cmds.o
+  CC [M]  rwnx_irqs.o
+  CC [M]  rwnx_cfgfile.o
+  CC [M]  rwnx_strs.o
+  CC [M]  rwnx_rx.o
+  CC [M]  rwnx_tx.o
+  CC [M]  rwnx_txq.o
+  CC [M]  rwnx_main.o
+  CC [M]  rwnx_mod_params.o
+  CC [M]  rwnx_mesh.o
+rwnx_irqs.c:35:13: warning: no previous prototype for ‘rwnx_irq_hdlr’ [-Wmissing-prototypes]
+   35 | irqreturn_t rwnx_irq_hdlr(int irq, void *dev_id)
+      |             ^~~~~~~~~~~~~
+rwnx_msg_tx.c:176:18: warning: no previous prototype for ‘rwnx_cmd_malloc’ [-Wmissing-prototypes]
+  176 | struct rwnx_cmd *rwnx_cmd_malloc(void){
+      |                  ^~~~~~~~~~~~~~~
+rwnx_irqs.c:48:6: warning: no previous prototype for ‘rwnx_task’ [-Wmissing-prototypes]
+   48 | void rwnx_task(unsigned long data)
+      |      ^~~~~~~~~
+rwnx_msg_tx.c:205:6: warning: no previous prototype for ‘rwnx_cmd_free’ [-Wmissing-prototypes]
+  205 | void rwnx_cmd_free(struct rwnx_cmd *cmd){
+      |      ^~~~~~~~~~~~~
+rwnx_msg_tx.c:216:5: warning: no previous prototype for ‘rwnx_init_cmd_array’ [-Wmissing-prototypes]
+  216 | int rwnx_init_cmd_array(void){
+      |     ^~~~~~~~~~~~~~~~~~~
+rwnx_msg_tx.c:231:6: warning: no previous prototype for ‘rwnx_free_cmd_array’ [-Wmissing-prototypes]
+  231 | void rwnx_free_cmd_array(void){
+      |      ^~~~~~~~~~~~~~~~~~~
+rwnx_irqs.c:415:6: warning: no previous prototype for ‘rwnx_txrestart_task’ [-Wmissing-prototypes]
+  415 | void rwnx_txrestart_task(unsigned long data)
+      |      ^~~~~~~~~~~~~~~~~~~
+rwnx_utils.c:1184:6: warning: no previous prototype for ‘rwnx_pcie_shared_init’ [-Wmissing-prototypes]
+ 1184 | bool rwnx_pcie_shared_init(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+rwnx_utils.c:1226:5: warning: no previous prototype for ‘rwnx_init_aic’ [-Wmissing-prototypes]
+ 1226 | int rwnx_init_aic(struct rwnx_hw *rwnx_hw)
+      |     ^~~~~~~~~~~~~
+rwnx_utils.c:1242:6: warning: no previous prototype for ‘rwnx_aic_deinit’ [-Wmissing-prototypes]
+ 1242 | void rwnx_aic_deinit(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~
+rwnx_mod_params.c:299:6: warning: no previous prototype for ‘rwnx_get_countrycode_channels’ [-Wmissing-prototypes]
+  299 | void rwnx_get_countrycode_channels(struct wiphy *wiphy,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_tx.c:1272:5: warning: no previous prototype for ‘intf_tx’ [-Wmissing-prototypes]
+ 1272 | int intf_tx(struct rwnx_hw *priv,struct msg_buf *msg)
+      |     ^~~~~~~
+rwnx_cmds.c:361:6: warning: no previous prototype for ‘cmd_mgr_task_process’ [-Wmissing-prototypes]
+  361 | void cmd_mgr_task_process(struct work_struct *work)
+      |      ^~~~~~~~~~~~~~~~~~~~
+rwnx_rx.c:338:6: warning: no previous prototype for ‘rwnx_rx_data_skb_resend’ [-Wmissing-prototypes]
+  338 | void rwnx_rx_data_skb_resend(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+rwnx_txq.c:226:6: warning: no previous prototype for ‘rwnx_txq_flush’ [-Wmissing-prototypes]
+  226 | void rwnx_txq_flush(struct rwnx_hw *rwnx_hw, struct rwnx_txq *txq)
+      |      ^~~~~~~~~~~~~~
+rwnx_msg_rx.c: In function ‘rwnx_rx_sm_disconnect_ind’:
+rwnx_msg_rx.c:980:25: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  980 |                 macaddr = rwnx_vif->ndev->dev_addr;
+      |                         ^
+rwnx_msg_rx.c:986:33: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  986 |                         macaddr = rwnx_vif->ndev->dev_addr;
+      |                                 ^
+rwnx_msg_tx.c: In function ‘rwnx_send_add_if’:
+rwnx_msg_tx.c:573:39: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  573 |                 add_if_req_param->p2p = true;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+rwnx_msg_tx.c:576:9: note: here
+  576 |         case NL80211_IFTYPE_STATION:
+      |         ^~~~
+rwnx_msg_tx.c:586:39: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  586 |                 add_if_req_param->p2p = true;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+rwnx_msg_tx.c:589:9: note: here
+  589 |         case NL80211_IFTYPE_AP:
+      |         ^~~~
+rwnx_main.c:901:6: warning: no previous prototype for ‘rwnx_update_mesh_power_mode’ [-Wmissing-prototypes]
+  901 | void rwnx_update_mesh_power_mode(struct rwnx_vif *vif)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c: In function ‘rwnx_close’:
+rwnx_main.c:1380:116: warning: passing argument 2 of ‘rwnx_send_me_chan_config_req’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1380 |                                                         rwnx_send_me_chan_config_req (rwnx_hw, rwnx_hw->wiphy->regd->alpha2);
+      |                                                                                                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from rwnx_main.c:27:
+rwnx_msg_tx.h:75:65: note: expected ‘char *’ but argument is of type ‘const char *’
+   75 | int rwnx_send_me_chan_config_req(struct rwnx_hw *rwnx_hw, char *ccode);
+      |                                                           ~~~~~~^~~~~
+In file included from rwnx_defs.h:33,
+                 from rwnx_main.c:25:
+rwnx_main.c: At top level:
+rwnx_compat.h:402:9: warning: no previous prototype for ‘rwnx_select_queue’ [-Wmissing-prototypes]
+  402 |         rwnx_select_queue(dev, skb, sb_dev)
+      |         ^~~~~~~~~~~~~~~~~
+rwnx_main.c:1477:5: note: in expansion of macro ‘rwnx_select_queue’
+ 1477 | u16 rwnx_select_queue(struct net_device *dev, struct sk_buff *skb,
+      |     ^~~~~~~~~~~~~~~~~
+In file included from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/string.h:383,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/bitmap.h:13,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/cpumask.h:11,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/paravirt.h:19,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/irqflags.h:100,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/irqflags.h:18,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/special_insns.h:10,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/processor.h:25,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/timex.h:5,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/timex.h:67,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/time32.h:13,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/time.h:60,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/stat.h:19,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/module.h:13,
+                 from rwnx_main.c:13:
+rwnx_main.c: In function ‘rwnx_interface_add’:
+rwnx_main.c:1700:28: warning: passing argument 1 of ‘__builtin_memcpy’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1700 |                 memcpy(ndev->dev_addr, params->macaddr, ETH_ALEN);
+      |                        ~~~~^~~~~~~~~~
+/usr/lib/modules/7.2.6-arch2-1/build/include/linux/fortify-string.h:595:27: note: in definition of macro ‘__fortify_memcpy_chk’
+  595 |         __underlying_##op(p, q, __copy_size);                           \
+      |                           ^
+rwnx_main.c:1700:17: note: in expansion of macro ‘memcpy’
+ 1700 |                 memcpy(ndev->dev_addr, params->macaddr, ETH_ALEN);
+      |                 ^~~~~~
+rwnx_main.c:1700:28: note: expected ‘void *’ but argument is of type ‘const unsigned char *’
+/usr/lib/modules/7.2.6-arch2-1/build/include/linux/fortify-string.h:595:27: note: in definition of macro ‘__fortify_memcpy_chk’
+  595 |         __underlying_##op(p, q, __copy_size);                           \
+      |                           ^
+rwnx_main.c:1700:17: note: in expansion of macro ‘memcpy’
+ 1700 |                 memcpy(ndev->dev_addr, params->macaddr, ETH_ALEN);
+      |                 ^~~~~~
+rwnx_main.c: At top level:
+rwnx_main.c:1749:6: warning: no previous prototype for ‘aicwf_p2p_alive_timeout’ [-Wmissing-prototypes]
+ 1749 | void aicwf_p2p_alive_timeout(struct timer_list *t)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+rwnx_tx.c: In function ‘rwnx_select_txq’:
+rwnx_tx.c:344:26: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  344 |                 rwnx_vif = rwnx_vif->ap_vlan.master;
+      |                 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_tx.c:345:9: note: here
+  345 |         case NL80211_IFTYPE_AP:
+      |         ^~~~
+rwnx_rx.c:1855:5: warning: no previous prototype for ‘reord_flush_tid’ [-Wmissing-prototypes]
+ 1855 | int reord_flush_tid(struct aicwf_rx_priv *rx_priv, struct sk_buff *skb, u8 tid)
+      |     ^~~~~~~~~~~~~~~
+rwnx_rx.c:2049:6: warning: no previous prototype for ‘reord_rxframes_process’ [-Wmissing-prototypes]
+ 2049 | bool reord_rxframes_process(struct aicwf_rx_priv *rx_priv, struct reord_ctrl *preorder_ctrl, int bforced)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+rwnx_rx.c:2085:6: warning: no previous prototype for ‘reord_rxframes_ind’ [-Wmissing-prototypes]
+ 2085 | void reord_rxframes_ind(struct aicwf_rx_priv *rx_priv,
+      |      ^~~~~~~~~~~~~~~~~~
+rwnx_rx.c:2161:5: warning: no previous prototype for ‘reord_process_unit’ [-Wmissing-prototypes]
+ 2161 | int reord_process_unit(struct aicwf_rx_priv *rx_priv, struct sk_buff *skb, u16 seq_num, u8 tid, u8 forward)
+      |     ^~~~~~~~~~~~~~~~~~
+rwnx_txq.c: In function ‘rwnx_txq_vif_for_each_sta’:
+rwnx_txq.c:719:26: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  719 |                 rwnx_vif = rwnx_vif->ap_vlan.master;
+      |                 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_txq.c:720:9: note: here
+  720 |         case NL80211_IFTYPE_AP:
+      |         ^~~~
+rwnx_rx.c:2344:6: warning: no previous prototype for ‘remove_sec_hdr_mgmt_frame’ [-Wmissing-prototypes]
+ 2344 | void remove_sec_hdr_mgmt_frame(struct hw_rxhdr *hw_rxhdr, struct sk_buff *skb)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_rx.c:2370:6: warning: no previous prototype for ‘defrag_timeout_cb’ [-Wmissing-prototypes]
+ 2370 | void defrag_timeout_cb(struct timer_list *t)
+      |      ^~~~~~~~~~~~~~~~~
+rwnx_main.c:3167:6: warning: no previous prototype for ‘apm_staloss_work_process’ [-Wmissing-prototypes]
+ 3167 | void apm_staloss_work_process(struct work_struct *work)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:3282:6: warning: no previous prototype for ‘apm_probe_sta_work_process’ [-Wmissing-prototypes]
+ 3282 | void apm_probe_sta_work_process(struct work_struct *work)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_msg_tx.c: In function ‘rwnx_send_resume_restore’:
+rwnx_msg_tx.c:4163:55: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 4163 |                         all_param_req->add_if_req.p2p = true;
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+rwnx_msg_tx.c:4166:17: note: here
+ 4166 |                 case NL80211_IFTYPE_STATION:
+      |                 ^~~~
+rwnx_msg_tx.c:4174:55: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 4174 |                         all_param_req->add_if_req.p2p = true;
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+rwnx_msg_tx.c:4177:17: note: here
+ 4177 |                 case NL80211_IFTYPE_AP:
+      |                 ^~~~
+rwnx_main.c:3789:5: warning: no previous prototype for ‘rwnx_cfg80211_set_monitor_channel_’ [-Wmissing-prototypes]
+ 3789 | int rwnx_cfg80211_set_monitor_channel_(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:3802:5: warning: no previous prototype for ‘rwnx_cfg80211_probe_client’ [-Wmissing-prototypes]
+ 3802 | int rwnx_cfg80211_probe_client(struct wiphy *wiphy, struct net_device *dev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:3839:6: warning: no previous prototype for ‘rwnx_cfg80211_mgmt_frame_register’ [-Wmissing-prototypes]
+ 3839 | void rwnx_cfg80211_mgmt_frame_register(struct wiphy *wiphy,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:4439:5: warning: no previous prototype for ‘rwnx_cfg80211_channel_switch’ [-Wmissing-prototypes]
+ 4439 | int rwnx_cfg80211_channel_switch(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:4768:5: warning: no previous prototype for ‘rwnx_cfg80211_change_bss’ [-Wmissing-prototypes]
+ 4768 | int rwnx_cfg80211_change_bss(struct wiphy *wiphy, struct net_device *dev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:5688:5: warning: no previous prototype for ‘rwnx_ic_system_init’ [-Wmissing-prototypes]
+ 5688 | int rwnx_ic_system_init(struct rwnx_hw *rwnx_hw){
+      |     ^~~~~~~~~~~~~~~~~~~
+rwnx_main.c:5712:5: warning: no previous prototype for ‘rwnx_ic_rf_init’ [-Wmissing-prototypes]
+ 5712 | int rwnx_ic_rf_init(struct rwnx_hw *rwnx_hw){
+      |     ^~~~~~~~~~~~~~~
+rwnx_main.c:6348:6: warning: no previous prototype for ‘aicwf_hostif_fail’ [-Wmissing-prototypes]
+ 6348 | void aicwf_hostif_fail(void)
+      |      ^~~~~~~~~~~~~~~~~
+rwnx_main.c: In function ‘rwnx_cfg80211_mgmt_tx’:
+rwnx_main.c:4275:26: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 4275 |                 rwnx_vif = rwnx_vif->ap_vlan.master;
+      |                 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:4276:9: note: here
+ 4276 |         case NL80211_IFTYPE_AP:
+      |         ^~~~
+rwnx_main.c: In function ‘rwnx_fill_station_info’:
+rwnx_main.c:4923:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 4923 |                 sinfo->rxrate.he_ru_alloc = rx_vect1->he.ru_size;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:4924:9: note: here
+ 4924 |         case FORMATMOD_HE_SU:
+      |         ^~~~
+rwnx_main.c: In function ‘rwnx_cfg80211_change_iface’:
+rwnx_main.c:2258:36: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 2258 |                 vif->ap.generation = 0;
+      |                 ~~~~~~~~~~~~~~~~~~~^~~
+rwnx_main.c:2260:9: note: here
+ 2260 |         case NL80211_IFTYPE_AP:
+      |         ^~~~
+  CC [M]  rwnx_platform.o
+rwnx_main.c: In function ‘rwnx_interface_add’:
+rwnx_main.c:1660:38: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1660 |                 vif->ap.next_mesh_pm = NL80211_MESH_POWER_ACTIVE;
+      |                 ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_main.c:1662:9: note: here
+ 1662 |         case NL80211_IFTYPE_AP:
+      |         ^~~~
+  CC [M]  rwnx_pci.o
+  CC [M]  rwnx_dini.o
+In file included from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/string.h:383,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/bitmap.h:13,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/cpumask.h:11,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/paravirt.h:19,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/irqflags.h:100,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/irqflags.h:18,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/special_insns.h:10,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/arch/x86/include/asm/processor.h:25,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/sched.h:13,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/ratelimit.h:6,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/dev_printk.h:16,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/device.h:15,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/dma-mapping.h:5,
+                 from rwnx_rx.c:10:
+In function ‘fortify_memcpy_chk’,
+    inlined from ‘rwnx_rx_add_rtap_hdr’ at rwnx_rx.c:1322:3:
+/usr/lib/modules/7.2.6-arch2-1/build/include/linux/fortify-string.h:521:25: warning: call to ‘__write_overflow_field’ declared with attribute warning: detected write beyond size of field (1st parameter); maybe use struct_group()? [-Wattribute-warning]
+  521 |                         __write_overflow_field(p_size_field, size);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  rwnx_v7.o
+  CC [M]  ipc_host.o
+  CC [M]  rwnx_tdls.o
+  CC [M]  aic_vendor.o
+  CC [M]  md5.o
+  CC [M]  aicwf_compat_8800dc.o
+rwnx_platform.c:488:17: warning: this use of ‘defined’ may not be portable [-Wexpansion-to-defined]
+  488 |             #if CFG_USER_CHAN_MAX_TXPWR_EN
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:494:17: warning: this use of ‘defined’ may not be portable [-Wexpansion-to-defined]
+  494 |             #if CFG_USER_APM_PRBRSP_OFFLOAD_DISABLE
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:824:5: warning: no previous prototype for ‘rwnx_request_firmware_common’ [-Wmissing-prototypes]
+  824 | int rwnx_request_firmware_common(struct rwnx_hw *rwnx_hw, u32** buffer, const char *filename)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:846:6: warning: no previous prototype for ‘rwnx_release_firmware_common’ [-Wmissing-prototypes]
+  846 | void rwnx_release_firmware_common(u32** buffer)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c: In function ‘rwnx_plat_bin_fw_upload_2’:
+rwnx_platform.c:897:72: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  897 |                                 err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)cache_bypass_addr, (void *)&cache_bypass_val, sizeof(u32), AIC_TRAN_DRV2EMB, 1);
+      |                                                                        ^
+rwnx_platform.c:907:80: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  907 |                                         err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(fw_addr + i), dst + i/4, AIC_DMA_MPS_AIC8800D80, AIC_TRAN_DRV2EMB, rem);
+      |                                                                                ^
+rwnx_platform.c:918:72: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  918 |                                 err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(fw_addr + i), dst + i/4, size - i, AIC_TRAN_DRV2EMB, rem);
+      |                                                                        ^
+rwnx_platform.c:944:72: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  944 |                                 err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(fw_addr + i), dst + i/4, 1024, AIC_TRAN_DRV2EMB, rem);
+      |                                                                        ^
+rwnx_platform.c:955:64: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  955 |                         err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(fw_addr + i), dst + i/4, size - i, AIC_TRAN_DRV2EMB, rem);
+      |                                                                ^
+rwnx_platform.c: At top level:
+rwnx_platform.c:1273:5: warning: no previous prototype for ‘rwnx_atoi’ [-Wmissing-prototypes]
+ 1273 | int rwnx_atoi(char *value)
+      |     ^~~~~~~~~
+rwnx_platform.c:1300:6: warning: no previous prototype for ‘rwnx_plat_nvram_set_value’ [-Wmissing-prototypes]
+ 1300 | void rwnx_plat_nvram_set_value(char *command, char *value)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:1420:6: warning: no previous prototype for ‘rwnx_plat_nvram_set_value_v3’ [-Wmissing-prototypes]
+ 1420 | void rwnx_plat_nvram_set_value_v3(char *command, char *value)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:1691:6: warning: no previous prototype for ‘rwnx_plat_userconfig_parsing2’ [-Wmissing-prototypes]
+ 1691 | void rwnx_plat_userconfig_parsing2(char *buffer, int size)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:1753:6: warning: no previous prototype for ‘rwnx_plat_userconfig_parsing3’ [-Wmissing-prototypes]
+ 1753 | void rwnx_plat_userconfig_parsing3(char *buffer, int size)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:1818:6: warning: no previous prototype for ‘rwnx_plat_userconfig_parsing’ [-Wmissing-prototypes]
+ 1818 | void rwnx_plat_userconfig_parsing(struct rwnx_hw *rwnx_hw, char *buffer, int size)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:2038:5: warning: no previous prototype for ‘rwnx_plat_userconfig_upload_android’ [-Wmissing-prototypes]
+ 2038 | int rwnx_plat_userconfig_upload_android(struct rwnx_hw *rwnx_hw, char *fw_path, char *filename)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c: In function ‘patch_config’:
+rwnx_platform.c:2125:61: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2125 |                 tran_err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(rd_patch_addr), (void *)&config_base, sizeof(u32), AIC_TRAN_EMB2DRV, 1);
+      |                                                             ^
+rwnx_platform.c:2130:61: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2130 |                 tran_err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(aic_patch_addr), (void *)&aic_patch_str_base, sizeof(u32), AIC_TRAN_EMB2DRV, 1);
+      |                                                             ^
+rwnx_platform.c:2139:61: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2139 |                 tran_err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(rd_version_addr), (void *)&rd_version_val, sizeof(u32), AIC_TRAN_EMB2DRV, 1);
+      |                                                             ^
+rwnx_platform.c:2148:69: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2148 |                         tran_err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(patch_buff_addr), (void *)&patch_buff_base, sizeof(u32), AIC_TRAN_EMB2DRV, 1);
+      |                                                                     ^
+rwnx_platform.c:2158:26: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2158 |                 patch_0 =(volatile u32 *) (AIC_PATCH_ADDR(magic_num));
+      |                          ^
+rwnx_platform.c:2159:26: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2159 |                 patch_1 =(volatile u32 *) (AIC_PATCH_ADDR(magic_num_2));
+      |                          ^
+rwnx_platform.c:2187:26: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2187 |                 patch_2 =(volatile u32 *) (AIC_PATCH_ADDR(pair_start));
+      |                          ^
+rwnx_platform.c:2194:26: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2194 |                 patch_3 =(volatile u32 *) (AIC_PATCH_ADDR(pair_count));
+      |                          ^
+rwnx_platform.c:2203:34: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2203 |                         patch_4 =(volatile u32 *) (start_addr+8*cnt);
+      |                                  ^
+rwnx_platform.c:2210:34: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2210 |                         patch_5 =(volatile u32 *) (start_addr+8*cnt + 4);
+      |                                  ^
+rwnx_platform.c:2223:42: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2223 |                                 patch_6 =(volatile u32 *) (start_addr+8*cnt);
+      |                                          ^
+rwnx_platform.c:2230:42: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2230 |                                 patch_7 =(volatile u32 *) (start_addr+8*cnt + 4);
+      |                                          ^
+rwnx_platform.c:2241:34: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2241 |                         patch_8 =(volatile u32 *) (AIC_PATCH_ADDR(block_size[cnt]));
+      |                                  ^
+  CC [M]  aicwf_compat_8800d80.o
+  CC [M]  regdb.o
+rwnx_platform.c: In function ‘aicbt_patch_table_load’:
+rwnx_platform.c:3320:77: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 3320 |                                 tran_err = aicwf_pcie_tran(rwnx_hw->pcidev, (void *)(*data), (void *)(data + 1), sizeof(u32), AIC_TRAN_DRV2EMB, 1);
+      |                                                                             ^
+rwnx_platform.c: At top level:
+rwnx_platform.c:3353:5: warning: no previous prototype for ‘aicbt_ext_patch_data_load’ [-Wmissing-prototypes]
+ 3353 | int aicbt_ext_patch_data_load(struct rwnx_hw *rwnx_hw, struct aicbt_patch_info_t *patch_info)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+rwnx_platform.c: In function ‘aicbt_ext_patch_data_load’:
+rwnx_platform.c:3371:64: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 3371 |                         ret = aicwf_pcie_tran(rwnx_hw->pcidev, (void*)mem_w_add, &mem_w_data, 4, AIC_TRAN_DRV2EMB, rem);
+      |                                                                ^
+rwnx_platform.c:3376:64: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 3376 |                         ret = aicwf_pcie_tran(rwnx_hw->pcidev, (void*)mem_w_add, &mem_w_data, 4, AIC_TRAN_DRV2EMB, rem);
+      |                                                                ^
+rwnx_platform.c:3384:64: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 3384 |                         ret = aicwf_pcie_tran(rwnx_hw->pcidev, (void*)mem_w_add, &mem_w_data, 4, AIC_TRAN_DRV2EMB, rem);
+      |                                                                ^
+rwnx_platform.c: At top level:
+rwnx_platform.c:3529:6: warning: no previous prototype for ‘rwnx_plat_bt_halt’ [-Wmissing-prototypes]
+ 3529 | void rwnx_plat_bt_halt(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~~~
+rwnx_platform.c:3545:6: warning: no previous prototype for ‘rwnx_plat_bt_clear’ [-Wmissing-prototypes]
+ 3545 | void rwnx_plat_bt_clear(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~~~~
+rwnx_platform.c:3568:6: warning: no previous prototype for ‘rwnx_plat_fmac_halt’ [-Wmissing-prototypes]
+ 3568 | void rwnx_plat_fmac_halt(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~~~~~
+rwnx_platform.c:3584:6: warning: no previous prototype for ‘rwnx_plat_fmac_clear’ [-Wmissing-prototypes]
+ 3584 | void rwnx_plat_fmac_clear(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~~~~~~
+rwnx_pci.c:85:5: warning: no previous prototype for ‘rwnx_pci_register_drv’ [-Wmissing-prototypes]
+   85 | int rwnx_pci_register_drv(void)
+      |     ^~~~~~~~~~~~~~~~~~~~~
+rwnx_pci.c:90:6: warning: no previous prototype for ‘rwnx_pci_unregister_drv’ [-Wmissing-prototypes]
+   90 | void rwnx_pci_unregister_drv(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+rwnx_dini.c:104:5: warning: no previous prototype for ‘rwnx_cfpga_irq_enable’ [-Wmissing-prototypes]
+  104 | int rwnx_cfpga_irq_enable(struct rwnx_hw *rwnx_hw)
+      |     ^~~~~~~~~~~~~~~~~~~~~
+rwnx_dini.c:128:5: warning: no previous prototype for ‘rwnx_cfpga_irq_disable’ [-Wmissing-prototypes]
+  128 | int rwnx_cfpga_irq_disable(struct rwnx_hw *rwnx_hw)
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  aicwf_rx_prealloc.o
+  CC [M]  aic_priv_cmd.o
+In file included from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/array_size.h:5,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/kernel.h:16,
+                 from /usr/lib/modules/7.2.6-arch2-1/build/include/linux/interrupt.h:6,
+                 from rwnx_defs.h:16,
+                 from rwnx_tdls.h:16,
+                 from rwnx_tdls.c:16:
+rwnx_tdls.c: In function ‘rwnx_ac_from_wmm’:
+/usr/lib/modules/7.2.6-arch2-1/build/include/linux/compiler.h:77:25: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/modules/7.2.6-arch2-1/build/include/asm-generic/bug.h:125:9: note: in expansion of macro ‘unlikely’
+  125 |         unlikely(__ret_warn_on);                                        \
+      |         ^~~~~~~~
+rwnx_tdls.c:269:17: note: in expansion of macro ‘WARN_ON_ONCE’
+  269 |                 WARN_ON_ONCE(1);
+      |                 ^~~~~~~~~~~~
+rwnx_tdls.c:270:9: note: here
+  270 |         case 0:
+      |         ^~~~
+  CC [M]  rwnx_radar.o
+  CC [M]  rwnx_debugfs.o
+aic_vendor.c:32:5: warning: no previous prototype for ‘aic_dev_start_mkeep_alive’ [-Wmissing-prototypes]
+   32 | int aic_dev_start_mkeep_alive(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+aic_vendor.c:60:5: warning: no previous prototype for ‘aic_dev_stop_mkeep_alive’ [-Wmissing-prototypes]
+   60 | int aic_dev_stop_mkeep_alive(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif, u8 mkeep_alive_id)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+aic_vendor.c:890:5: warning: no previous prototype for ‘aicwf_vendor_init’ [-Wmissing-prototypes]
+  890 | int aicwf_vendor_init(struct wiphy *wiphy)
+      |     ^~~~~~~~~~~~~~~~~
+aicwf_compat_8800dc.c:192:5: warning: no previous prototype for ‘aicwf_set_rf_config_8800dc’ [-Wmissing-prototypes]
+  192 | int aicwf_set_rf_config_8800dc(struct rwnx_hw *rwnx_hw, struct mm_set_rf_calib_cfm *cfm){
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+aicwf_compat_8800dc.c:222:9: warning: no previous prototype for ‘rwnx_plat_userconfig_load_8800dc’ [-Wmissing-prototypes]
+  222 | int     rwnx_plat_userconfig_load_8800dc(struct rwnx_hw *rwnx_hw){
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  rwnx_fw_trace.o
+  CC [M]  aicwf_tcp_ack.o
+  CC [M]  aicwf_pcie.o
+  CC [M]  aicwf_txrxif.o
+  CC [M]  pcie_host.o
+  CC [M]  aicwf_pcie_api.o
+aic_priv_cmd.c:215:14: warning: no previous prototype for ‘command_strtoul’ [-Wmissing-prototypes]
+  215 | unsigned int command_strtoul(const char *cp, char **endp, unsigned int base)
+      |              ^~~~~~~~~~~~~~~
+aic_priv_cmd.c:248:5: warning: no previous prototype for ‘str_starts’ [-Wmissing-prototypes]
+  248 | int str_starts(const char *str, const char *start)
+      |     ^~~~~~~~~~
+aic_priv_cmd.c:1653:5: warning: no previous prototype for ‘handle_private_cmd’ [-Wmissing-prototypes]
+ 1653 | int handle_private_cmd(struct net_device *net, char *command, u32 cmd_len)
+      |     ^~~~~~~~~~~~~~~~~~
+aic_priv_cmd.c:1759:5: warning: no previous prototype for ‘rwnx_atoi2’ [-Wmissing-prototypes]
+ 1759 | int rwnx_atoi2(char *value, int c_len)
+      |     ^~~~~~~~~~
+aic_priv_cmd.c:1785:6: warning: no previous prototype for ‘set_mon_chan’ [-Wmissing-prototypes]
+ 1785 | void set_mon_chan(struct rwnx_vif *vif, char *parameter){
+      |      ^~~~~~~~~~~~
+aic_priv_cmd.c:1815:6: warning: no previous prototype for ‘aicwf_pcie_dump’ [-Wmissing-prototypes]
+ 1815 | void aicwf_pcie_dump(struct rwnx_hw *rwnx_hw)
+      |      ^~~~~~~~~~~~~~~
+aicwf_tcp_ack.c:19:6: warning: no previous prototype for ‘intf_tcp_drop_msg’ [-Wmissing-prototypes]
+   19 | void intf_tcp_drop_msg(struct rwnx_hw *priv,
+      |      ^~~~~~~~~~~~~~~~~
+aicwf_tcp_ack.c:32:6: warning: no previous prototype for ‘tcp_ack_timeout’ [-Wmissing-prototypes]
+   32 | void tcp_ack_timeout(struct timer_list *t)
+      |      ^~~~~~~~~~~~~~~
+aicwf_tcp_ack.c:132:5: warning: no previous prototype for ‘tcp_check_quick_ack’ [-Wmissing-prototypes]
+  132 | int tcp_check_quick_ack(unsigned char *buf,
+      |     ^~~~~~~~~~~~~~~~~~~
+aicwf_tcp_ack.c:225:5: warning: no previous prototype for ‘tcp_check_ack’ [-Wmissing-prototypes]
+  225 | int tcp_check_ack(unsigned char *buf,
+      |     ^~~~~~~~~~~~~
+aicwf_tcp_ack.c:269:5: warning: no previous prototype for ‘tcp_ack_match’ [-Wmissing-prototypes]
+  269 | int tcp_ack_match(struct tcp_ack_manage *ack_m,
+      |     ^~~~~~~~~~~~~
+aicwf_tcp_ack.c:297:6: warning: no previous prototype for ‘tcp_ack_update’ [-Wmissing-prototypes]
+  297 | void tcp_ack_update(struct tcp_ack_manage *ack_m)
+      |      ^~~~~~~~~~~~~~
+aicwf_tcp_ack.c:322:5: warning: no previous prototype for ‘tcp_ack_alloc_index’ [-Wmissing-prototypes]
+  322 | int tcp_ack_alloc_index(struct tcp_ack_manage *ack_m)
+      |     ^~~~~~~~~~~~~~~~~~~
+aicwf_tcp_ack.c:361:5: warning: no previous prototype for ‘tcp_ack_handle’ [-Wmissing-prototypes]
+  361 | int tcp_ack_handle(struct msg_buf *new_msgbuf,
+      |     ^~~~~~~~~~~~~~
+aicwf_tcp_ack.c:448:5: warning: no previous prototype for ‘tcp_ack_handle_new’ [-Wmissing-prototypes]
+  448 | int tcp_ack_handle_new(struct msg_buf *new_msgbuf,
+      |     ^~~~~~~~~~~~~~~~~~
+aicwf_pcie.c:258:13: warning: no previous prototype for ‘aicwf_pcie_irq_hdlr’ [-Wmissing-prototypes]
+  258 | irqreturn_t aicwf_pcie_irq_hdlr(int irq, void *dev_id)
+      |             ^~~~~~~~~~~~~~~~~~~
+aicwf_pcie.c: In function ‘aicwf_disconnect_inform’:
+aicwf_pcie.c:590:25: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  590 |                 macaddr = rwnx_vif->ndev->dev_addr;
+      |                         ^
+aicwf_pcie.c:596:33: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  596 |                         macaddr = rwnx_vif->ndev->dev_addr;
+      |                                 ^
+aicwf_pcie_api.c:36:6: warning: no previous prototype for ‘aic_pcie_map_set’ [-Wmissing-prototypes]
+   36 | void aic_pcie_map_set(struct aic_pci_dev *adev, u8 idx, u32 base, u32 limt, u32 addr)
+      |      ^~~~~~~~~~~~~~~~
+aicwf_pcie_api.c: In function ‘aicwf_pcie_dma’:
+aicwf_pcie_api.c:155:23: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  155 |         adma->src   = (u32)src;
+      |                       ^
+aicwf_pcie_api.c:156:23: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  156 |         adma->dst   = (u32)dst;
+      |                       ^
+aicwf_pcie_api.c:165:19: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  165 |     adma->src   = (u32)src;
+      |                   ^
+aicwf_pcie_api.c:166:19: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  166 |     adma->dst   = (u32)dst;
+      |                   ^
+aicwf_pcie_api.c: In function ‘aicwf_pcie_test_dma’:
+aicwf_pcie_api.c:290:20: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  290 |     addr_emb     = (void *)aic_map_shrm_addr + off;
+      |                    ^
+rwnx_debugfs.c: In function ‘rwnx_dbgfs_rc_fixed_rate_idx_write’:
+rwnx_debugfs.c:1982:13: warning: the comparison will always evaluate as ‘false’ for the address of ‘mac’ will never be NULL [-Waddress]
+ 1982 |     if (mac == NULL)
+      |             ^~
+rwnx_debugfs.c:1968:8: note: ‘mac’ declared here
+ 1968 |     u8 mac[6];
+      |        ^~~
+rwnx_debugfs.c: At top level:
+rwnx_debugfs.c:2329:6: warning: no previous prototype for ‘_rwnx_dbgfs_rc_stat_write’ [-Wmissing-prototypes]
+ 2329 | void _rwnx_dbgfs_rc_stat_write(struct rwnx_debugfs *rwnx_debugfs, uint8_t sta_idx)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+aicwf_pcie.c: At top level:
+aicwf_pcie.c:442:12: warning: ‘aicwf_resume_access’ defined but not used [-Wunused-function]
+  442 | static int aicwf_resume_access(void)
+      |            ^~~~~~~~~~~~~~~~~~~
+rwnx_radar.c:903:22: warning: no previous prototype for ‘pri_detector_init’ [-Wmissing-prototypes]
+  903 | struct pri_detector *pri_detector_init(struct dfs_pattern_detector *dpd,
+      |                      ^~~~~~~~~~~~~~~~~
+rwnx_radar.c:1072:6: warning: no previous prototype for ‘print_radar_detect_info’ [-Wmissing-prototypes]
+ 1072 | void print_radar_detect_info(struct pri_detector *pde, struct pri_sequence *ps)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+pcie_host.c:8:6: warning: no previous prototype for ‘aicwf_pcie_host_init’ [-Wmissing-prototypes]
+    8 | void aicwf_pcie_host_init(struct ipc_host_env_tag *env, void *cb,  struct ipc_shared_env_tag *shared_env_ptr, void *pthis)
+      |      ^~~~~~~~~~~~~~~~~~~~
+  LD [M]  aic8800D80_fdrv.o
+  MODPOST Module.symvers
+  CC [M]  aic8800D80_fdrv.mod.o
+  CC [M]  .module-common.o
+  LD [M]  aic8800D80_fdrv.ko
+  BTF [M] aic8800D80_fdrv.ko
+make[2]: Leaving directory '/home/steven/dev/WiFi_Bluetooth_Debug/aic8800_linux_drvier/drivers'
+make[1]: Leaving directory '/usr/lib/modules/7.2.6-arch2-1/build'
+
+===== LOAD: normal PCIe WiFi initialization =====
+=== Modules ===
+aic8800D80_fdrv       868352  0
+netconsole             53248  0
+aic_btusb              81920  0
+
+=== AIC8800 PCI device ===
+05:00.0 Network controller [0280]: AIC Semiconductor (Shanghai) CO., Ltd. Device [a69c:8d80]
+	Subsystem: Device [0002:0001]
+	Kernel driver in use: aic8800D80_fdrv
+
+=== AIC8800 WiFi interface ===
+5: wlp5s0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN mode DORMANT group default qlen 1000
+    link/ether ec:1a:c3:07:72:9a brd ff:ff:ff:ff:ff:ff
+    altname wlxec1ac307729a
+
+=== Wired netconsole interface ===
+2: enp0s31f6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx4cedfb46fbc4
+    inet6 240e:391:eda:c9a0:3e49:8d63:37ae:20fc/64 scope global dynamic noprefixroute 
+       valid_lft 258947sec preferred_lft 172547sec
+    inet6 fe80::b590:11be:cc3e:e72c/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+
+=== Kernel suspend/debug state ===
+console_suspend: N
+pm_test: [none] core processors platform devices freezer
+mem_sleep: s2idle [deep]
+pm_debug_messages: 1
+pm_print_times: 1
+sysrq: 1
+
+=== Kernel command line ===
+BOOT_IMAGE=/vmlinuz-linux root=UUID=f2a7937a-0f16-49e6-8fe8-dfd1f8c6f8e9 rw loglevel=3 quiet no_console_suspend ignore_loglevel
+
+=== Netconsole test ===
+Sent NETCONSOLE_INFO_TEST and NETCONSOLE_EMERG_TEST.
+
+===== CHECKPOINT B: after PCIe WiFi initialization, before suspend =====
+-- AIC USB devices --
+Bus 001 Device 005: ID a69c:8d85 AICSemi AIC 8800D80
+-- USB topology --
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/16p, 480M
+    |__ Port 009: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 010: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 010: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 012: Dev 005, If 0, Class=Wireless, Driver=aic_btusb, 480M
+    |__ Port 012: Dev 005, If 1, Class=Wireless, Driver=aic_btusb, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/10p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M
+-- Bluetooth class --
+total 0
+drwxr-xr-x  2 root root 0 Oct  5 10:31 .
+drwxr-xr-x 73 root root 0 Oct  5 10:31 ..
+lrwxrwxrwx  1 root root 0 Oct  5 10:31 hci0 -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-12/1-12:1.0/bluetooth/hci0
+-- AIC/Bluetooth modules --
+aic8800D80_fdrv       868352  0
+aic_btusb              81920  0
+bluetooth            1216512  35 btrtl,aic_btusb,btmtk,btintel,btbcm,bnep,btusb,rfcomm
+
+Baseline capture complete. DO NOT SUSPEND YET.
+Compare the AIC USB PID at CHECKPOINT A and CHECKPOINT B first.
+

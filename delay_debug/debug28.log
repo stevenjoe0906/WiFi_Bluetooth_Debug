@@ -1,0 +1,143 @@
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [19:00:43] 
+$ bt_autoconnect_since=$(date '+%Y-%m-%d %H:%M:%S')
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [19:01:04] 
+$ sudo systemctl suspend
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [19:01:12] 
+$ bluetoothctl info 38:18:4C:4B:E2:E2   
+Device 38:18:4C:4B:E2:E2 (public)
+	Name: WH-1000XM3
+	Alias: WH-1000XM3
+	Class: 0x00240404 (2360324)
+	Icon: audio-headset
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Vendor specific           (00000000-deca-fade-deca-deafdecacaff)
+	UUID: Headset                   (00001108-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Cont.. (0000110f-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Headset HS                (00001131-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (7b265b0e-2232-4d45-bef4-bb8ae62f813d)
+	UUID: Vendor specific           (8a482a08-5507-42ac-b673-a88df48b3fc7)
+	UUID: Vendor specific           (96cc203e-5068-46ad-b32d-e316f5e069ba)
+	UUID: Vendor specific           (b9b213ce-eeab-49e4-8fd9-aa478ed1b26b)
+	Modalias: usb:v054Cp0CD3d0422
+	Battery Percentage: 0x64 (100)
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [19:02:40] 
+$ wpctl status
+PipeWire 'pipewire-0' [1.6.9, steven@archlinux, cookie:960788333]
+ └─ Clients:
+        32. xdg-desktop-portal                  [1.6.9, steven@archlinux, pid:1300]
+        35. WirePlumber [client]                [1.6.9, steven@archlinux, pid:7183]
+        42. WirePlumber                         [1.6.9, steven@archlinux, pid:7183]
+        56. pipewire                            [1.6.9, steven@archlinux, pid:1990]
+        57. Firefox                             [1.6.9, steven@archlinux, pid:1361]
+        64. WirePlumber [client]                [1.6.9, steven@archlinux, pid:7183]
+        75. wpctl                               [1.6.9, steven@archlinux, pid:7750]
+
+Audio
+ ├─ Devices:
+ │      48. GP106 High Definition Audio Controller [alsa]
+ │      60. Built-in Audio                      [alsa]
+ │      61. WH-1000XM3                          [bluez5]
+ │  
+ ├─ Sinks:
+ │      38. Built-in Audio Analog Stereo        [vol: 0.40]
+ │  *   39. WH-1000XM3                          [vol: 0.13]
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │    - loopback-7183-20                                            
+ │  *   36. bluez_input.38:18:4C:4B:E2:E2                                [Audio/Source]
+ │      55. bluez_capture_internal.38:18:4C:4B:E2:E2                     [Stream/Input/Audio/Internal]
+ │  
+ └─ Streams:
+        70. Firefox                                                     
+             50. output_FR       > WH-1000XM3:playback_FR	[init]
+             58. output_FL       > WH-1000XM3:playback_FL	[init]
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    bluez_output.38_18_4C_4B_E2_E2.1
+         1. Audio/Source  alsa_input.pci-0000_00_1f.3.analog-stereo
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [19:03:07] 
+$ journalctl --user -b -u wireplumber \
+  --since "$bt_autoconnect_since" --no-pager
+Oct 05 19:01:12 archlinux wireplumber[7183]: wp-event-dispatcher: <WpAsyncEventHook:0x55785ef8ba20> failed: <WpSiStandardLink:0x55785f219400> link failed: 2 of 2 PipeWire links failed to activate
+Oct 05 19:02:28 archlinux wireplumber[7183]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [19:03:14] 
+$ sudo journalctl -b -u bluetooth \
+  --since "$bt_autoconnect_since" --no-pager
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/ldac
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/aptx_hd
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aptx_hd
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/aptx
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aptx
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/aac
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aac
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/opus_g
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/opus_g
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/sbc
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/sbc
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/faststream
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/opus_05
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/opus_05
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Oct 05 19:01:12 archlinux bluetoothd[504]: Endpoint unregistered: sender=:1.123 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Oct 05 19:02:27 archlinux bluetoothd[504]: Battery Provider Manager destroyed
+Oct 05 19:02:28 archlinux bluetoothd[504]: Battery Provider Manager created
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/ldac
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/aptx_hd
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aptx_hd
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/aptx
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aptx
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/aac
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aac
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/opus_g
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/opus_g
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/sbc
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/sbc
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/faststream
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/opus_05
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/opus_05
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Oct 05 19:02:28 archlinux bluetoothd[504]: Endpoint registered: sender=:1.131 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Oct 05 19:02:32 archlinux bluetoothd[504]: profiles/audio/a2dp.c:load_remote_sep() Unable to load LastUsed: rseid 5 not found
+Oct 05 19:02:46 archlinux bluetoothd[504]: /org/bluez/hci0/dev_38_18_4C_4B_E2_E2/sep5/fd0: fd(29) ready
+

@@ -430,27 +430,24 @@ static int aicwf_resume_fw_only(void)
     patch_config(rwnx_hw);
 
     /*
-     * DEBUG80: isolate the first operation in pcie_reset_firmware().
+     * DEBUG82:
+     * Delay the complete firmware-reset sequence by 1000 ms.
      *
-     * Program the FMAC reset vector only. Do NOT assert/clear the
-     * firmware reset bit at SCTL + 0x128 / +0x12c.
+     * Goal: test whether the Bluetooth USB failure is caused by
+     * executing the shared-chip reset concurrently with USB resume.
      */
-    pr_emerg("AICPM DEBUG80: before SCTL+0x044 firmware address write\n");
+    pr_emerg("AICPM DEBUG82: before 1000ms delay\n");
+
+    msleep(1000);
+
+    pr_emerg("AICPM DEBUG82: after 1000ms delay\n");
+    pr_emerg("AICPM DEBUG82: before complete firmware reset sequence\n");
 
     writel(RAM_FMAC_FW_ADDR, rwnx_hw->pcidev->emb_sctl + 0x044);
-
-    pr_emerg("AICPM DEBUG80: after SCTL+0x044 firmware address write\n");
-
-    /*
-     * DEBUG81: execute the second operation from pcie_reset_firmware().
-     * Still skip SCTL + 0x12c so we can isolate the +0x128 write.
-     */
-    pr_emerg("AICPM DEBUG81: before SCTL+0x128 reset-control write\n");
-
     writel((1 << 5), rwnx_hw->pcidev->emb_sctl + 0x128);
+    writel((1 << 5), rwnx_hw->pcidev->emb_sctl + 0x12c);
 
-    pr_emerg("AICPM DEBUG81: after SCTL+0x128 reset-control write\n");
-    pr_emerg("AICPM DEBUG81: SKIPPING SCTL+0x12c reset-control write\n");
+    pr_emerg("AICPM DEBUG82: after complete firmware reset sequence\n");
 
     pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
 

@@ -459,6 +459,13 @@ static int aicwf_resume_fw_only(void)
     if (ret)
         return ret;
 
+    pr_emerg("AICPM DEBUG87: loading BT extension patch count=%u\n",
+             patch_info.ext_patch_nb);
+    ret = aicbt_ext_patch_data_load(rwnx_hw, &patch_info);
+    pr_emerg("AICPM DEBUG87: BT extension patch load ret=%d\n", ret);
+    if (ret)
+        return ret;
+
     pr_emerg("AICPM DEBUG52: loading BT patch table\n");
 
     ret = aicbt_patch_table_load(rwnx_hw, head);

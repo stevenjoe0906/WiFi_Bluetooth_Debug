@@ -468,12 +468,20 @@ static int aicwf_resume_fw_only(void)
     mdelay(15);
 #endif
 
-    pr_emerg("AICPM DEBUG52: uploading FMAC\n");
-
+    /* DEBUG86: match fresh probe's FMAC image selection. */
+#ifdef CONFIG_USB_BT
+    pr_emerg("AICPM DEBUG86: uploading FMAC %s\n", RWNX_PCIE_FW_BT_NAME);
+    ret = rwnx_plat_bin_fw_upload_2(
+        rwnx_hw,
+        RAM_FMAC_FW_ADDR,
+        RWNX_PCIE_FW_BT_NAME);
+#else
+    pr_emerg("AICPM DEBUG86: uploading FMAC %s\n", RWNX_PCIE_FW_NAME);
     ret = rwnx_plat_bin_fw_upload_2(
         rwnx_hw,
         RAM_FMAC_FW_ADDR,
         RWNX_PCIE_FW_NAME);
+#endif
     if (ret)
         return ret;
 

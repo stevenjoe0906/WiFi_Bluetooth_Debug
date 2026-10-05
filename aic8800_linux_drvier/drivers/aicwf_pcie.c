@@ -440,7 +440,17 @@ static int aicwf_resume_fw_only(void)
     writel(RAM_FMAC_FW_ADDR, rwnx_hw->pcidev->emb_sctl + 0x044);
 
     pr_emerg("AICPM DEBUG80: after SCTL+0x044 firmware address write\n");
-    pr_emerg("AICPM DEBUG80: SKIPPING SCTL+0x128 and SCTL+0x12c reset writes\n");
+
+    /*
+     * DEBUG81: execute the second operation from pcie_reset_firmware().
+     * Still skip SCTL + 0x12c so we can isolate the +0x128 write.
+     */
+    pr_emerg("AICPM DEBUG81: before SCTL+0x128 reset-control write\n");
+
+    writel((1 << 5), rwnx_hw->pcidev->emb_sctl + 0x128);
+
+    pr_emerg("AICPM DEBUG81: after SCTL+0x128 reset-control write\n");
+    pr_emerg("AICPM DEBUG81: SKIPPING SCTL+0x12c reset-control write\n");
 
     pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
 

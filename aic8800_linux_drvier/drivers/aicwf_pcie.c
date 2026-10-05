@@ -429,12 +429,18 @@ static int aicwf_resume_fw_only(void)
 
     patch_config(rwnx_hw);
 
-    pr_emerg("AICPM DEBUG52: resetting firmware\n");
+    /*
+     * DEBUG80: isolate the first operation in pcie_reset_firmware().
+     *
+     * Program the FMAC reset vector only. Do NOT assert/clear the
+     * firmware reset bit at SCTL + 0x128 / +0x12c.
+     */
+    pr_emerg("AICPM DEBUG80: before SCTL+0x044 firmware address write\n");
 
-    /* Do NOT execute this in Debug79 */
-    // pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
-    
-    pr_emerg("AICPM DEBUG79: SKIPPING pcie_reset_firmware\n");
+    writel(RAM_FMAC_FW_ADDR, rwnx_hw->pcidev->emb_sctl + 0x044);
+
+    pr_emerg("AICPM DEBUG80: after SCTL+0x044 firmware address write\n");
+    pr_emerg("AICPM DEBUG80: SKIPPING SCTL+0x128 and SCTL+0x12c reset writes\n");
 
     pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
 

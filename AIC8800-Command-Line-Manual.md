@@ -194,6 +194,63 @@ sudo nmcli device reapply wlp5s0
 sudo nmcli device reapply enp0s31f6
 ```
 
+### Enable Wake-on-LAN through Ethernet
+
+Your phone can send a magic packet over home WiFi to the computer's wired Ethernet adapter. Keep the computer's Ethernet cable connected and its Ethernet connection active. WiFi can remain the preferred Internet connection using the metrics above.
+
+First check hardware support:
+
+```bash
+sudo ethtool enp0s31f6 | grep -E 'Supports Wake-on|Wake-on'
+```
+
+`Supports Wake-on` must include `g`, meaning magic-packet wake. Stop if it does not, or if the command fails. If `ethtool` is missing, install the `ethtool` package using your normal Arch package-management procedure.
+
+Save the wake setting in the Ethernet profile, activate it, and apply magic-packet wake immediately:
+
+```bash
+sudo nmcli connection modify "Wired connection 1" \
+  802-3-ethernet.wake-on-lan magic
+sudo nmcli connection up id "Wired connection 1" ifname enp0s31f6
+sudo ethtool -s enp0s31f6 wol g
+sudo ethtool enp0s31f6 | grep -E 'Supports Wake-on|Wake-on'
+```
+
+Expect `Wake-on: g`. The NetworkManager profile setting persists for future activations; the `ethtool` command changes the current adapter setting. Verify again after reboot or profile changes if wake stops working. `Wake-on: g` confirms configuration, but successful wake from suspend must still be tested.
+
+Get the Ethernet MAC address and the network broadcast address:
+
+```bash
+cat /sys/class/net/enp0s31f6/address
+ip -4 addr show dev enp0s31f6
+```
+
+Configure a Wake-on-LAN app on your phone:
+
+| App field | Value |
+| --- | --- |
+| MAC address | Ethernet address printed above; not the WiFi address |
+| Destination/broadcast address | Address following `brd` in the Ethernet IPv4 output |
+| UDP port | `9` |
+
+Keep the phone on the same home network, rather than mobile data or isolated guest WiFi. Local-network permissions must be allowed if the phone requests them. A router or access point that blocks broadcasts between WiFi and Ethernet can prevent delivery.
+
+Test once:
+
+```bash
+sudo systemctl suspend
+```
+
+After the computer suspends, send the wake packet from the phone. Once it resumes and networking returns, SSH can connect; SSH itself does not perform this wake operation. If the packet fails to wake it, use a brief power-button press and check the motherboard's UEFI LAN/PCIe wake settings. No cold reboot is needed for the Linux configuration above.
+
+To disable magic-packet wake intentionally:
+
+```bash
+sudo nmcli connection modify "Wired connection 1" \
+  802-3-ethernet.wake-on-lan 0
+sudo ethtool -s enp0s31f6 wol d
+```
+
 ### Keep Ethernet from automatically connecting after reboot
 
 Optional: disable autoconnect for the saved wired profile, then disconnect it now:
@@ -369,5 +426,6 @@ Automatic WiFi and Bluetooth module loading has been verified after reboot for t
 
 - [NetworkManager nmcli reference](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) and [examples](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli-examples.html).
 - [NetworkManager connection settings, including route metrics](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html).
+- [ethtool reference, including Wake-on-LAN flags](https://man.archlinux.org/man/ethtool.8.en).
 - [BlueZ bluetoothctl reference](https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst).
 - [WirePlumber wpctl reference](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) and [Bluetooth configuration](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/bluetooth.html).

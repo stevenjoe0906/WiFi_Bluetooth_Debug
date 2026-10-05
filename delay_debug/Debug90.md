@@ -27,84 +27,26 @@ worker before WiFi/IPC memory is freed. The IRQ handler and IRQ tasklet honor th
 stopping flag. RX allocation retries honor stop requests. Removal avoids double
 IRQ release and command manager destruction.
 
-## Ordered test on the current boot
+## Testing withdrawn after kernel panic
 
-Keep wired Ethernet connected for netconsole. No cold reboot is required to
-start this test. Do not suspend with WiFi up. If an operation hangs or a check
-fails, stop and save the kernel log rather than continuing dependent steps.
+Do not run the previous reload/suspend procedure. The first run.sh invocation
+panicked while unloading the pre-Debug90 module, before loading the new module.
+The screenshot QR code was decoded locally into debug18-panic-qr.log.
 
-1. Pull and build, then load Debug90:
-   ```bash
-   cd ~/dev/WiFi_Bluetooth_Debug
-   git pull --ff-only origin dev
-   bluetoothctl disconnect 38:18:4C:4B:E2:E2
-   cd aic8800_linux_drvier/drivers
-   make clean
-   make -j"$(nproc)" KDIR="/usr/lib/modules/$(uname -r)/build"
-   cd ../../scripts
-   ./run.sh
-   ```
-   Build must succeed before run.sh. The first unload still executes the old
-   module's teardown and may show the known old warning.
+The trace contains DEBUG85 teardown, rwnx_aic_deinit, aicwf_pcie_remove, and a
+page fault in rwnx_task reading unmapped PCIe MMIO at ffffca6a06e5221c.
+There is no Debug90 teardown or new-module initialization in this trace.
+A stale IRQ tasklet survived old teardown and accessed the BAR after unmapping.
+The exact late scheduling interleaving still requires source investigation.
 
-2. Reload the newly built module to test its teardown:
-   ```bash
-   debug90_since=$(date '+%Y-%m-%d %H:%M:%S')
-   ./run.sh
-   sudo journalctl -k -b --since "$debug90_since" --no-pager > ../delay_debug/debug90-reload-kernel.log
-   sudo journalctl -k -b --since "$debug90_since" --no-pager | grep -E 'AICPM DEBUG90|WARNING:|BUG:|Oops:|ASSERT_ERR'
-   ```
-   Require the Debug90 teardown message and no new warnings/assertions.
+run.sh now refuses to run setup when the PCIe module is already loaded and
+rechecks before insertion. It does not call rmmod. Do not manually work around
+that guard. The uploaded debug18-kernel.log starts after reboot and does not
+contain the crash; the decoded QR trace supplies the missing evidence.
 
-3. Leave WiFi down, suspend, then wake after about five seconds:
-   ```bash
-   sudo nmcli device set wlp5s0 managed no
-   sudo ip link set wlp5s0 down
-   ip link show wlp5s0
-   sudo systemctl suspend
-   ```
-
-4. After waking:
-   ```bash
-   sudo journalctl -k -b --since "$debug90_since" --no-pager | grep -E 'AICPM DEBUG(88|90)|Bluetooth: hci|WARNING:|BUG:|Oops:|ASSERT_ERR|rejecting|timed-out'
-   lsusb | grep -i a69c
-   bluetoothctl list
-   ```
-   Require USB8d85, a Bluetooth controller, confirmed configuration restored and
-   deferred WiFi restore EXIT ret=0 before continuing.
-
-5. Bring WiFi up and collect a bounded scan:
-   ```bash
-   sudo ip link set wlp5s0 up
-   sudo timeout 30s iw dev wlp5s0 scan > ../delay_debug/debug90-scan.log 2>&1
-   debug90_scan_status=$?
-   printf 'scan exit=%s\n' "$debug90_scan_status"
-   cat ../delay_debug/debug90-scan.log
-   ```
-   Require real BSS results. Exit124 means timeout. An empty successful scan is
-   not a pass for this test.
-
-6. Connect using the saved WiFi profile and test interface-bound traffic:
-   ```bash
-   sudo nmcli device set wlp5s0 managed yes
-   nmcli device connect wlp5s0
-   nmcli device status
-   ip -4 addr show dev wlp5s0
-   ping -I wlp5s0 -c 3 -W 3 1.1.1.1
-   bluetoothctl connect 38:18:4C:4B:E2:E2
-   ```
-   Verify headphone audio too. Keep Ethernet connected. Do not suspend again
-   with WiFi connected during this stage.
-
-7. Save/push logs, including when a prior step fails:
-   ```bash
-   cd ~/dev/WiFi_Bluetooth_Debug
-   sudo journalctl -k -b --no-pager > delay_debug/debug90-kernel.log
-   git add delay_debug/debug90-*.log
-   git commit -m "Debug90 reload and interface-down resume test"
-   git push origin dev
-   git rev-parse HEAD
-   ```
+If the host has already rebooted and is responsive, do not reboot again solely
+for diagnostics. Collect read-only module state before planning another load.
+The current evidence does not establish disk or operating-system corruption.
 
 ## Validation before hardware testing
 

@@ -14,6 +14,17 @@ show_bt_usb_state() {
     lsusb -t
 }
 
+# Do not hot-replace this driver: old teardown can panic before new code loads.
+require_unloaded_driver() {
+    if [[ -d /sys/module/aic8800D80_fdrv ]]; then
+        echo "Refusing to replace loaded aic8800D80_fdrv: unsafe teardown observed." >&2
+        echo "Stop testing and collect logs; this script will not unload it." >&2
+        exit 1
+    fi
+}
+
+require_unloaded_driver
+
 # Authenticate sudo once for the complete setup.
 sudo -v
 
@@ -23,10 +34,8 @@ bash "${SCRIPT_DIR}/netconsole.sh"
 
 show_bt_usb_state "DEBUG78 USB BEFORE PCIe DRIVER LOAD"
 
-# Always test the exact locally built module.
-if [[ -d /sys/module/aic8800D80_fdrv ]]; then
-    sudo rmmod aic8800D80_fdrv
-fi
+# Recheck after setup in case another process loaded the driver.
+require_unloaded_driver
 
 sudo modprobe cfg80211
 sudo insmod "${DRIVER_DIR}/aic8800D80_fdrv.ko"

@@ -1,0 +1,92 @@
+[ 3908.291478] netconsole: network logging started
+[ 3908.351345] AICWFDBG(LOGTRACE)	>>> rwnx_mod_exit()
+[ 3908.351356] AICWFDBG(LOGTRACE)	>>> rwnx_platform_deinit()
+[ 3908.351367] AICWFDBG(LOGTRACE)	>>> rwnx_cfg80211_deinit()
+[ 3908.351370] AICWFDBG(LOGTRACE)	rwnx_send_msg (124)MM_SET_STACK_START_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 3908.351375] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000e369f97a 
+[ 3908.351533] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000e369f97a 
+[ 3908.351606] AICWFDBG(LOGINFO)	del_iface: 000000006e23c486, 9a
+[ 3908.351615] aic8800D80_fdrv 0000:05:00.0 wlp5s0: Remove Interface
+[ 3908.351624] get_txpwr_max:txpwr_max:18 
+[ 3908.351723] AICWFDBG(LOGTRACE)	>>> rwnx_close()
+[ 3908.351730] aic8800D80_fdrv 0000:05:00.0 wlp5s0: CLOSE
+[ 3908.351734] AICWFDBG(LOGTRACE)	>>> rwnx_send_remove_if()
+[ 3908.351737] AICWFDBG(LOGTRACE)	rwnx_send_msg (9)MM_REMOVE_IF_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 3908.351742] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000e369f97a 
+[ 3908.351840] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000e369f97a 
+[ 3908.351846] AICWFDBG(LOGTRACE)	>>> rwnx_send_reset()
+[ 3908.351850] AICWFDBG(LOGTRACE)	rwnx_send_msg (1)MM_RESET_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 3908.351854] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000e369f97a 
+[ 3908.352424] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000e369f97a 
+[ 3908.352435] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_config_req()
+[ 3908.352442] ieee80211 phy1: HT supp 1, VHT supp 1, HE supp 1
+[ 3908.352446] AICWFDBG(LOGTRACE)	rwnx_send_msg (5121)ME_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 3908.352451] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000e369f97a 
+[ 3908.352575] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000e369f97a 
+[ 3908.352586] AICWFDBG(LOGTRACE)	>>> rwnx_send_me_chan_config_req()
+[ 3908.352591] AICWFDBG(LOGTRACE)	rwnx_send_msg (5123)ME_CHAN_CONFIG_CFM reqcfm:1 in_irq:0 in_softirq:0 in_atomic:0
+[ 3908.352596] AICWFDBG(LOGTRACE)	rwnx_cmd_malloc get cmd_array[0]:00000000e369f97a 
+[ 3908.352694] AICWFDBG(LOGTRACE)	rwnx_cmd_free cmd_array[0]:00000000e369f97a 
+[ 3908.384274] AICPM DEBUG85: teardown IRQ and tasklets quiesced
+[ 3908.397175] tcp_ack_deinit 
+[ 3908.397193] AICWFDBG(LOGTRACE)	>>> rwnx_aic_deinit()
+[ 3908.397202] rwnx_elems_deallocs 1
+[ 3908.397534] rwnx_elems_deallocs end
+[ 3908.397576] aicwf_pcie_remove
+[ 3908.397586] AICWFDBG(LOGTRACE)	q_sz/max:  0 / 16 - next tkn: 45
+[ 3908.397594] AICWFDBG(LOGTRACE)	>>> cmd_mgr_drain()
+[ 3908.397599] AICWFDBG(LOGTRACE)	q_sz/max:  0 / 16 - next tkn: 45
+[ 3908.397802] BUG: unable to handle page fault for address: ffffca6a06e5221c
+[ 3908.397812] AICWFDBG(LOGERROR)	pcie busrx thread stop
+[ 3908.397812] #PF: supervisor read access in kernel mode
+[ 3908.397821] #PF: error_code(0x0000) - not-present page
+[ 3908.397827] PGD 100000067 P4D 100000067 PUD 1002d0067 PMD 131c75067 PTE 0
+[ 3908.397846] Oops: Oops: 0000 [#1] SMP PTI
+[ 3908.397857] CPU: 4 UID: 0 PID: 45 Comm: ksoftirqd/4 Tainted: P S      W  OE       7.2.6-arch2-1 #1 PREEMPT(full)  42241b645e9f700d41f21d002e7aac6223dcf125
+[ 3908.397874] Tainted: [P]=PROPRIETARY_MODULE, [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[ 3908.397879] Hardware name: System manufacturer System Product Name/PRIME Z370-A, BIOS 0616 04/27/2018
+[ 3908.397937] AICWFDBG(LOGTRACE)	rwnx_free_cmd_array Enter 
+[ 3908.397886] RIP: 0010:rwnx_task+0x4f/0x880 [aic8800D80_fdrv]
+[ 3908.397953] AICWFDBG(LOGTRACE)	rwnx_free_cmd_array Exit 
+[ 3908.398025] Code: 0f 85 cd 80 02 00 48 89 6c 24 28 4c 89 64 24 30 4c 89 6c 24 38 41 80 be 3c 01 00 00 03 0f 84 c2 07 00 00 49 8b 86 50 01 00 00 <44> 8b 80 1c 02 00 00 c6 44 24 0e 00 c6 44 24 0f 00 45 85 c0 0f 84
+[ 3908.398033] RSP: 0018:ffffca6a00227dd0 EFLAGS: 00010246
+[ 3908.398042] RAX: ffffca6a06e52000 RBX: ffff899ae30309c0 RCX: ffff89a17eb328e8
+[ 3908.398049] RDX: ffffffffc25a6430 RSI: 0000000000000000 RDI: ffff899ae30309c0
+[ 3908.398055] RBP: 0000000000000000 R08: 0000038dfea94193 R09: 0000000000000001
+[ 3908.398061] R10: ffffffffa9c060c0 R11: 0000000000000000 R12: ffff89a17eb1cc90
+[ 3908.398067] R13: ffff899ae3033b20 R14: ffff899aa24d9a00 R15: 0000000000000006
+[ 3908.398073] FS:  0000000000000000(0000) GS:ffff89a1d422d000(0000) knlGS:0000000000000000
+[ 3908.398080] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[ 3908.398087] CR2: ffffca6a06e5221c CR3: 0000000131a58003 CR4: 00000000003726f0
+[ 3908.398096] Call Trace:
+[ 3908.398102]  <TASK>
+[ 3908.398111]  tasklet_action_common+0x169/0x260
+[ 3908.398127]  ? tasklet_action+0x10/0x30
+[ 3908.398136]  handle_softirqs+0xe8/0x2a0
+[ 3908.398148]  ? __pfx_smpboot_thread_fn+0x10/0x10
+[ 3908.398158]  run_ksoftirqd+0x2f/0x40
+[ 3908.398168]  smpboot_thread_fn+0xf3/0x220
+[ 3908.398178]  kthread+0xe4/0x120
+[ 3908.398187]  ? __pfx_kthread+0x10/0x10
+[ 3908.398197]  ret_from_fork+0x2a7/0x330
+[ 3908.398207]  ? __pfx_kthread+0x10/0x10
+[ 3908.398216]  ret_from_fork_asm+0x1a/0x30
+[ 3908.398231]  </TASK>
+[ 3908.398236] Modules linked in: netconsole aic8800D80_fdrv(OE-) uinput rfcomm algif_hash algif_skcipher af_alg bnep btusb btmtk btrtl btbcm btintel cfg80211 snd_seq_dummy snd_hrtimer snd_seq snd_seq_device xt_conntrack xt_MASQUERADE bridge stp llc xfrm_user xfrm_algo xt_set ip_set nft_chain_nat nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 xt_addrtype nft_compat x_tables nf_tables overlay snd_hda_codec_intelhdmi snd_hda_codec_alc882 snd_hda_codec_realtek_lib snd_hda_codec_generic nvidia_uvm(POE) nvidia_drm(POE) nvidia_modeset(POE) intel_rapl_msr intel_rapl_common intel_uncore_frequency intel_uncore_frequency_common intel_tcc_cooling x86_pkg_temp_thermal intel_powerclamp coretemp kvm_intel kvm irqbypass aesni_intel gf128mul aead vfat rapl fat intel_oc_wdt intel_cstate nvidia(POE) ee1004 iTCO_wdt intel_pmc_bxt mei_hdcp mei_pxp i915 snd_soc_avs snd_soc_hda_codec snd_hda_codec_nvhdmi snd_hda_codec_hdmi snd_hda_ext_core snd_hda_intel snd_soc_core snd_hda_codec snd_compress snd_hda_core eeepc_wmi ac97_bus drm_buddy
+[ 3908.398438]  e1000e snd_intel_dspcfg asus_wmi snd_intel_sdw_acpi snd_pcm_dmaengine i2c_algo_bit snd_hwdep intel_uncore intel_pmc_core intel_wmi_thunderbolt wmi_bmof sparse_keymap i2c_i801 pcspkr snd_pcm pmt_telemetry ptp drm_display_helper i2c_smbus pmt_discovery snd_timer pps_core i2c_mux pmt_class drm_ttm_helper intel_pmc_ssram_telemetry snd cec mei_me intel_pmc_pwrm_telemetry ttm soundcore intel_gtt mei intel_vsec acpi_pad mousedev joydev mac_hid aic_btusb(OE) bluetooth rfkill crypto_user nvme mxm_wmi nvme_core nvme_keyring nvme_auth video wmi
+[ 3908.398557] Unloaded tainted modules: aic8800D80_fdrv(OE):1 [last unloaded: netconsole]
+[ 3908.398575] CR2: ffffca6a06e5221c
+[ 3908.398583] ---[ end trace 0000000000000000 ]---
+[ 3908.398590] RIP: 0010:rwnx_task+0x4f/0x880 [aic8800D80_fdrv]
+[ 3908.398719] Code: 0f 85 cd 80 02 00 48 89 6c 24 28 4c 89 64 24 30 4c 89 6c 24 38 41 80 be 3c 01 00 00 03 0f 84 c2 07 00 00 49 8b 86 50 01 00 00 <44> 8b 80 1c 02 00 00 c6 44 24 0e 00 c6 44 24 0f 00 45 85 c0 0f 84
+[ 3908.398728] RSP: 0018:ffffca6a00227dd0 EFLAGS: 00010246
+[ 3908.398736] RAX: ffffca6a06e52000 RBX: ffff899ae30309c0 RCX: ffff89a17eb328e8
+[ 3908.398742] RDX: ffffffffc25a6430 RSI: 0000000000000000 RDI: ffff899ae30309c0
+[ 3908.398748] RBP: 0000000000000000 R08: 0000038dfea94193 R09: 0000000000000001
+[ 3908.398753] R10: ffffffffa9c060c0 R11: 0000000000000000 R12: ffff89a17eb1cc90
+[ 3908.398759] R13: ffff899ae3033b20 R14: ffff899aa24d9a00 R15: 0000000000000006
+[ 3908.398764] FS:  0000000000000000(0000) GS:ffff89a1d422d000(0000) knlGS:0000000000000000
+[ 3908.398771] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[ 3908.398777] CR2: ffffca6a06e5221c CR3: 0000000131a58003 CR4: 00000000003726f0
+[ 3908.398785] Kernel panic - not syncing: Fatal exception in interrupt
+[ 3908.398906] Kernel Offset: 0x26400000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)

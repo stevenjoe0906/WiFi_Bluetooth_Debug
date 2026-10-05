@@ -317,9 +317,6 @@ ccflags-$(CONFIG_DOWNLOAD_FW)  += -DCONFIG_DOWNLOAD_FW
 ccflags-$(CONFIG_RX_NETIF_RECV_SKB) += -DCONFIG_RX_NETIF_RECV_SKB
 ccflags-$(CONFIG_USB_BT) += -DCONFIG_USB_BT
 
-# DEBUG78: skip CONFIG_USB_BT only while compiling aicwf_pcie.c.
-# This leaves the FMAC upload, patch_config() and firmware reset path intact.
-CFLAGS_aicwf_pcie.o += -UCONFIG_USB_BT
 
 # Platform support list
 CONFIG_PLATFORM_ROCKCHIP ?= n

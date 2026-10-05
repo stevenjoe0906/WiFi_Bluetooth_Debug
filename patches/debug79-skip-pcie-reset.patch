@@ -1,0 +1,34 @@
+diff --git a/aic8800_linux_drvier/drivers/aicwf_pcie.c b/aic8800_linux_drvier/drivers/aicwf_pcie.c
+--- a/aic8800_linux_drvier/drivers/aicwf_pcie.c
++++ b/aic8800_linux_drvier/drivers/aicwf_pcie.c
+@@ -429,12 +429,9 @@ static int aicwf_resume_fw_only(void)
+ 
+     patch_config(rwnx_hw);
+ 
+-    pr_emerg("AICPM DEBUG52: resetting firmware\n");
+-
+-    pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
+-
+-    pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
+-
++    pr_emerg("AICPM DEBUG79: skipping pcie_reset_firmware\n");
++    pr_emerg("AICPM DEBUG79: FMAC upload + patch_config complete; firmware NOT started\n");
++
+     return 0;
+ }
+ 
+@@ -1715,6 +1712,15 @@ static int aicwf_pcie_pm_resume(struct device *dev)
+     if (ret)
+         return ret;
+ 
++    /*
++     * DEBUG79 is a USB-only causal test. The firmware image was uploaded and
++     * patch_config() ran, but pcie_reset_firmware() was deliberately skipped.
++     * Do not execute any firmware-dependent WiFi recovery below.
++     */
++    pr_emerg("AICPM DEBUG79: ending PCI resume before WiFi firmware-dependent recovery\n");
++    return 0;
++
+     pr_emerg("AICPM DEBUG77: before aicwf_sw_resume\n");
+     ret = aicwf_sw_resume();
+     pr_emerg("AICPM DEBUG77: after aicwf_sw_resume ret=%d\n", ret);

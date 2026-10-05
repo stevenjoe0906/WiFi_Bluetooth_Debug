@@ -5,6 +5,7 @@
 #include <linux/module.h>
 #include <linux/delay.h>
 #include <linux/kthread.h>
+#include <linux/mutex.h>
 #include "aicwf_pcie.h"
 #include "pcie_host.h"
 #include "aicwf_txrxif.h"
@@ -27,6 +28,57 @@ static const struct pci_device_id aic8820_pci_ids[] = {
 };
 
 MODULE_DEVICE_TABLE(pci, aic8820_pci_ids);
+
+/* Serialize the manual reset with entry into another suspend cycle. */
+static DEFINE_MUTEX(aicwf_debug85_lock);
+
+static ssize_t debug85_reset_store(struct device *dev,
+                                  struct device_attribute *attr,
+                                  const char *buf, size_t count)
+{
+    struct aicwf_bus *bus_if;
+    struct aic_pci_dev *pci;
+    int ret;
+
+    if (!sysfs_streq(buf, "1"))
+        return -EINVAL;
+
+    mutex_lock(&aicwf_debug85_lock);
+    bus_if = dev_get_drvdata(dev);
+    if (!bus_if) {
+        ret = -ENODEV;
+        goto out;
+    }
+    pci = bus_if->bus_priv.pci;
+    if (!pci || !pci->rwnx_hw || !pci->debug85_reset_ready) {
+        ret = -EAGAIN;
+        goto out;
+    }
+    if (pci->chip_id != PRODUCT_ID_AIC8800D80 ||
+        pci->bar_count != 1 || testmode != 0) {
+        ret = -EOPNOTSUPP;
+        goto out;
+    }
+
+    /* One attempt per successful firmware-only resume. No uploads/recovery. */
+    pci->debug85_reset_ready = false;
+    pr_emerg("AICPM DEBUG85: manual post-resume firmware reset ENTER\n");
+    ret = pcie_reset_firmware(pci->rwnx_hw, RAM_FMAC_FW_ADDR);
+    pr_emerg("AICPM DEBUG85: manual post-resume firmware reset EXIT ret=%d\n", ret);
+out:
+    mutex_unlock(&aicwf_debug85_lock);
+    if (ret)
+        return ret;
+    return count;
+}
+static DEVICE_ATTR_WO(debug85_reset);
+
+void aicwf_debug85_remove_attr(struct rwnx_hw *rwnx_hw)
+{
+    /* Drain active sysfs stores before freeing rwnx_hw or BAR mappings. */
+    device_remove_file(&rwnx_hw->pcidev->pci_dev->dev,
+                       &dev_attr_debug85_reset);
+}
 
 #ifdef CONFIG_WS
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 0, 0)
@@ -973,6 +1025,14 @@ static int aicwf_pcie_probe(struct pci_dev *pci_dev, const struct pci_device_id 
 	if(!ret)
 		aicwf_hostif_ready();
 
+    if (!ret) {
+        int attr_ret = device_create_file(&pci_dev->dev,
+                                          &dev_attr_debug85_reset);
+        if (attr_ret)
+            dev_warn(&pci_dev->dev, "DEBUG85: reset attribute unavailable: %d\n",
+                     attr_ret);
+    }
+
 	return ret;
 }
 
@@ -984,6 +1044,7 @@ static void aicwf_pcie_remove(struct pci_dev *pci_dev)
 	printk("%s\n", __func__);
 
   bus_if->state = BUS_DOWN_ST;
+    device_remove_file(&pci_dev->dev, &dev_attr_debug85_reset);
   rwnx_cmd_mgr_deinit(&bus_if->bus_priv.pci->cmd_mgr);
 
 #if (defined(CONFIG_NO_FIRMWARE_RELOAD) || defined(CONFIG_LOWPOWER))
@@ -1196,6 +1257,29 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 	pr_emerg("AICPM S24 EXIT ret=%d\n", ret);
 
 	return ret;
+}
+
+static int aicwf_pcie_pm_prepare(struct device *dev)
+{
+    struct aicwf_bus *bus_if = dev_get_drvdata(dev);
+
+    mutex_lock(&aicwf_debug85_lock);
+    bus_if->bus_priv.pci->debug85_reset_ready = false;
+    bus_if->bus_priv.pci->debug85_fw_ready = false;
+    mutex_unlock(&aicwf_debug85_lock);
+    return 0;
+}
+
+static void aicwf_pcie_pm_complete(struct device *dev)
+{
+    struct aicwf_bus *bus_if = dev_get_drvdata(dev);
+
+    mutex_lock(&aicwf_debug85_lock);
+    bus_if->bus_priv.pci->debug85_reset_ready =
+        bus_if->bus_priv.pci->debug85_fw_ready;
+    if (bus_if->bus_priv.pci->debug85_reset_ready)
+        pr_emerg("AICPM DEBUG85: manual reset armed; wait for USB 8d84 before triggering\n");
+    mutex_unlock(&aicwf_debug85_lock);
 }
 
 static int aicwf_pcie_pm_suspend(struct device *dev)
@@ -1723,6 +1807,9 @@ static int aicwf_pcie_pm_resume(struct device *dev)
         return ret;
 
     pr_emerg("AICPM DEBUG79: ending PCI resume before WiFi firmware-dependent recovery\n");
+    mutex_lock(&aicwf_debug85_lock);
+    pcidev->debug85_fw_ready = true;
+    mutex_unlock(&aicwf_debug85_lock);
     return 0;
     /* Don't reach aicwf_sw_resume() in Debug79 */
 
@@ -1796,6 +1883,8 @@ static int aicwf_pcie_suspend_late(struct device *dev)
 }
 
 static const struct dev_pm_ops aicwf_pcie_pm_ops = {
+    .prepare      = aicwf_pcie_pm_prepare,
+    .complete     = aicwf_pcie_pm_complete,
     .suspend      = aicwf_pcie_pm_suspend,
     .suspend_late = aicwf_pcie_suspend_late,
     .resume_early = aicwf_pcie_resume_early,
@@ -2101,4 +2190,5 @@ void aicwf_pcie_bus_init(struct aic_pci_dev *pciedev)
 }
 
 #endif
+
 

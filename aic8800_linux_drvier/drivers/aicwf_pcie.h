@@ -33,6 +33,8 @@ enum AICWF_IC{
 struct rwnx_hw;
 
 struct aic_pci_dev {
+    bool debug85_reset_ready;
+    bool debug85_fw_ready;
     struct rwnx_hw *rwnx_hw;
 	struct pci_dev *pci_dev;
 	struct aicwf_bus *bus_if;
@@ -104,6 +106,7 @@ void aicwf_pcie_bus_init(struct aic_pci_dev *pciedev);
 int rwnx_plat_bin_fw_upload_2(struct rwnx_hw *rwnx_hw, u32 fw_addr, char *filename);
 int patch_config(struct rwnx_hw *rwnx_hw);
 int pcie_reset_firmware(struct rwnx_hw *rwnx_hw, u32 fw_addr);
+void aicwf_debug85_remove_attr(struct rwnx_hw *rwnx_hw);
 int pcie_rxbuf_rep_thread(void *data);
 
 #ifdef CONFIG_WS
@@ -114,3 +117,4 @@ void rwnx_pm_relax_pc(struct rwnx_hw *rwnx_hw);
 #endif
 
 #endif /* __AICWF_PCIE_H */
+

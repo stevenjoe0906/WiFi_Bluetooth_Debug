@@ -430,24 +430,14 @@ static int aicwf_resume_fw_only(void)
     patch_config(rwnx_hw);
 
     /*
-     * DEBUG82:
-     * Delay the complete firmware-reset sequence by 1000 ms.
+     * DEBUG84:
+     * Do not reset the shared firmware during PCI resume.
      *
-     * Goal: test whether the Bluetooth USB failure is caused by
-     * executing the shared-chip reset concurrently with USB resume.
+     * Goal: allow the Bluetooth USB function to complete its
+     * post-resume transition to the pre-operational 8d84 state.
+     * We will test recovery from 8d84 manually after resume.
      */
-    pr_emerg("AICPM DEBUG82: before 1000ms delay\n");
-
-    msleep(1000);
-
-    pr_emerg("AICPM DEBUG82: after 1000ms delay\n");
-    pr_emerg("AICPM DEBUG82: before complete firmware reset sequence\n");
-
-    writel(RAM_FMAC_FW_ADDR, rwnx_hw->pcidev->emb_sctl + 0x044);
-    writel((1 << 5), rwnx_hw->pcidev->emb_sctl + 0x128);
-    writel((1 << 5), rwnx_hw->pcidev->emb_sctl + 0x12c);
-
-    pr_emerg("AICPM DEBUG82: after complete firmware reset sequence\n");
+    pr_emerg("AICPM DEBUG84: SKIPPING firmware reset during PCI resume\n");
 
     pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
 

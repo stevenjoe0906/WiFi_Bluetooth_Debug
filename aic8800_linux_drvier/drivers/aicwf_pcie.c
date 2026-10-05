@@ -6,6 +6,7 @@
 #include <linux/delay.h>
 #include <linux/kthread.h>
 #include <linux/mutex.h>
+#include <linux/rtnetlink.h>
 #ifdef CONFIG_USB_BT
 #include <linux/usb.h>
 #endif
@@ -66,6 +67,8 @@ static int aicwf_debug88_find_usb(struct usb_device *udev, void *data)
     return 0;
 }
 
+static int aicwf_debug89_wifi_restore(struct aic_pci_dev *pci);
+
 static void aicwf_debug88_reset_worker(struct work_struct *work)
 {
     struct aic_pci_dev *pci = container_of(to_delayed_work(work),
@@ -104,6 +107,10 @@ static void aicwf_debug88_reset_worker(struct work_struct *work)
         pr_emerg("AICPM DEBUG88: stable USB 8d84; automatic firmware reset ENTER\n");
         ret = pcie_reset_firmware(pci->rwnx_hw, RAM_FMAC_FW_ADDR);
         pr_emerg("AICPM DEBUG88: automatic firmware reset EXIT ret=%d\n", ret);
+        if (!ret) {
+            ret = aicwf_debug89_wifi_restore(pci);
+            pr_emerg("AICPM DEBUG89: deferred WiFi restore EXIT ret=%d\n", ret);
+        }
         goto out;
     }
 
@@ -491,6 +498,69 @@ static int aicwf_sw_resume(void)
 
 	return 0;
 }
+
+#ifdef CONFIG_USB_BT
+/* Debug89 restores a DOWN interface only. Active VIF recovery is a later test. */
+static int aicwf_debug89_wifi_restore(struct aic_pci_dev *pci)
+{
+    struct rwnx_hw *hw = pci->rwnx_hw;
+    struct rwnx_vif *vif;
+    int ret = 0;
+
+    pr_emerg("AICPM DEBUG89: deferred WiFi restore ENTER\n");
+    rtnl_lock();
+    list_for_each_entry(vif, &hw->vifs, list) {
+        if (vif->up) {
+            pr_emerg("AICPM DEBUG89: active VIF; bring WiFi down before suspend\n");
+            ret = -EBUSY;
+            goto out_rtnl;
+        }
+    }
+    if (pci->bus_if->state == BUS_DOWN_ST || atomic_read(&hw->txdata_cnt)) {
+        pr_emerg("AICPM DEBUG89: bus down or TX still pending; restore skipped\n");
+        ret = -EBUSY;
+        goto out_rtnl;
+    }
+
+    spin_lock_bh(&hw->cmd_mgr->lock);
+    if (!list_empty(&hw->cmd_mgr->cmds) || hw->cmd_mgr->queue_sz) {
+        ret = -EBUSY;
+    } else if (hw->cmd_mgr->state == RWNX_CMD_MGR_STATE_CRASHED) {
+        hw->cmd_mgr->state = RWNX_CMD_MGR_STATE_INITED;
+    }
+    spin_unlock_bh(&hw->cmd_mgr->lock);
+    if (ret) {
+        pr_emerg("AICPM DEBUG89: commands still pending; restore skipped\n");
+        goto out_rtnl;
+    }
+
+    /* Drain bottom halves before republishing the host IPC buffers. */
+    disable_irq(pci->pci_dev->irq);
+    tasklet_kill(&hw->task);
+    tasklet_kill(&hw->task_txrestart);
+    pr_emerg("AICPM DEBUG89: before aicwf_sw_resume\n");
+    ret = aicwf_sw_resume();
+    pr_emerg("AICPM DEBUG89: after aicwf_sw_resume ret=%d\n", ret);
+    if (ret)
+        goto out_irq;
+    wmb();
+
+    /* NULL avoids adding an already-up VIF to the freshly started firmware. */
+    pr_emerg("AICPM DEBUG89: before firmware restore request (no active VIF)\n");
+    ret = rwnx_send_resume_restore(hw, 1, 0, CO_BIT(5), 0, NULL);
+    pr_emerg("AICPM DEBUG89: firmware restore request submitted ret=%d\n", ret);
+    if (ret)
+        goto out_irq;
+    msleep(200);
+    WRITE_ONCE(hw->pci_suspending, 0);
+    pr_emerg("AICPM DEBUG89: WiFi operations enabled; verify scan/connect\n");
+out_irq:
+    enable_irq(pci->pci_dev->irq);
+out_rtnl:
+    rtnl_unlock();
+    return ret;
+}
+#endif
 
 // For DEBUG52
 static int aicwf_resume_fw_only(void)

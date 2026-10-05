@@ -1,0 +1,255 @@
+# WiFi and Bluetooth command-line manual
+
+For Steven's Arch Linux setup: AIC8800D80, NetworkManager, BlueZ, PipeWire and WirePlumber. No GUI is required. Commands below are independent operations unless a section explicitly gives an ordered procedure.
+
+## Your device names
+
+| Item | Value |
+| --- | --- |
+| WiFi interface | `wlp5s0` |
+| Saved WiFi profile | `WiFi-Home` |
+| Ethernet interface | `enp0s31f6` |
+| PCI WiFi device | `0000:05:00.0` |
+| Headphones | Sony WH-1000XM3 |
+| Headphone address | `38:18:4C:4B:E2:E2` |
+
+Set these variables in each new terminal where you use them:
+
+```bash
+WIFI_IF=wlp5s0
+WIFI_PROFILE=WiFi-Home
+BT_DEVICE=38:18:4C:4B:E2:E2
+```
+
+Run `wpctl`, `pactl` and `systemctl --user` as your normal desktop user, without sudo.
+
+## WiFi: status and connections
+
+Check service, devices, saved profiles and IPv4:
+
+```bash
+systemctl is-active NetworkManager
+nmcli device status
+nmcli connection show
+ip -4 addr show dev "$WIFI_IF"
+```
+
+If the debug script left WiFi unmanaged, return it to NetworkManager:
+
+```bash
+sudo nmcli device set "$WIFI_IF" managed yes
+```
+
+Reconnect the saved profile. The profile name may differ from its SSID:
+
+```bash
+sudo nmcli --ask connection up id "$WIFI_PROFILE" ifname "$WIFI_IF"
+```
+
+For a new network, list nearby networks, enter its SSID, and let nmcli prompt for the password:
+
+```bash
+nmcli device wifi list ifname "$WIFI_IF" --rescan yes
+read -r -p 'WiFi SSID: ' WIFI_SSID
+sudo nmcli --ask device wifi connect "$WIFI_SSID" ifname "$WIFI_IF"
+```
+
+This creates or activates a profile. Use `nmcli connection show` to find its name. Avoid placing passwords directly in shell commands. Scan output contains nearby SSIDs; keep it private.
+
+Manage the saved profile:
+
+```bash
+# Enable automatic connection
+sudo nmcli connection modify "$WIFI_PROFILE" connection.autoconnect yes
+
+# Disconnect this WiFi interface
+sudo nmcli device disconnect "$WIFI_IF"
+
+# Reconnect explicitly
+sudo nmcli --ask connection up id "$WIFI_PROFILE" ifname "$WIFI_IF"
+
+# Disable future automatic connection for this profile
+sudo nmcli connection modify "$WIFI_PROFILE" connection.autoconnect no
+```
+
+Turn WiFi radio off/on only when wanted; this affects all WiFi interfaces:
+
+```bash
+nmcli radio wifi off
+nmcli radio wifi on
+```
+
+Forget a saved profile only when you intend to remove its configuration and stored credentials:
+
+```bash
+sudo nmcli connection delete id "$WIFI_PROFILE"
+```
+
+## WiFi: verify traffic without disconnecting Ethernet
+
+```bash
+ip -4 addr show dev "$WIFI_IF"
+ping -I "$WIFI_IF" -c 3 -W 3 1.1.1.1
+ip route show default
+```
+
+The interface-bound ping checks WiFi even when Ethernet has the preferred default route. It tests IP reachability, not DNS. `UP` without `LOWER_UP` or IPv4 is not proof of a working connection.
+
+## Bluetooth: daily operation
+
+```bash
+systemctl is-active bluetooth
+bluetoothctl list
+bluetoothctl show
+bluetoothctl devices
+bluetoothctl info "$BT_DEVICE"
+bluetoothctl connect "$BT_DEVICE"
+bluetoothctl disconnect "$BT_DEVICE"
+```
+
+Power the Bluetooth controller on/off as needed:
+
+```bash
+bluetoothctl power on
+bluetoothctl power off
+```
+
+`Connected: yes` checks the device connection. `Trusted: yes` allows trusted-device behavior; it does not alone guarantee automatic reconnection.
+
+## Bluetooth: pair a new device once
+
+Put the device into pairing mode. Start an interactive session:
+
+```bash
+bluetoothctl
+```
+
+Inside bluetoothctl, run these commands. Replace `AA:BB:CC:DD:EE:FF` with the address found during scanning. Wait until the device appears before pairing, and answer any confirmation prompt:
+
+```text
+power on
+agent on
+default-agent
+pairable on
+scan on
+pair AA:BB:CC:DD:EE:FF
+trust AA:BB:CC:DD:EE:FF
+connect AA:BB:CC:DD:EE:FF
+scan off
+pairable off
+quit
+```
+
+Use `connect` for an already paired device; do not repeatedly pair it. To intentionally forget a device and its pairing keys:
+
+```bash
+bluetoothctl remove "$BT_DEVICE"
+```
+
+## Audio: choose output and control volume
+
+```bash
+wpctl status
+```
+
+Under **Audio → Sinks**, find the current headphone sink ID. IDs change after reconnect or restart. Enter that ID, then select it:
+
+```bash
+read -r -p 'Headphone sink ID: ' AUDIO_SINK_ID
+wpctl set-default "$AUDIO_SINK_ID"
+wpctl set-volume @DEFAULT_SINK@ 25%
+wpctl set-mute @DEFAULT_SINK@ 0
+```
+
+Other useful controls:
+
+```bash
+wpctl get-volume @DEFAULT_SINK@
+wpctl set-volume @DEFAULT_SINK@ 5%+
+wpctl set-volume @DEFAULT_SINK@ 5%-
+wpctl set-mute @DEFAULT_SINK@ toggle
+```
+
+To return to speakers, use their current sink ID with `wpctl set-default`. The default selection is remembered. Existing application streams may retain their own routing; if one stays on the wrong output, inspect and move that stream:
+
+```bash
+pactl list short sinks
+pactl list short sink-inputs
+read -r -p 'Application sink-input ID: ' AUDIO_STREAM_ID
+read -r -p 'Destination sink name: ' AUDIO_SINK_NAME
+pactl move-sink-input "$AUDIO_STREAM_ID" "$AUDIO_SINK_NAME"
+```
+
+Choose IDs/names from the current lists. `pactl` works through the existing pipewire-pulse service.
+
+## Headphones: automatic reconnection after wake
+
+Your tested fix is already installed at:
+
+`~/.config/wireplumber/wireplumber.conf.d/90-sony-autoconnect.conf`
+
+Keep it. To recreate it only if missing, use:
+
+```bash
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d
+cat > ~/.config/wireplumber/wireplumber.conf.d/90-sony-autoconnect.conf <<'EOF'
+monitor.bluez.rules = [
+  {
+    matches = [
+      { device.name = "bluez_card.38_18_4C_4B_E2_E2" }
+    ]
+    actions = {
+      update-props = {
+        bluez5.auto-connect = [ a2dp_sink ]
+      }
+    }
+  }
+]
+EOF
+systemctl --user restart wireplumber
+systemctl --user is-active wireplumber
+```
+
+Restarting WirePlumber briefly interrupts audio. This rule requests automatic playback-profile connection for this headphone; it does not configure automatic microphone-profile reconnection.
+
+## Suspend and troubleshooting
+
+Normal sleep:
+
+```bash
+sudo systemctl suspend
+```
+
+After wake, allow recovery and reassociation to finish. WiFi and the headphones should reconnect automatically on the tested setup. No manual firmware-reset command is needed.
+
+If something fails, collect state before restarting services:
+
+```bash
+nmcli device status
+rfkill list
+lspci -nnk -s 05:00.0
+lsusb | grep -i a69c
+bluetoothctl show
+bluetoothctl info "$BT_DEVICE"
+wpctl status
+sudo journalctl -k -b -n 150 --no-pager
+sudo journalctl -b -u bluetooth -n 80 --no-pager
+journalctl --user -b -u wireplumber -n 80 --no-pager
+```
+
+| Symptom | Next action |
+| --- | --- |
+| WiFi says unmanaged | Set `managed yes`, then activate the saved profile. |
+| WiFi is connected but ordinary ping uses Ethernet | Use `ping -I wlp5s0` for verification. |
+| Headphones disconnected, controller powered | Check trust and the auto-connect rule; try `bluetoothctl connect`. |
+| Headphones connected but no sound | Check default sink, mute, volume and application routing. |
+| USB stays at `a69c:8d84` | Firmware recovery has not reached runtime Bluetooth; collect logs. |
+| No WiFi interface or Bluetooth controller | Check driver binding and firmware logs before changing audio settings. |
+
+The driver was loaded from a local `.ko` during development; automatic boot loading is not established by these tests. `scripts/run.sh` is a debug setup script, not a daily reconnect command: it requires the PCIe module to be absent and deliberately sets WiFi unmanaged. After using it, restore `managed yes` and activate your saved profile. Do not hot-unload the module to bypass its guard; teardown remains unverified.
+
+## References
+
+- [NetworkManager nmcli reference](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) and [examples](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli-examples.html).
+- [BlueZ bluetoothctl reference](https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst).
+- [WirePlumber wpctl reference](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) and [Bluetooth configuration](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/bluetooth.html).

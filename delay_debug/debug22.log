@@ -1,0 +1,85 @@
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:49:05] 
+$ sudo nmcli device disconnect wlp5s0
+sudo nmcli device set wlp5s0 managed no
+sudo ip link set wlp5s0 down           
+ip link show wlp5s0         
+Device 'wlp5s0' successfully disconnected.
+5: wlp5s0: <BROADCAST,MULTICAST> mtu 1500 qdisc fq_codel state DOWN mode DORMANT group default qlen 1000
+    link/ether ec:1a:c3:07:72:9a brd ff:ff:ff:ff:ff:ff
+    altname wlxec1ac307729a
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:51:36] 
+$ debug90_since=$(date '+%Y-%m-%d %H:%M:%S')
+sudo systemctl suspend                      
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:51:44] C:1
+$ debug90_since=$(date '+%Y-%m-%d %H:%M:%S')
+sudo systemctl suspend                      
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:51:51] 
+$ sudo journalctl -k -b --since "$debug90_since" --no-pager \
+  | grep -E 'AICPM DEBUG90|WARNING:|BUG:|Oops:|ASSERT_ERR|rejecting|timed-out'
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: deferred WiFi restore ENTER
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: before aicwf_sw_resume
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: after aicwf_sw_resume ret=0
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: before stack start
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: stack start confirmation ret=0
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: before TX power level
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: TX power level setup ret=0
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: before TX power adjustment
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: TX power adjustment setup ret=0
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: before TX power offset
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: TX power offset setup ret=0
+Oct 05 17:52:53 archlinux kernel: AICPM DEBUG90: before RF calibration
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: RF calibration confirmation ret=0
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: before MM_RESET
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: MM_RESET confirmation ret=0
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: before ME_CONFIG
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: ME_CONFIG confirmation ret=0
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: before ME_CHAN_CONFIG country=00
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: ME_CHAN_CONFIG confirmation ret=0
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: confirmed configuration restored; verify scan/connect
+Oct 05 17:52:54 archlinux kernel: AICPM DEBUG90: deferred WiFi restore EXIT ret=0
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:53:09] 
+$ sudo nmcli device set wlp5s0 managed yes
+nmcli device connect wlp5s0               
+ping -I wlp5s0 -c 3 -W 3 1.1.1.1
+Error: Failed to add/activate new connection: A 'wireless' setting is required if no AP path was given.
+ping: Warning: source address might be selected on device other than: wlp5s0
+PING 1.1.1.1 (1.1.1.1) from 192.168.50.105 wlp5s0: 56(84) bytes of data.
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2034ms
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev x [17:56:04]
+$ nmcli device status
+DEVICE           TYPE      STATE                   CONNECTION
+enp0s31f6        ethernet  connected               Wired connection 1
+lo               loopback  connected (externally)  lo
+br-e4a79a54c4a2  bridge    connected (externally)  br-e4a79a54c4a2
+docker0          bridge    connected (externally)  docker0
+wlp5s0           wifi      disconnected            --
+p2p-dev-wlp5s0   wifi-p2p  disconnected            --
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:53:37] C:1
+$ bluetoothctl list
+Controller EC:1A:C3:07:72:9B archlinux [default]
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:53:48] 
+$ bluetoothctl info "$BT_DEVICE"
+Missing device address argument
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:53:59] C:1
+$ bluetoothctl connect "$BT_DEVICE"
+Device  not available              
+
+^C%                                                                                                                                                                                                                                                                                                                                                         
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:54:20] 
+$ bluetoothctl connect bluetoothctl connect 38:18:4C:4B:E2:E2
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [17:54:25] C:1
+$ bluetoothctl connect 38:18:4C:4B:E2:E2
+Attempting to connect to 38:18:4C:4B:E2:E2
+[CHG] Device 38:18:4C:4B:E2:E2 Connected: yes
+Connection successful

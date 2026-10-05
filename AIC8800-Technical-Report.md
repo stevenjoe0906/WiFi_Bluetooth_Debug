@@ -27,7 +27,15 @@ Two fixes addressed different failures:
 - **Controller recovery:** resume loads the same Bluetooth-enabled FMAC image as fresh probe (`fmacfwbt_8800D80_pcie.bin`) and restores the BT extension patch as well as ADID, patch data and patch table. Together with the deferred reset, this brings back `8d85`, `aic_btusb` and the Bluetooth controller.
 - **Headphone reconnect policy:** the Sony WH-1000XM3 remained paired, bonded and trusted, and manual connection played audio correctly. A per-device WirePlumber rule enabling `bluez5.auto-connect = [ a2dp_sink ]` restored automatic reconnection after controller recreation. This was an audio-session configuration fix, requiring no further driver changes.
 
-## 5. Additional reliability work and validation
+## 5. Automatic driver loading at boot
+
+During development, `insmod` loaded a local WiFi module for the current boot only. We installed the tested `aic8800D80_fdrv.ko` under `/usr/lib/modules/$(uname -r)/updates/aic8800/`, ran `depmod -a` to index it, and listed the WiFi and Bluetooth modules in `/etc/modules-load.d/aic8800.conf`.
+
+Bluetooth's earlier `make install` already performed equivalent steps: installing `aic_btusb.ko`, running `depmod`, and adding it to `/etc/modules-load.d/aic_bt.conf`. Listing Bluetooth in both files is redundant but does not load it twice.
+
+A normal reboot confirmed both modules loaded without `insmod` or `run.sh`; WiFi connected automatically and passed 2/2 interface-bound pings, and the Bluetooth controller was available. This installation covers the current kernel. DKMS is not configured, so a kernel update requires rebuilding and installing the modules for that kernel.
+
+## 6. Additional reliability work and validation
 
 Firmware-message bounds now include transport framing; oversized requests are rejected rather than copied after an assertion. Unavailable PCIe transport returns an error instead of false success. Deferred recovery is cancelled during teardown, and `run.sh` refuses to replace a loaded driver after an earlier unload panic.
 

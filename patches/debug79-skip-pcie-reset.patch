@@ -17,7 +17,7 @@ diff --git a/aic8800_linux_drvier/drivers/aicwf_pcie.c b/aic8800_linux_drvier/dr
      return 0;
  }
  
-@@ -1715,6 +1712,15 @@ static int aicwf_pcie_pm_resume(struct device *dev)
+@@ -1716,6 +1713,15 @@ static int aicwf_pcie_pm_resume(struct device *dev)
      if (ret)
          return ret;
  

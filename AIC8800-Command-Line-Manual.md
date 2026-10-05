@@ -149,6 +149,51 @@ nmcli device status
 
 To restore only Ethernet while keeping the current WiFi connection, run just the first command. Substitute the actual wired profile name from `nmcli connection show` if it differs.
 
+### Prefer WiFi while keeping Ethernet for Wake-on-LAN
+
+Keep both connections active and the Ethernet cable plugged in. Set WiFi's route metric lower than Ethernet's to prefer WiFi for ordinary Internet traffic:
+
+```bash
+sudo nmcli connection modify "WiFi-Home" \
+  ipv4.route-metric 100 ipv6.route-metric 100
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.route-metric 600 ipv6.route-metric 600
+sudo nmcli device reapply wlp5s0
+sudo nmcli device reapply enp0s31f6
+```
+
+These profile settings persist across reboot. `device reapply` updates active connections; if a device is disconnected, activate its saved profile using the commands in the preceding section. If reapply fails, reactivate that profile; doing so may briefly interrupt its traffic.
+
+| Connection | Route metric | Role |
+| --- | ---: | --- |
+| WiFi | 100 | Preferred Internet route |
+| Ethernet | 600 | Fallback route; remains available for Wake-on-LAN |
+
+Route metrics are priority numbers: for equally specific routes in the same routing table, lower wins. They are not speeds, percentages or delays. The values are arbitrary; `100` and `200` would also establish the same preference. If WiFi disconnects, Ethernet's default route remains available. A WiFi connection that stays active but loses Internet access does not necessarily trigger fallback.
+
+Verify the selected IPv4 route and available IPv6 default routes:
+
+```bash
+ip route get 1.1.1.1
+ip -6 route show default
+nmcli device status
+```
+
+Expect `dev wlp5s0` in the IPv4 lookup when both connections supply comparable default routes. If both supply IPv6 default routes, WiFi should have the lower metric. If only Ethernet supplies IPv6 connectivity, IPv6 traffic may still use Ethernet. VPNs, policy routing and more specific routes can override this default preference.
+
+This does not enable Wake-on-LAN by itself. Keep the previously configured Ethernet magic-packet wake setting enabled; no Ethernet down/up step is needed around suspend. Do not use the WiFi-only disconnect procedure when you want to keep Ethernet available for wake packets.
+
+To return to NetworkManager's automatic route metrics:
+
+```bash
+sudo nmcli connection modify "WiFi-Home" \
+  ipv4.route-metric -1 ipv6.route-metric -1
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.route-metric -1 ipv6.route-metric -1
+sudo nmcli device reapply wlp5s0
+sudo nmcli device reapply enp0s31f6
+```
+
 ### Keep Ethernet from automatically connecting after reboot
 
 Optional: disable autoconnect for the saved wired profile, then disconnect it now:
@@ -318,10 +363,11 @@ journalctl --user -b -u wireplumber -n 80 --no-pager
 | USB stays at `a69c:8d84` | Firmware recovery has not reached runtime Bluetooth; collect logs. |
 | No WiFi interface or Bluetooth controller | Check driver binding and firmware logs before changing audio settings. |
 
-The driver was loaded from a local `.ko` during development; automatic boot loading is not established by these tests. `scripts/run.sh` is a debug setup script, not a daily reconnect command: it requires the PCIe module to be absent and deliberately sets WiFi unmanaged. After using it, restore `managed yes` and activate your saved profile. Do not hot-unload the module to bypass its guard; teardown remains unverified.
+Automatic WiFi and Bluetooth module loading has been verified after reboot for the installed Linux 7.2.6-arch2-1 kernel. You do not need `insmod` or `run.sh` after normal boot. DKMS is not configured, so kernel updates require rebuilding and installing the modules for the new kernel. `scripts/run.sh` remains a debug setup script: it requires the PCIe module to be absent and deliberately sets WiFi unmanaged. After using it, restore `managed yes` and activate your saved profile. Do not hot-unload the module to bypass its guard; teardown remains unverified.
 
 ## References
 
 - [NetworkManager nmcli reference](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) and [examples](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli-examples.html).
+- [NetworkManager connection settings, including route metrics](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html).
 - [BlueZ bluetoothctl reference](https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst).
 - [WirePlumber wpctl reference](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) and [Bluetooth configuration](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/bluetooth.html).

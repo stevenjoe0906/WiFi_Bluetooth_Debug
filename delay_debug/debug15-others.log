@@ -1,0 +1,275 @@
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:15:02] 
+$ bluetoothctl devices
+Device 38:18:4C:4B:E2:E2 WH-1000XM3
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:18:27] 
+$ bluetoothbluetoothctl info
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:21:55] C:1
+$ bluetoothctl info 38:18:4C:4B:E2:E2
+Device 38:18:4C:4B:E2:E2 (public)
+	Name: WH-1000XM3
+	Alias: WH-1000XM3
+	Class: 0x00240404 (2360324)
+	Icon: audio-headset
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Vendor specific           (00000000-deca-fade-deca-deafdecacaff)
+	UUID: Headset                   (00001108-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Cont.. (0000110f-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Headset HS                (00001131-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (7b265b0e-2232-4d45-bef4-bb8ae62f813d)
+	UUID: Vendor specific           (8a482a08-5507-42ac-b673-a88df48b3fc7)
+	UUID: Vendor specific           (96cc203e-5068-46ad-b32d-e316f5e069ba)
+	UUID: Vendor specific           (b9b213ce-eeab-49e4-8fd9-aa478ed1b26b)
+	Modalias: usb:v054Cp0CD3d0422
+	Battery Percentage: 0x64 (100)
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:22:02] 
+$ sudo systemctl suspend
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:22:40] C:1
+$ sp
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:22:42] 
+$ lsusb | grep -i a69c
+lsusb -t              
+bluetoothctl list
+bluetoothctl info "$BT_DEVICE"
+Bus 001 Device 009: ID a69c:8d85 AICSemi AIC 8800D80
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/16p, 480M
+    |__ Port 009: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 010: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 010: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 012: Dev 009, If 0, Class=Wireless, Driver=aic_btusb, 480M
+    |__ Port 012: Dev 009, If 1, Class=Wireless, Driver=aic_btusb, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/10p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M
+Controller EC:1A:C3:07:72:9B archlinux [default]
+Missing device address argument
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:24:03] C:1
+$ BT_DEVICE='38:18:4C:4B:E2:E2'
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:24:38] 
+$ lsusb | grep -i a69c         
+lsusb -t
+bluetoothctl list
+bluetoothctl info "$BT_DEVICE"
+Bus 001 Device 009: ID a69c:8d85 AICSemi AIC 8800D80
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/16p, 480M
+    |__ Port 009: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 010: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 010: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 012: Dev 009, If 0, Class=Wireless, Driver=aic_btusb, 480M
+    |__ Port 012: Dev 009, If 1, Class=Wireless, Driver=aic_btusb, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/10p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M
+Controller EC:1A:C3:07:72:9B archlinux [default]
+Device 38:18:4C:4B:E2:E2 (public)
+	Name: WH-1000XM3
+	Alias: WH-1000XM3
+	Class: 0x00240404 (2360324)
+	Icon: audio-headset
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: no
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Vendor specific           (00000000-deca-fade-deca-deafdecacaff)
+	UUID: Headset                   (00001108-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Cont.. (0000110f-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Headset HS                (00001131-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (7b265b0e-2232-4d45-bef4-bb8ae62f813d)
+	UUID: Vendor specific           (8a482a08-5507-42ac-b673-a88df48b3fc7)
+	UUID: Vendor specific           (96cc203e-5068-46ad-b32d-e316f5e069ba)
+	UUID: Vendor specific           (b9b213ce-eeab-49e4-8fd9-aa478ed1b26b)
+	Modalias: usb:v054Cp0CD3d0422
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:24:40] 
+$ bluetoothctl connect "$BT_DEVICE"
+Attempting to connect to 38:18:4C:4B:E2:E2
+[CHG] Device 38:18:4C:4B:E2:E2 Connected: yes
+Connection successful
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:25:39] 
+$ bluetoothctl info "$BT_DEVICE"
+Device 38:18:4C:4B:E2:E2 (public)
+	Name: WH-1000XM3
+	Alias: WH-1000XM3
+	Class: 0x00240404 (2360324)
+	Icon: audio-headset
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Vendor specific           (00000000-deca-fade-deca-deafdecacaff)
+	UUID: Headset                   (00001108-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Cont.. (0000110f-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Headset HS                (00001131-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (7b265b0e-2232-4d45-bef4-bb8ae62f813d)
+	UUID: Vendor specific           (8a482a08-5507-42ac-b673-a88df48b3fc7)
+	UUID: Vendor specific           (96cc203e-5068-46ad-b32d-e316f5e069ba)
+	UUID: Vendor specific           (b9b213ce-eeab-49e4-8fd9-aa478ed1b26b)
+	Modalias: usb:v054Cp0CD3d0422
+	Battery Percentage: 0x64 (100)
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:25:48] 
+$ sp
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:26:58] 
+$ lsusb | grep -i a69c
+lsusb -t              
+bluetoothctl list
+bluetoothctl info "$BT_DEVICE"
+Bus 001 Device 011: ID a69c:8d85 AICSemi AIC 8800D80
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/16p, 480M
+    |__ Port 009: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 010: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 010: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 012: Dev 011, If 0, Class=Wireless, Driver=aic_btusb, 480M
+    |__ Port 012: Dev 011, If 1, Class=Wireless, Driver=aic_btusb, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/10p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/2p, 10000M
+Controller EC:1A:C3:07:72:9B archlinux [default]
+Device 38:18:4C:4B:E2:E2 (public)
+	Name: WH-1000XM3
+	Alias: WH-1000XM3
+	Class: 0x00240404 (2360324)
+	Icon: audio-headset
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: no
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Vendor specific           (00000000-deca-fade-deca-deafdecacaff)
+	UUID: Headset                   (00001108-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Cont.. (0000110f-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Headset HS                (00001131-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (7b265b0e-2232-4d45-bef4-bb8ae62f813d)
+	UUID: Vendor specific           (8a482a08-5507-42ac-b673-a88df48b3fc7)
+	UUID: Vendor specific           (96cc203e-5068-46ad-b32d-e316f5e069ba)
+	UUID: Vendor specific           (b9b213ce-eeab-49e4-8fd9-aa478ed1b26b)
+	Modalias: usb:v054Cp0CD3d0422
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:28:31] 
+$ bluetoothctl connect "$BT_DEVICE"
+bluetoothctl info "$BT_DEVICE"     
+Attempting to connect to 38:18:4C:4B:E2:E2
+[CHG] Device 38:18:4C:4B:E2:E2 Connected: yes
+Connection successful
+Device 38:18:4C:4B:E2:E2 (public)
+	Name: WH-1000XM3
+	Alias: WH-1000XM3
+	Class: 0x00240404 (2360324)
+	Icon: audio-headset
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Vendor specific           (00000000-deca-fade-deca-deafdecacaff)
+	UUID: Headset                   (00001108-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Advanced Audio Distribu.. (0000110d-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Cont.. (0000110f-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: Headset HS                (00001131-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (7b265b0e-2232-4d45-bef4-bb8ae62f813d)
+	UUID: Vendor specific           (8a482a08-5507-42ac-b673-a88df48b3fc7)
+	UUID: Vendor specific           (96cc203e-5068-46ad-b32d-e316f5e069ba)
+	UUID: Vendor specific           (b9b213ce-eeab-49e4-8fd9-aa478ed1b26b)
+	Modalias: usb:v054Cp0CD3d0422
+	Battery Percentage: 0x64 (100)
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:28:48] 
+$ sudo journalctl -k -b --no-pager > ./delay_debug/debug88-repeat-kernel.log
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:29:08] C:130
+$ ls delay_debug 
+check1.log           debug11-B-kernel.log  debug12-kernel.log  debug14-kernel.log  debug1-iplink.log   debug2.log          debug4-journal.log  debug6-journal.log  Debug85.md  debug8-journal.log
+debug10-journal.log  debug11-journal.log   debug13-kernel.log  debug15-kernel.log  debug1-journal.log  debug3-journal.log  debug5-journal.log  debug7-journal.log  Debug88.md  debug9-journal.log
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:29:10] 
+$ ll delay_debug
+total 5.3M
+-rw-r--r-- 1 steven wheel  14K Oct  5 12:27 check1.log
+-rw-r--r-- 1 steven wheel 361K Oct  5 13:47 debug10-journal.log
+-rw-r--r-- 1 steven wheel 498K Oct  5 14:20 debug11-B-kernel.log
+-rw-r--r-- 1 steven wheel 361K Oct  5 14:04 debug11-journal.log
+-rw-r--r-- 1 steven wheel 361K Oct  5 14:39 debug12-kernel.log
+-rw-r--r-- 1 steven wheel 364K Oct  5 14:50 debug13-kernel.log
+-rw-r--r-- 1 steven wheel 366K Oct  5 15:02 debug14-kernel.log
+-rw-r--r-- 1 steven wheel 365K Oct  5 15:14 debug15-kernel.log
+-rw-r--r-- 1 steven wheel  198 Oct  5 12:27 debug1-iplink.log
+-rw-r--r-- 1 steven wheel 380K Oct  5 12:27 debug1-journal.log
+-rw-r--r-- 1 steven wheel  42K Oct  5 12:27 debug2.log
+-rw-r--r-- 1 steven wheel 326K Oct  5 12:27 debug3-journal.log
+-rw-r--r-- 1 steven wheel 325K Oct  5 12:27 debug4-journal.log
+-rw-r--r-- 1 steven wheel 323K Oct  5 12:33 debug5-journal.log
+-rw-r--r-- 1 steven wheel 323K Oct  5 12:58 debug6-journal.log
+-rw-r--r-- 1 steven wheel 324K Oct  5 13:12 debug7-journal.log
+-rw-r--r-- 1 steven wheel 3.4K Oct  5 14:32 Debug85.md
+-rw-r--r-- 1 steven wheel 2.7K Oct  5 15:08 Debug88.md
+-rw-r--r-- 1 steven wheel 323K Oct  5 13:29 debug8-journal.log
+-rw-r--r-- 1 steven wheel 322K Oct  5 13:35 debug9-journal.log
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev o [15:29:12] 
+$ sudo journalctl -k -b --no-pager > ./delay_debug/debug16-repeat-kernel.log 
+
+# steven @ archlinux in ~/dev/WiFi_Bluetooth_Debug on git:dev x [15:29:19] 
+$ sudo journalctl -k -b --no-pager | grep -E 'AICPM DEBUG88|Bluetooth: hci|WARNING:|BUG:|Oops:'
+Oct 05 15:13:31 archlinux kernel: AICPM DEBUG88: automatic recovery queued; waiting for USB 8d84
+Oct 05 15:13:32 archlinux kernel: AICPM DEBUG88: stable USB 8d84; automatic firmware reset ENTER
+Oct 05 15:13:32 archlinux kernel: AICPM DEBUG88: automatic firmware reset EXIT ret=0
+Oct 05 15:23:19 archlinux kernel: AICPM DEBUG88: automatic recovery queued; waiting for USB 8d84
+Oct 05 15:23:20 archlinux kernel: AICPM DEBUG88: stable USB 8d84; automatic firmware reset ENTER
+Oct 05 15:23:20 archlinux kernel: AICPM DEBUG88: automatic firmware reset EXIT ret=0
+Oct 05 15:28:06 archlinux kernel: AICPM DEBUG88: automatic recovery queued; waiting for USB 8d84
+Oct 05 15:28:07 archlinux kernel: AICPM DEBUG88: stable USB 8d84; automatic firmware reset ENTER
+Oct 05 15:28:07 archlinux kernel: AICPM DEBUG88: automatic firmware reset EXIT ret=0
+

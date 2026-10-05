@@ -36,8 +36,11 @@ echo "===== BUILD: normal CONFIG_USB_BT path ====="
 echo "For this baseline, the command-line CFLAGS override disables the current"
 echo "DEBUG78 per-object -UCONFIG_USB_BT flag without changing the source tree."
 
-make -C "${DRIVER_DIR}" clean
-make -C "${DRIVER_DIR}" CFLAGS_aicwf_pcie.o=-DCONFIG_USB_BT
+(
+    cd "${DRIVER_DIR}"
+    make clean
+    make CFLAGS_aicwf_pcie.o=-DCONFIG_USB_BT
+)
 
 echo
 echo "===== LOAD: normal PCIe WiFi initialization ====="

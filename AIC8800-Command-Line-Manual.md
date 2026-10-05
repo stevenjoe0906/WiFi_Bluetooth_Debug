@@ -95,6 +95,78 @@ ip route show default
 
 The interface-bound ping checks WiFi even when Ethernet has the preferred default route. It tests IP reachability, not DNS. `UP` without `LOWER_UP` or IPv4 is not proof of a working connection.
 
+## Switch between Ethernet and WiFi
+
+Both connections can be active at once. Normal traffic follows routing rules; being connected to WiFi does not mean it is the preferred Internet route. Use the procedures below from your local terminal. Disconnecting Ethernet also stops wired netconsole and any connection that depends on it.
+
+### Use WiFi only
+
+First activate WiFi and verify it works:
+
+```bash
+sudo nmcli device set wlp5s0 managed yes
+sudo nmcli --ask connection up id "WiFi-Home" ifname wlp5s0
+ping -I wlp5s0 -c 3 -W 3 1.1.1.1
+```
+
+Stop if activation or ping fails. Once WiFi works, disconnect Ethernet:
+
+```bash
+sudo nmcli device disconnect enp0s31f6
+nmcli device status
+ip route get 1.1.1.1
+ip -6 route show default
+```
+
+Expect Ethernet to be disconnected and WiFi connected. With no VPN or other routing override, the IPv4 route lookup should show `dev wlp5s0`. This deactivates the Ethernet connection without deleting its saved profile or requiring you to unplug the cable. NetworkManager prevents automatic activation on that device until it is explicitly re-enabled; do not rely on this runtime choice surviving a reboot.
+
+### Use Ethernet only
+
+First activate and verify Ethernet:
+
+```bash
+sudo nmcli connection up id "Wired connection 1" ifname enp0s31f6
+ping -I enp0s31f6 -c 3 -W 3 1.1.1.1
+```
+
+Stop if activation or ping fails. Then disconnect WiFi:
+
+```bash
+sudo nmcli device disconnect wlp5s0
+nmcli device status
+ip route get 1.1.1.1
+```
+
+Expect `dev enp0s31f6` in the IPv4 route lookup unless another routing policy overrides it. WiFi's saved profile remains available.
+
+### Restore both connections
+
+```bash
+sudo nmcli connection up id "Wired connection 1" ifname enp0s31f6
+sudo nmcli --ask connection up id "WiFi-Home" ifname wlp5s0
+nmcli device status
+```
+
+To restore only Ethernet while keeping the current WiFi connection, run just the first command. Substitute the actual wired profile name from `nmcli connection show` if it differs.
+
+### Keep Ethernet from automatically connecting after reboot
+
+Optional: disable autoconnect for the saved wired profile, then disconnect it now:
+
+```bash
+sudo nmcli connection modify "Wired connection 1" connection.autoconnect no
+sudo nmcli device disconnect enp0s31f6
+```
+
+This persists for that profile. If you have other Ethernet profiles for this device, they can still autoconnect; review them with `nmcli -f NAME,TYPE,AUTOCONNECT connection show`.
+
+To restore automatic Ethernet connection and connect now:
+
+```bash
+sudo nmcli connection modify "Wired connection 1" connection.autoconnect yes
+sudo nmcli connection up id "Wired connection 1" ifname enp0s31f6
+```
+
 ## Bluetooth: daily operation
 
 ```bash

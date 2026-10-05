@@ -431,7 +431,10 @@ static int aicwf_resume_fw_only(void)
 
     pr_emerg("AICPM DEBUG52: resetting firmware\n");
 
-    pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
+    /* Do NOT execute this in Debug79 */
+    // pcie_reset_firmware(rwnx_hw, RAM_FMAC_FW_ADDR);
+    
+    pr_emerg("AICPM DEBUG79: SKIPPING pcie_reset_firmware\n");
 
     pr_emerg("AICPM DEBUG52: firmware bootstrap complete\n");
 
@@ -1715,6 +1718,10 @@ static int aicwf_pcie_pm_resume(struct device *dev)
     pr_emerg("AICPM DEBUG77: after firmware bootstrap ret=%d\n", ret);
     if (ret)
         return ret;
+
+    pr_emerg("AICPM DEBUG79: ending PCI resume before WiFi firmware-dependent recovery\n");
+    return 0;
+    /* Don't reach aicwf_sw_resume() in Debug79 */
 
     pr_emerg("AICPM DEBUG77: before aicwf_sw_resume\n");
     ret = aicwf_sw_resume();

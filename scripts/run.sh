@@ -25,7 +25,7 @@ show_bt_usb_state "DEBUG78 USB BEFORE PCIe DRIVER LOAD"
 
 # Always test the exact locally built module.
 if [[ -d /sys/module/aic8800D80_fdrv ]]; then
-    sudo modprobe -r aic8800D80_fdrv
+    sudo rmmod aic8800D80_fdrv
 fi
 
 sudo modprobe cfg80211

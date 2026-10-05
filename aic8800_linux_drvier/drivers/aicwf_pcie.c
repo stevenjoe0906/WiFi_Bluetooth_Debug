@@ -7,6 +7,7 @@
 #include <linux/kthread.h>
 #include <linux/mutex.h>
 #include <linux/rtnetlink.h>
+#include <linux/netdevice.h>
 #ifdef CONFIG_USB_BT
 #include <linux/usb.h>
 #endif
@@ -69,6 +70,111 @@ static int aicwf_debug88_find_usb(struct usb_device *udev, void *data)
 
 static int aicwf_debug90_wifi_restore(struct aic_pci_dev *pci);
 
+/* Saved device ownership is serialized by aicwf_debug85_lock. */
+static void aicwf_debug91_forget(struct aic_pci_dev *pci)
+{
+    if (pci->debug91_reopen_dev) {
+        dev_put(pci->debug91_reopen_dev);
+        pci->debug91_reopen_dev = NULL;
+    }
+}
+
+/* Caller also holds rtnl; normal ndo_open recreates the firmware interface. */
+static int aicwf_debug91_reopen(struct aic_pci_dev *pci)
+{
+    struct net_device *ndev = pci->debug91_reopen_dev;
+    int ret = 0;
+
+    if (!ndev)
+        return 0;
+    if (ndev->reg_state != NETREG_REGISTERED) {
+        ret = -ENODEV;
+    } else if (!netif_running(ndev)) {
+        pr_emerg("AICPM DEBUG91: reopening station interface\n");
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+        ret = dev_open(ndev, NULL);
+#else
+        ret = dev_open(ndev);
+#endif
+    }
+    pr_emerg("AICPM DEBUG91: station reopen ret=%d; NetworkManager must reassociate\n", ret);
+    aicwf_debug91_forget(pci);
+    return ret;
+}
+
+/* Close at most one station while firmware is still reachable. */
+static int aicwf_debug91_prepare_station(struct aic_pci_dev *pci)
+{
+    struct rwnx_hw *hw = pci->rwnx_hw;
+    struct rwnx_vif *vif, *station = NULL;
+    int i, ret = 0;
+
+    if (pci->chip_id != PRODUCT_ID_AIC8800D80 ||
+        pci->bar_count != 1 || testmode != 0)
+        return -EOPNOTSUPP;
+    rtnl_lock();
+    list_for_each_entry(vif, &hw->vifs, list) {
+        if (!vif->up)
+            continue;
+        if (vif->wdev.iftype != NL80211_IFTYPE_STATION ||
+            !vif->ndev || !netif_running(vif->ndev) || station) {
+            pr_emerg("AICPM DEBUG91: unsupported active VIF; suspend refused\n");
+            ret = -EBUSY;
+            goto out;
+        }
+        station = vif;
+    }
+    if (!station) {
+        pr_emerg("AICPM DEBUG91: prepare has no up station; using Debug90 path\n");
+        goto out;
+    }
+    if (hw->pci_suspending || hw->scan_request || hw->roc_elem ||
+        pci->bus_if->state == BUS_DOWN_ST) {
+        pr_emerg("AICPM DEBUG91: station busy or firmware unavailable; suspend refused\n");
+        ret = -EBUSY;
+        goto out;
+    }
+    spin_lock_bh(&hw->cmd_mgr->lock);
+    if (hw->cmd_mgr->state == RWNX_CMD_MGR_STATE_CRASHED ||
+        !list_empty(&hw->cmd_mgr->cmds) || hw->cmd_mgr->queue_sz)
+        ret = -EBUSY;
+    spin_unlock_bh(&hw->cmd_mgr->lock);
+    if (ret) {
+        pr_emerg("AICPM DEBUG91: command manager busy; suspend refused\n");
+        goto out;
+    }
+
+    /* Stop new TX, but keep IRQ confirmations running while draining. */
+    netif_tx_disable(station->ndev);
+    for (i = 0; atomic_read(&hw->txdata_cnt) && i < 20; i++)
+        msleep(25);
+    if (atomic_read(&hw->txdata_cnt)) {
+        netif_tx_wake_all_queues(station->ndev);
+        pr_emerg("AICPM DEBUG91: TX drain timed out; suspend refused\n");
+        ret = -EBUSY;
+        goto out;
+    }
+    dev_hold(station->ndev);
+    pci->debug91_reopen_dev = station->ndev;
+    pr_emerg("AICPM DEBUG91: closing up station before PCI suspend\n");
+    dev_close(station->ndev);
+    spin_lock_bh(&hw->cmd_mgr->lock);
+    if (hw->cmd_mgr->state == RWNX_CMD_MGR_STATE_CRASHED ||
+        !list_empty(&hw->cmd_mgr->cmds) || hw->cmd_mgr->queue_sz)
+        ret = -EIO;
+    spin_unlock_bh(&hw->cmd_mgr->lock);
+    if (station->up || hw->vif_started || atomic_read(&hw->txdata_cnt))
+        ret = -EBUSY;
+    pr_emerg("AICPM DEBUG91: station quiesce ret=%d\n", ret);
+    if (ret) {
+        /* A refused prepare must not strand an administratively down device. */
+        aicwf_debug91_reopen(pci);
+    }
+out:
+    rtnl_unlock();
+    return ret;
+}
+
 static void aicwf_debug88_reset_worker(struct work_struct *work)
 {
     struct aic_pci_dev *pci = container_of(to_delayed_work(work),
@@ -120,7 +226,12 @@ static void aicwf_debug88_reset_worker(struct work_struct *work)
     }
 
     schedule_delayed_work(&pci->debug88_reset_work, msecs_to_jiffies(250));
+    goto unlock;
 out:
+    if (pci->debug91_reopen_dev)
+        pr_emerg("AICPM DEBUG91: recovery incomplete; station remains down\n");
+    aicwf_debug91_forget(pci);
+unlock:
     mutex_unlock(&aicwf_debug85_lock);
 }
 #endif
@@ -171,6 +282,9 @@ void aicwf_debug85_remove_attr(struct rwnx_hw *rwnx_hw)
     /* Cancel outside the mutex: the worker takes aicwf_debug85_lock. */
 #ifdef CONFIG_USB_BT
     cancel_delayed_work_sync(&rwnx_hw->pcidev->debug88_reset_work);
+    mutex_lock(&aicwf_debug85_lock);
+    aicwf_debug91_forget(rwnx_hw->pcidev);
+    mutex_unlock(&aicwf_debug85_lock);
 #endif
     /* Drain active sysfs stores before freeing rwnx_hw or BAR mappings. */
     device_remove_file(&rwnx_hw->pcidev->pci_dev->dev,
@@ -625,8 +739,10 @@ static int aicwf_debug90_wifi_restore(struct aic_pci_dev *pci)
 out_config:
     if (ret)
         WRITE_ONCE(hw->pci_suspending, 1);
-    else
+    else {
         pr_emerg("AICPM DEBUG90: confirmed configuration restored; verify scan/connect\n");
+        ret = aicwf_debug91_reopen(pci);
+    }
     goto out_rtnl;
 out_irq:
     enable_irq(pci->pci_dev->irq);
@@ -1301,6 +1417,9 @@ static void aicwf_pcie_remove(struct pci_dev *pci_dev)
   bus_if->state = BUS_DOWN_ST;
 #ifdef CONFIG_USB_BT
     cancel_delayed_work_sync(&pci->debug88_reset_work);
+    mutex_lock(&aicwf_debug85_lock);
+    aicwf_debug91_forget(pci);
+    mutex_unlock(&aicwf_debug85_lock);
 #endif
     device_remove_file(&pci_dev->dev, &dev_attr_debug85_reset);
   if (!pci->debug90_cmd_quiesced)
@@ -1524,6 +1643,7 @@ static int aicwf_pcie_suspend(struct pci_dev *pdev, pm_message_t state)
 static int aicwf_pcie_pm_prepare(struct device *dev)
 {
     struct aicwf_bus *bus_if = dev_get_drvdata(dev);
+    int ret = 0;
 
 #ifdef CONFIG_USB_BT
     cancel_delayed_work_sync(&bus_if->bus_priv.pci->debug88_reset_work);
@@ -1531,8 +1651,12 @@ static int aicwf_pcie_pm_prepare(struct device *dev)
     mutex_lock(&aicwf_debug85_lock);
     bus_if->bus_priv.pci->debug85_reset_ready = false;
     bus_if->bus_priv.pci->debug85_fw_ready = false;
+#ifdef CONFIG_USB_BT
+    aicwf_debug91_forget(bus_if->bus_priv.pci);
+    ret = aicwf_debug91_prepare_station(bus_if->bus_priv.pci);
+#endif
     mutex_unlock(&aicwf_debug85_lock);
-    return 0;
+    return ret;
 }
 
 static void aicwf_pcie_pm_complete(struct device *dev)
@@ -1559,6 +1683,19 @@ static void aicwf_pcie_pm_complete(struct device *dev)
         }
 #endif
     }
+#ifdef CONFIG_USB_BT
+    else if (pci->debug91_reopen_dev) {
+        /* Abort before PCI suspend: the original firmware is still running. */
+        if (!pci->rwnx_hw->pci_suspending) {
+            rtnl_lock();
+            aicwf_debug91_reopen(pci);
+            rtnl_unlock();
+        } else {
+            pr_emerg("AICPM DEBUG91: firmware recovery failed; station left down\n");
+            aicwf_debug91_forget(pci);
+        }
+    }
+#endif
     mutex_unlock(&aicwf_debug85_lock);
 }
 

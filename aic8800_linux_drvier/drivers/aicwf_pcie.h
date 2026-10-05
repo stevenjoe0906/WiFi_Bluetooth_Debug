@@ -32,6 +32,7 @@ enum AICWF_IC{
 };
 
 struct rwnx_hw;
+struct net_device;
 
 struct aic_pci_dev {
     bool debug90_stopping;
@@ -40,6 +41,7 @@ struct aic_pci_dev {
     bool debug85_reset_ready;
     bool debug85_fw_ready;
 #ifdef CONFIG_USB_BT
+    struct net_device *debug91_reopen_dev;
     struct delayed_work debug88_reset_work;
     unsigned int debug88_poll_count;
     unsigned int debug88_stable_count;

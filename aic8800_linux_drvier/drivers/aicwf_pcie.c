@@ -6,6 +6,9 @@
 #include <linux/delay.h>
 #include <linux/kthread.h>
 #include <linux/mutex.h>
+#ifdef CONFIG_USB_BT
+#include <linux/usb.h>
+#endif
 #include "aicwf_pcie.h"
 #include "pcie_host.h"
 #include "aicwf_txrxif.h"
@@ -31,6 +34,89 @@ MODULE_DEVICE_TABLE(pci, aic8820_pci_ids);
 
 /* Serialize the manual reset with entry into another suspend cycle. */
 static DEFINE_MUTEX(aicwf_debug85_lock);
+
+#ifdef CONFIG_USB_BT
+struct aicwf_debug88_usb_state {
+    unsigned int matches;
+    unsigned int rom_ready;
+    unsigned int identity;
+};
+
+static int aicwf_debug88_find_usb(struct usb_device *udev, void *data)
+{
+    struct aicwf_debug88_usb_state *state = data;
+    u16 product;
+
+    /* Avoid waiting on unrelated USB devices during suspend cancellation. */
+    if (le16_to_cpu(udev->descriptor.idVendor) != 0xa69c)
+        return 0;
+
+    usb_lock_device(udev);
+    product = le16_to_cpu(udev->descriptor.idProduct);
+    if (udev->state != USB_STATE_NOTATTACHED &&
+        le16_to_cpu(udev->descriptor.idVendor) == 0xa69c &&
+        (product == 0x8d84 || product == 0x8d85)) {
+        state->matches++;
+        if (product == 0x8d84 && udev->state == USB_STATE_CONFIGURED) {
+            state->rom_ready++;
+            state->identity = (udev->bus->busnum << 16) | udev->devnum;
+        }
+    }
+    usb_unlock_device(udev);
+    return 0;
+}
+
+static void aicwf_debug88_reset_worker(struct work_struct *work)
+{
+    struct aic_pci_dev *pci = container_of(to_delayed_work(work),
+                                          struct aic_pci_dev,
+                                          debug88_reset_work);
+    struct aicwf_debug88_usb_state state = {0};
+    int ret;
+
+    /* No USB pointer is retained beyond the referenced enumeration callback. */
+    usb_for_each_dev(&state, aicwf_debug88_find_usb);
+    mutex_lock(&aicwf_debug85_lock);
+    if (!pci->debug85_reset_ready)
+        goto out;
+
+    pci->debug88_poll_count++;
+    if (state.matches > 1) {
+        pr_emerg("AICPM DEBUG88: ambiguous AIC USB devices; automatic reset skipped\n");
+        goto out;
+    }
+
+    if (state.matches == 1 && state.rom_ready == 1) {
+        if (pci->debug88_usb_identity == state.identity)
+            pci->debug88_stable_count++;
+        else {
+            pci->debug88_usb_identity = state.identity;
+            pci->debug88_stable_count = 1;
+        }
+    } else {
+        pci->debug88_usb_identity = 0;
+        pci->debug88_stable_count = 0;
+    }
+
+    /* Two configured 8d84 observations, 250 ms apart, before one reset. */
+    if (pci->debug88_stable_count >= 2) {
+        pci->debug85_reset_ready = false;
+        pr_emerg("AICPM DEBUG88: stable USB 8d84; automatic firmware reset ENTER\n");
+        ret = pcie_reset_firmware(pci->rwnx_hw, RAM_FMAC_FW_ADDR);
+        pr_emerg("AICPM DEBUG88: automatic firmware reset EXIT ret=%d\n", ret);
+        goto out;
+    }
+
+    if (pci->debug88_poll_count >= 40) {
+        pr_emerg("AICPM DEBUG88: USB 8d84 wait timed out; automatic reset skipped\n");
+        goto out;
+    }
+
+    schedule_delayed_work(&pci->debug88_reset_work, msecs_to_jiffies(250));
+out:
+    mutex_unlock(&aicwf_debug85_lock);
+}
+#endif
 
 static ssize_t debug85_reset_store(struct device *dev,
                                   struct device_attribute *attr,
@@ -75,6 +161,10 @@ static DEVICE_ATTR_WO(debug85_reset);
 
 void aicwf_debug85_remove_attr(struct rwnx_hw *rwnx_hw)
 {
+    /* Cancel outside the mutex: the worker takes aicwf_debug85_lock. */
+#ifdef CONFIG_USB_BT
+    cancel_delayed_work_sync(&rwnx_hw->pcidev->debug88_reset_work);
+#endif
     /* Drain active sysfs stores before freeing rwnx_hw or BAR mappings. */
     device_remove_file(&rwnx_hw->pcidev->pci_dev->dev,
                        &dev_attr_debug85_reset);
@@ -930,6 +1020,10 @@ static int aicwf_pcie_probe(struct pci_dev *pci_dev, const struct pci_device_id 
 	 return -ENOMEM;
 	}
 
+#ifdef CONFIG_USB_BT
+    INIT_DELAYED_WORK(&pciedev->debug88_reset_work, aicwf_debug88_reset_worker);
+#endif
+
 	printk("pci_dev vendor:%04x device:%04x subvendor:%04x subdevice:%04x\n", pci_dev->vendor, pci_dev->device, pci_dev->subsystem_vendor, pci_dev->subsystem_device);
 
 	if(pci_id->device == AIC8800D80_PCI_DEVICE_ID)
@@ -1059,6 +1153,9 @@ static void aicwf_pcie_remove(struct pci_dev *pci_dev)
 	printk("%s\n", __func__);
 
   bus_if->state = BUS_DOWN_ST;
+#ifdef CONFIG_USB_BT
+    cancel_delayed_work_sync(&pci->debug88_reset_work);
+#endif
     device_remove_file(&pci_dev->dev, &dev_attr_debug85_reset);
   rwnx_cmd_mgr_deinit(&bus_if->bus_priv.pci->cmd_mgr);
 
@@ -1278,6 +1375,9 @@ static int aicwf_pcie_pm_prepare(struct device *dev)
 {
     struct aicwf_bus *bus_if = dev_get_drvdata(dev);
 
+#ifdef CONFIG_USB_BT
+    cancel_delayed_work_sync(&bus_if->bus_priv.pci->debug88_reset_work);
+#endif
     mutex_lock(&aicwf_debug85_lock);
     bus_if->bus_priv.pci->debug85_reset_ready = false;
     bus_if->bus_priv.pci->debug85_fw_ready = false;
@@ -1288,12 +1388,27 @@ static int aicwf_pcie_pm_prepare(struct device *dev)
 static void aicwf_pcie_pm_complete(struct device *dev)
 {
     struct aicwf_bus *bus_if = dev_get_drvdata(dev);
+#ifdef CONFIG_USB_BT
+    struct aic_pci_dev *pci = bus_if->bus_priv.pci;
+#endif
 
     mutex_lock(&aicwf_debug85_lock);
     bus_if->bus_priv.pci->debug85_reset_ready =
         bus_if->bus_priv.pci->debug85_fw_ready;
-    if (bus_if->bus_priv.pci->debug85_reset_ready)
+    if (bus_if->bus_priv.pci->debug85_reset_ready) {
         pr_emerg("AICPM DEBUG85: manual reset armed; wait for USB 8d84 before triggering\n");
+#ifdef CONFIG_USB_BT
+        if (pci->chip_id == PRODUCT_ID_AIC8800D80 &&
+            pci->bar_count == 1 && testmode == 0) {
+            pci->debug88_poll_count = 0;
+            pci->debug88_stable_count = 0;
+            pci->debug88_usb_identity = 0;
+            pr_emerg("AICPM DEBUG88: automatic recovery queued; waiting for USB 8d84\n");
+            schedule_delayed_work(&pci->debug88_reset_work,
+                                  msecs_to_jiffies(250));
+        }
+#endif
+    }
     mutex_unlock(&aicwf_debug85_lock);
 }
 

@@ -3,6 +3,7 @@
 #define __AICWF_PCIE_H
 
 #include <linux/pci.h>
+#include <linux/workqueue.h>
 #include "aicwf_txrxif.h"
 #ifdef AICWF_PCIE_SUPPORT
 #include "aicwf_pcie_api.h"
@@ -35,6 +36,12 @@ struct rwnx_hw;
 struct aic_pci_dev {
     bool debug85_reset_ready;
     bool debug85_fw_ready;
+#ifdef CONFIG_USB_BT
+    struct delayed_work debug88_reset_work;
+    unsigned int debug88_poll_count;
+    unsigned int debug88_stable_count;
+    unsigned int debug88_usb_identity;
+#endif
     struct rwnx_hw *rwnx_hw;
 	struct pci_dev *pci_dev;
 	struct aicwf_bus *bus_if;

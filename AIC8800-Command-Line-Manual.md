@@ -85,6 +85,26 @@ Forget a saved profile only when you intend to remove its configuration and stor
 sudo nmcli connection delete id "$WIFI_PROFILE"
 ```
 
+## WiFi: temporarily disconnect and reconnect
+
+Disconnect WiFi for the current session without deleting its saved profile:
+
+```bash
+sudo nmcli device disconnect wlp5s0
+```
+
+NetworkManager blocks automatic reconnection on this device until explicitly re-enabled. Ethernet carries traffic if its connection and default route remain available. This is a temporary device state; do not rely on it surviving a reboot.
+
+Reconnect the saved WiFi profile:
+
+```bash
+sudo nmcli --ask connection up id "WiFi-Home" ifname wlp5s0
+nmcli device status
+ip route get 1.1.1.1
+```
+
+Reconnecting WiFi does not itself guarantee that traffic switches to it. See the route priorities and connectivity-check fix below.
+
 ## WiFi: verify traffic without disconnecting Ethernet
 
 ```bash
@@ -192,6 +212,55 @@ sudo nmcli connection modify "Wired connection 1" \
   ipv4.route-metric -1 ipv6.route-metric -1
 sudo nmcli device reapply wlp5s0
 sudo nmcli device reapply enp0s31f6
+```
+
+### WiFi works but Ethernet remains the default: connectivity-check penalty
+
+On this setup, WiFi passed 3/3 interface-bound pings, but its IPv4 default route had metric `20100` while Ethernet had `600`. NetworkManager adds a `+20000` penalty when its connectivity check does not detect Internet access: WiFi's configured `100` became `20100`, so Ethernet won. Successful pings do not guarantee that the separate connectivity-check endpoint succeeds. The exact reason the check failed was not established.
+
+Inspect the actual routes rather than only the saved profile metrics:
+
+```bash
+ip -4 route show default
+ip route get 1.1.1.1
+ip -6 route show default
+ping -I wlp5s0 -c 3 -W 3 1.1.1.1
+```
+
+**Tested fix:** disable NetworkManager's connectivity check so the configured route priorities control selection:
+
+```bash
+sudo mkdir -p /etc/NetworkManager/conf.d
+printf '[connectivity]\nenabled=false\n' \
+  | sudo tee /etc/NetworkManager/conf.d/90-disable-connectivity-check.conf
+sudo nmcli general reload
+```
+
+Keep WiFi's IPv4/IPv6 metrics at `100` and Ethernet's at `600`, as configured above. Verify:
+
+```bash
+ip -4 route show default
+ip route get 1.1.1.1
+ip -6 route show default
+```
+
+Expect WiFi's IPv4 metric to be `100` and the lookup to show `dev wlp5s0`. This fix was confirmed working. It persists across reboot, keeps Ethernet active for Wake-on-LAN, and preserves fallback when WiFi disconnects and its routes are removed. NetworkManager will no longer use Internet connectivity or captive-portal checks to adjust priorities; an active connection that loses Internet access may remain preferred.
+
+During diagnosis, an extra static default route was added. It did not bypass the penalty and is unnecessary once the DHCP default route is present. **Only if you added that exact route**, remove it:
+
+```bash
+sudo nmcli connection modify "WiFi-Home" \
+  -ipv4.routes "0.0.0.0/0 192.168.50.1 100"
+sudo nmcli device reapply wlp5s0
+```
+
+Do not set `ipv4.gateway` alone on this DHCP-only profile: NetworkManager rejected it because no static address was configured. Keep `ipv4.method auto`.
+
+To undo the connectivity-check change:
+
+```bash
+sudo rm /etc/NetworkManager/conf.d/90-disable-connectivity-check.conf
+sudo nmcli general reload
 ```
 
 ### Enable Wake-on-LAN through Ethernet
@@ -414,7 +483,7 @@ journalctl --user -b -u wireplumber -n 80 --no-pager
 | Symptom | Next action |
 | --- | --- |
 | WiFi says unmanaged | Set `managed yes`, then activate the saved profile. |
-| WiFi is connected but ordinary ping uses Ethernet | Use `ping -I wlp5s0` for verification. |
+| WiFi is connected but ordinary traffic uses Ethernet | Inspect actual default routes and metrics; see the connectivity-check penalty fix above. Use `ping -I wlp5s0` to verify WiFi separately. |
 | Headphones disconnected, controller powered | Check trust and the auto-connect rule; try `bluetoothctl connect`. |
 | Headphones connected but no sound | Check default sink, mute, volume and application routing. |
 | USB stays at `a69c:8d84` | Firmware recovery has not reached runtime Bluetooth; collect logs. |
@@ -426,6 +495,7 @@ Automatic WiFi and Bluetooth module loading has been verified after reboot for t
 
 - [NetworkManager nmcli reference](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) and [examples](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli-examples.html).
 - [NetworkManager connection settings, including route metrics](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html).
+- [NetworkManager configuration: connectivity checking and the +20000 route penalty](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/NetworkManager.conf.html).
 - [ethtool reference, including Wake-on-LAN flags](https://man.archlinux.org/man/ethtool.8.en).
 - [BlueZ bluetoothctl reference](https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst).
 - [WirePlumber wpctl reference](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) and [Bluetooth configuration](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/bluetooth.html).

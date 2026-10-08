@@ -85,6 +85,26 @@ Forget a saved profile only when you intend to remove its configuration and stor
 sudo nmcli connection delete id "$WIFI_PROFILE"
 ```
 
+## WiFi: temporarily disconnect and reconnect
+
+Disconnect WiFi for the current session without deleting its saved profile:
+
+```bash
+sudo nmcli device disconnect wlp5s0
+```
+
+NetworkManager blocks automatic reconnection on this device until explicitly re-enabled. Ethernet carries traffic if its connection and default route remain available. This is a temporary device state; do not rely on it surviving a reboot.
+
+Reconnect the saved WiFi profile:
+
+```bash
+sudo nmcli --ask connection up id "WiFi-Home" ifname wlp5s0
+nmcli device status
+ip route get 1.1.1.1
+```
+
+Reconnecting WiFi does not itself guarantee that traffic switches to it. See the route priorities and connectivity-check fix below.
+
 ## WiFi: verify traffic without disconnecting Ethernet
 
 ```bash
@@ -148,6 +168,157 @@ nmcli device status
 ```
 
 To restore only Ethernet while keeping the current WiFi connection, run just the first command. Substitute the actual wired profile name from `nmcli connection show` if it differs.
+
+### Prefer WiFi while keeping Ethernet for Wake-on-LAN
+
+Keep both connections active and the Ethernet cable plugged in. Set WiFi's route metric lower than Ethernet's to prefer WiFi for ordinary Internet traffic:
+
+```bash
+sudo nmcli connection modify "WiFi-Home" \
+  ipv4.route-metric 100 ipv6.route-metric 100
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.route-metric 600 ipv6.route-metric 600
+sudo nmcli device reapply wlp5s0
+sudo nmcli device reapply enp0s31f6
+```
+
+These profile settings persist across reboot. `device reapply` updates active connections; if a device is disconnected, activate its saved profile using the commands in the preceding section. If reapply fails, reactivate that profile; doing so may briefly interrupt its traffic.
+
+| Connection | Route metric | Role |
+| --- | ---: | --- |
+| WiFi | 100 | Preferred Internet route |
+| Ethernet | 600 | Fallback route; remains available for Wake-on-LAN |
+
+Route metrics are priority numbers: for equally specific routes in the same routing table, lower wins. They are not speeds, percentages or delays. The values are arbitrary; `100` and `200` would also establish the same preference. If WiFi disconnects, Ethernet's default route remains available. A WiFi connection that stays active but loses Internet access does not necessarily trigger fallback.
+
+Verify the selected IPv4 route and available IPv6 default routes:
+
+```bash
+ip route get 1.1.1.1
+ip -6 route show default
+nmcli device status
+```
+
+Expect `dev wlp5s0` in the IPv4 lookup when both connections supply comparable default routes. If both supply IPv6 default routes, WiFi should have the lower metric. If only Ethernet supplies IPv6 connectivity, IPv6 traffic may still use Ethernet. VPNs, policy routing and more specific routes can override this default preference.
+
+This does not enable Wake-on-LAN by itself. Keep the previously configured Ethernet magic-packet wake setting enabled; no Ethernet down/up step is needed around suspend. Do not use the WiFi-only disconnect procedure when you want to keep Ethernet available for wake packets.
+
+To return to NetworkManager's automatic route metrics:
+
+```bash
+sudo nmcli connection modify "WiFi-Home" \
+  ipv4.route-metric -1 ipv6.route-metric -1
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.route-metric -1 ipv6.route-metric -1
+sudo nmcli device reapply wlp5s0
+sudo nmcli device reapply enp0s31f6
+```
+
+### WiFi works but Ethernet remains the default: connectivity-check penalty
+
+On this setup, WiFi passed 3/3 interface-bound pings, but its IPv4 default route had metric `20100` while Ethernet had `600`. NetworkManager adds a `+20000` penalty when its connectivity check does not detect Internet access: WiFi's configured `100` became `20100`, so Ethernet won. Successful pings do not guarantee that the separate connectivity-check endpoint succeeds. The exact reason the check failed was not established.
+
+Inspect the actual routes rather than only the saved profile metrics:
+
+```bash
+ip -4 route show default
+ip route get 1.1.1.1
+ip -6 route show default
+ping -I wlp5s0 -c 3 -W 3 1.1.1.1
+```
+
+**Tested fix:** disable NetworkManager's connectivity check so the configured route priorities control selection:
+
+```bash
+sudo mkdir -p /etc/NetworkManager/conf.d
+printf '[connectivity]\nenabled=false\n' \
+  | sudo tee /etc/NetworkManager/conf.d/90-disable-connectivity-check.conf
+sudo nmcli general reload
+```
+
+Keep WiFi's IPv4/IPv6 metrics at `100` and Ethernet's at `600`, as configured above. Verify:
+
+```bash
+ip -4 route show default
+ip route get 1.1.1.1
+ip -6 route show default
+```
+
+Expect WiFi's IPv4 metric to be `100` and the lookup to show `dev wlp5s0`. This fix was confirmed working. It persists across reboot, keeps Ethernet active for Wake-on-LAN, and preserves fallback when WiFi disconnects and its routes are removed. NetworkManager will no longer use Internet connectivity or captive-portal checks to adjust priorities; an active connection that loses Internet access may remain preferred.
+
+During diagnosis, an extra static default route was added. It did not bypass the penalty and is unnecessary once the DHCP default route is present. **Only if you added that exact route**, remove it:
+
+```bash
+sudo nmcli connection modify "WiFi-Home" \
+  -ipv4.routes "0.0.0.0/0 192.168.50.1 100"
+sudo nmcli device reapply wlp5s0
+```
+
+Do not set `ipv4.gateway` alone on this DHCP-only profile: NetworkManager rejected it because no static address was configured. Keep `ipv4.method auto`.
+
+To undo the connectivity-check change:
+
+```bash
+sudo rm /etc/NetworkManager/conf.d/90-disable-connectivity-check.conf
+sudo nmcli general reload
+```
+
+### Enable Wake-on-LAN through Ethernet
+
+Your phone can send a magic packet over home WiFi to the computer's wired Ethernet adapter. Keep the computer's Ethernet cable connected and its Ethernet connection active. WiFi can remain the preferred Internet connection using the metrics above.
+
+First check hardware support:
+
+```bash
+sudo ethtool enp0s31f6 | grep -E 'Supports Wake-on|Wake-on'
+```
+
+`Supports Wake-on` must include `g`, meaning magic-packet wake. Stop if it does not, or if the command fails. If `ethtool` is missing, install the `ethtool` package using your normal Arch package-management procedure.
+
+Save the wake setting in the Ethernet profile, activate it, and apply magic-packet wake immediately:
+
+```bash
+sudo nmcli connection modify "Wired connection 1" \
+  802-3-ethernet.wake-on-lan magic
+sudo nmcli connection up id "Wired connection 1" ifname enp0s31f6
+sudo ethtool -s enp0s31f6 wol g
+sudo ethtool enp0s31f6 | grep -E 'Supports Wake-on|Wake-on'
+```
+
+Expect `Wake-on: g`. The NetworkManager profile setting persists for future activations; the `ethtool` command changes the current adapter setting. Verify again after reboot or profile changes if wake stops working. `Wake-on: g` confirms configuration, but successful wake from suspend must still be tested.
+
+Get the Ethernet MAC address and the network broadcast address:
+
+```bash
+cat /sys/class/net/enp0s31f6/address
+ip -4 addr show dev enp0s31f6
+```
+
+Configure a Wake-on-LAN app on your phone:
+
+| App field | Value |
+| --- | --- |
+| MAC address | Ethernet address printed above; not the WiFi address |
+| Destination/broadcast address | Address following `brd` in the Ethernet IPv4 output |
+| UDP port | `9` |
+
+Keep the phone on the same home network, rather than mobile data or isolated guest WiFi. Local-network permissions must be allowed if the phone requests them. A router or access point that blocks broadcasts between WiFi and Ethernet can prevent delivery.
+
+Test once:
+
+```bash
+sudo systemctl suspend
+```
+
+After the computer suspends, send the wake packet from the phone. Once it resumes and networking returns, SSH can connect; SSH itself does not perform this wake operation. If the packet fails to wake it, use a brief power-button press and check the motherboard's UEFI LAN/PCIe wake settings. No cold reboot is needed for the Linux configuration above.
+
+To disable magic-packet wake intentionally:
+
+```bash
+sudo nmcli connection modify "Wired connection 1" \
+  802-3-ethernet.wake-on-lan 0
+sudo ethtool -s enp0s31f6 wol d
+```
 
 ### Keep Ethernet from automatically connecting after reboot
 
@@ -312,16 +483,19 @@ journalctl --user -b -u wireplumber -n 80 --no-pager
 | Symptom | Next action |
 | --- | --- |
 | WiFi says unmanaged | Set `managed yes`, then activate the saved profile. |
-| WiFi is connected but ordinary ping uses Ethernet | Use `ping -I wlp5s0` for verification. |
+| WiFi is connected but ordinary traffic uses Ethernet | Inspect actual default routes and metrics; see the connectivity-check penalty fix above. Use `ping -I wlp5s0` to verify WiFi separately. |
 | Headphones disconnected, controller powered | Check trust and the auto-connect rule; try `bluetoothctl connect`. |
 | Headphones connected but no sound | Check default sink, mute, volume and application routing. |
 | USB stays at `a69c:8d84` | Firmware recovery has not reached runtime Bluetooth; collect logs. |
 | No WiFi interface or Bluetooth controller | Check driver binding and firmware logs before changing audio settings. |
 
-The driver was loaded from a local `.ko` during development; automatic boot loading is not established by these tests. `scripts/run.sh` is a debug setup script, not a daily reconnect command: it requires the PCIe module to be absent and deliberately sets WiFi unmanaged. After using it, restore `managed yes` and activate your saved profile. Do not hot-unload the module to bypass its guard; teardown remains unverified.
+Automatic WiFi and Bluetooth module loading has been verified after reboot for the installed Linux 7.2.6-arch2-1 kernel. You do not need `insmod` or `run.sh` after normal boot. DKMS is not configured, so kernel updates require rebuilding and installing the modules for the new kernel. `scripts/run.sh` remains a debug setup script: it requires the PCIe module to be absent and deliberately sets WiFi unmanaged. After using it, restore `managed yes` and activate your saved profile. Do not hot-unload the module to bypass its guard; teardown remains unverified.
 
 ## References
 
 - [NetworkManager nmcli reference](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) and [examples](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli-examples.html).
+- [NetworkManager connection settings, including route metrics](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html).
+- [NetworkManager configuration: connectivity checking and the +20000 route penalty](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/NetworkManager.conf.html).
+- [ethtool reference, including Wake-on-LAN flags](https://man.archlinux.org/man/ethtool.8.en).
 - [BlueZ bluetoothctl reference](https://github.com/bluez/bluez/blob/master/doc/bluetoothctl.rst).
 - [WirePlumber wpctl reference](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) and [Bluetooth configuration](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/bluetooth.html).
